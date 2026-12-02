@@ -1,0 +1,5 @@
+[mcp_servers.xerox]
+command = "python"
+args = ["-B", "G:/LapArt/Projects/Xerox/Tools/XeroxMcpServer.py", "--project", "G:/LapArt/Projects/Xerox/Hosts/VRChatDemo"]
+cwd = "G:/LapArt/Projects/Xerox"
+tool_timeout_sec = 90

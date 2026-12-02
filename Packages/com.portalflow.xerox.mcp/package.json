@@ -1,0 +1,15 @@
+{
+  "name": "com.portalflow.xerox.mcp",
+  "displayName": "Xerox MCP",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "Local Model Context Protocol bridge for Xerox, the Udon Graph editor, and Story Pack.",
+  "dependencies": {
+    "com.portalflow.xerox": "0.2.0-preview.73-standalone",
+    "com.portalflow.xerox.story": "0.1.2",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  },
+  "vpmDependencies": {
+    "com.vrchat.worlds": ">=3.10.6 <4.0.0"
+  }
+}

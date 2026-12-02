@@ -1,0 +1,26 @@
+{
+  "name": "Xerox.Mcp.Editor",
+  "rootNamespace": "PortalFlow.Xerox.Mcp",
+  "references": [
+    "PortalFlow.Xerox.Editor",
+    "PortalFlow.Xerox.VRChat.Editor",
+    "Xerox.Story.Editor",
+    "VRC.Udon",
+    "VRC.Udon.Editor",
+    "Unity.Newtonsoft.Json"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "XEROX_MCP_HAS_WORLDS"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.vrchat.worlds",
+      "expression": "[3.10.6,4.0.0)",
+      "define": "XEROX_MCP_HAS_WORLDS"
+    }
+  ],
+  "autoReferenced": true
+}

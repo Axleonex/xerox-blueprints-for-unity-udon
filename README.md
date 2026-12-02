@@ -31,3 +31,22 @@ python -B G:/LapArt/Projects/Xerox/Tools/BuildPackages.py --output G:/LapArt/out
 ~~~
 
 [Migration plan](.planning/SEPARATION-PLAN.md) · [Migration verification](G:/LapArt/output/Xerox/verification/PF-XEROX-SEPARATION-20261202)
+
+## Xerox MCP
+
+Open the demo in Unity 2022.3.22f1 with VRChat Worlds 3.10.6. Choose **Tools > Xerox > MCP > Start Read Only** to inspect assets or **Start With Editing** to apply graph changes. The trusted Xerox Codex project has a local stdio configuration for the demo.
+
+For another MCP client, use this local stdio command and point it to your Worlds project on G:.
+
+~~~powershell
+python -B G:/LapArt/Projects/Xerox/Tools/XeroxMcpServer.py --project G:/LapArt/Projects/Xerox/Hosts/VRChatDemo
+~~~
+
+- Use `xerox_catalog` to search SDK nodes, Blueprint and Bolt references, recipes, and Story Pack operations. Entries report their placement status.
+- Use `xerox_assets`, `xerox_scene_behaviours`, and `xerox_inspect` to find graph assets, saved scene bindings, node UIDs, and revision hashes.
+- Use `xerox_edit_udon` to preview operations. Apply with the current `expected_revision`. Native graph edits support Unity Undo. Use `xerox_validate` to read diagnostics or request a compile in editing mode.
+- Use `xerox_create_graph`, `xerox_edit_story`, and `xerox_bake_story` to create graphs, validate and apply batches of dialogue edits, and bake new Story Pack prefabs.
+
+The Cooldown recipe uses the imported sample graph as its donor. The Synced Door operation uses scene behaviour IDs from an open saved scene. Save the scene after changing its door bindings. Use the native graph sidebar for variable declarations and the VRChat SDK's **Build & Test** for local client testing.
+
+To use the bridge in a separate Unity project, install Xerox, Story Pack, and Xerox MCP in that order. Pass `--include-mcp` to `Tools/BuildPackages.py` to include the optional package and stdio server in a local release.

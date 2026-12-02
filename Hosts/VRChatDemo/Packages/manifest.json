@@ -46,6 +46,7 @@
     "com.unity.modules.xr": "1.0.0",
     "com.unity.test-framework": "1.1.33",
     "com.portalflow.xerox": "file:../../../Packages/com.portalflow.xerox",
-    "com.portalflow.xerox.story": "file:../../../Packages/com.portalflow.xerox.story"
+    "com.portalflow.xerox.story": "file:../../../Packages/com.portalflow.xerox.story",
+    "com.portalflow.xerox.mcp": "file:../../../Packages/com.portalflow.xerox.mcp"
   }
 }
