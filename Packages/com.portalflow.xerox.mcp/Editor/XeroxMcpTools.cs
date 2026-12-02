@@ -265,7 +265,8 @@ namespace PortalFlow.Xerox.Mcp
                     if (!node.portsIn.TryGetValue(index, out var port) || port.connections.Any())
                         throw new ArgumentException("Select an unconnected value input.");
                     var value = FromJson(op["value"] ?? throw new ArgumentException("Supply a value."), port.portType);
-                    if (apply) WithUndo(asset, view, () => node.SetNewValue(value, index, port.portType));
+                    var valueType = port.portType == typeof(object) && value != null ? value.GetType() : port.portType;
+                    if (apply) WithUndo(asset, view, () => node.SetNewValue(value, index, valueType));
                     detail = port.portName;
                     break;
                 case "remove":

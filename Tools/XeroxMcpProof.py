@@ -107,6 +107,8 @@ def run(project, token, bake, undo_signal=None):
         marker = "XEROX_MCP_NATIVE_RUNTIME_PASS_" + token
         literal = client.call("edit_udon", asset=runtime, apply=True, expected_revision=log["revision"],
                               operation={"kind": "set_value", "uid": log["detail"], "input": 0, "value": marker})
+        runtime_nodes = client.call("inspect", asset=runtime)["nodes"]
+        assert next(node for node in runtime_nodes if node["uid"] == log["detail"])["defaults"][0] == marker
         client.call("edit_udon", asset=runtime, apply=True, expected_revision=literal["revision"],
                     operation={"kind": "connect", "from": trigger["detail"], "to": log["detail"],
                                "output": 0, "input": 0, "flow": True})

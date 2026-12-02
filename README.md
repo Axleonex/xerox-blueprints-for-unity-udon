@@ -12,7 +12,7 @@ Xerox is a standalone Unity tooling project for VRChat Udon. Xerox Story Pack ad
 
 ## Open the editable demo
 
-Use Unity **2022.3.22f1** and VRChat Worlds **3.10.6**. The project's UPM manifest points to the two source packages in this repository. The VPM manifest records the SDK pin. On a workstation provisioned with the exact local G: SDK snapshot, run the following inside the G-only launcher before opening the project.
+Use Unity **2022.3.22f1** and VRChat Worlds **3.10.6**. The project's UPM manifest points to the Xerox, Story Pack, and MCP source packages in this repository. The VPM manifest records the SDK pin. On a workstation provisioned with the exact local G: SDK snapshot, run the following inside the G-only launcher before opening the project.
 
 ~~~powershell
 python -B G:/LapArt/Projects/Xerox/Tools/RestoreUnityDependencies.py --host G:/LapArt/Projects/Xerox/Hosts/VRChatDemo --vendor G:/LapArt/output/Xerox/dependencies/Worlds-3.10.6
@@ -50,3 +50,5 @@ python -B G:/LapArt/Projects/Xerox/Tools/XeroxMcpServer.py --project G:/LapArt/P
 The Cooldown recipe uses the imported sample graph as its donor. The Synced Door operation uses scene behaviour IDs from an open saved scene. Save the scene after changing its door bindings. Use the native graph sidebar for variable declarations and the VRChat SDK's **Build & Test** for local client testing.
 
 To use the bridge in a separate Unity project, install Xerox, Story Pack, and Xerox MCP in that order. Pass `--include-mcp` to `Tools/BuildPackages.py` to include the optional package and stdio server in a local release.
+
+[MCP preview downloads](G:/LapArt/output/Xerox/releases/mcp-preview.1/README.md)
