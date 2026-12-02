@@ -1,6 +1,6 @@
 ---
 id: PF-XEROX-SEPARATION-20261202
-status: in_verification
+status: verified_vcc_registration_pending
 date: 2026-12-02
 owner: Xerox
 ---
@@ -17,7 +17,7 @@ owner: Xerox
 
 **Toolchain.** For Xerox, reproduce the verified Unity 2022.3.22f1 and VRChat Worlds 3.10.6 combination first. PortalFlow uses its own existing project pins. Test with UPM tarballs and the pinned VRChat SDK. A separate VCC package listing can follow if needed.
 
-**Execution checkpoint.** The new repository and local release are built. [Current verification results](G:/LapArt/output/Xerox/verification/PF-XEROX-SEPARATION-20261202/RESULTS.md)
+**Execution checkpoint.** The standalone packages, editable demo, upgrade, Story Pack, and both PortalFlow host checks passed. Creator Companion project-list registration is pending because the installed companion stores that data on C:. [Current verification results](G:/LapArt/output/Xerox/verification/PF-XEROX-SEPARATION-20261202/RESULTS.md)
 
 ## Current ownership and evidence
 
@@ -149,4 +149,4 @@ foreach ($required in 'com.portalflow.xerox','com.portalflow.xerox.story','com.v
 - [ ] **5.2 Record what was verified.** Save source paths and Git revisions, the independently resolved package lists, release and asset checksums, and the test receipts together. The split passes when both products resolve and run independently, and an existing Xerox world copy opens using the new release.
 - [ ] **5.3 Restore if a phase fails.** Restore the previous manifest and lockfile together from the recorded preimage and reinstall the exact prior tarballs. Reopen the original Unity project at its prior path using its recorded SDK and editor. Keep the failed result in the new verification folder so the retry has evidence. Retire the historical source copy only after the rollback path and cutover are verified.
 
-**Scope of this document.** This proposes the migration. It does not authorize file moves, Git remotes or merges, a technical package-ID change, or public distribution.
+**Scope of this document.** The owner approved the local migration. The release uses the existing package identifiers and the recorded recovery inputs.
