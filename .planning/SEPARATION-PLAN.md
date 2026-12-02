@@ -1,6 +1,6 @@
 ---
 id: PF-XEROX-SEPARATION-20261202
-status: proposed
+status: in_verification
 date: 2026-12-02
 owner: Xerox
 ---
@@ -16,6 +16,8 @@ owner: Xerox
 **Architecture.** PortalFlow owns publishing, conversion, and its existing add-ons. Xerox owns the Udon tooling, Story Pack, sample worlds, and their verification. Separate the source, projects, and distribution first. Keep the package identifiers used by existing Unity projects during the move.
 
 **Toolchain.** For Xerox, reproduce the verified Unity 2022.3.22f1 and VRChat Worlds 3.10.6 combination first. PortalFlow uses its own existing project pins. Test with UPM tarballs and the pinned VRChat SDK. A separate VCC package listing can follow if needed.
+
+**Execution checkpoint.** The new repository and local release are built. [Current verification results](G:/LapArt/output/Xerox/verification/PF-XEROX-SEPARATION-20261202/RESULTS.md)
 
 ## Current ownership and evidence
 

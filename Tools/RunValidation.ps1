@@ -51,9 +51,15 @@ $utf8=[Text.UTF8Encoding]::new($false)
 function Digest($path){(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()}
 function Receipt($name,$payload){[IO.File]::WriteAllText((Join-Path $out $name),($payload|ConvertTo-Json -Depth 7)+[Environment]::NewLine,$utf8)}
 function RequireIdle {
-    if(Get-Process -Name Unity,VRChat -ErrorAction SilentlyContinue){ throw 'Another Unity or VRChat process is active.' }
+    if($Phase -in @('Prepare','Reopen')){
+        if(Get-QualificationBlockingWorkload -HostPath $hostPath -EditorOnly){throw 'The story validation project is already open.'}
+    } elseif(Get-Process -Name Unity,VRChat -ErrorAction SilentlyContinue) {
+        throw 'Another Unity or VRChat process is active.'
+    }
 }
 
+. "$PSScriptRoot/WaitOwnedUnityExit.ps1"
+. $ResourceGuardPath
 RequireIdle
 if ((Digest $archive) -cne $story.sha256 -or (Digest (Join-Path $ReleasePath $base.archive)) -cne $base.sha256) {
     throw 'Release archive checksums differ from the release manifest.'
@@ -141,7 +147,6 @@ $env:XEROX_STORY_VALIDATION_OUTPUT=$out
 $env:XEROX_STORY_VALIDATION_HOST=$hostPath
 $env:XEROX_STORY_VERSION=$story.version
 $env:XEROX_BASE_VERSION=$base.version
-. $ResourceGuardPath
 $lease=Enter-QualificationHostLease -HostPath $hostPath -BudgetGB 4
 $proc=$null
 $started=[DateTime]::UtcNow
@@ -153,12 +158,13 @@ try {
         '-executeMethod',"StoryPackValidation.$Phase",'-logFile',('"'+$editorLog+'"'))
     if($Phase -ne 'LocalTest' -or $LocalBatch){$arguments=@('-batchmode','-force-d3d12')+$arguments}
     else{$arguments=@('-force-d3d11')+$arguments}
+    if($Phase -in @('Prepare','Reopen')){$arguments+=@('--burst-disable-compilation')}
     $proc=Start-Process -FilePath $editor -ArgumentList $arguments -WorkingDirectory $hostPath -WindowStyle Hidden -PassThru
     $null=$proc.Handle
     $birth=$proc.StartTime.ToUniversalTime().Ticks
     Receipt "$Phase-$runId-PROCESS.json" @{pid=$proc.Id;birth_ticks=$birth;phase=$Phase;log=$editorLog;archive_sha256=(Digest $archive)}
-    if(!$proc.WaitForExit(1200000)){throw "Owned editor did not finish: $($proc.Id)"}
-    Receipt "$Phase-$runId-EXIT.json" @{pid=$proc.Id;birth_ticks=$birth;phase=$Phase;exit_code=$proc.ExitCode;log=$editorLog}
+    $shutdownForced=Wait-OwnedUnityExit $proc $editorLog
+    Receipt "$Phase-$runId-EXIT.json" @{pid=$proc.Id;birth_ticks=$birth;phase=$Phase;exit_code=$proc.ExitCode;forced_shutdown=$shutdownForced;log=$editorLog}
     Write-Output "$Phase exit $($proc.ExitCode) $editorLog"
     exit $proc.ExitCode
 } finally {

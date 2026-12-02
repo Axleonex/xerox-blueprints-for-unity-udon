@@ -14,6 +14,7 @@ foreach($p in @($hostResolved,$outFull,$ResourceGuardPath,$env:TEMP,$env:UPM_CAC
     if([string]::IsNullOrEmpty($p) -or [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($p)) -cne 'G:\'){throw 'Run only through the G-only launcher.'}
 }
 New-Item -ItemType Directory -Path $outFull -Force | Out-Null
+. "$PSScriptRoot/WaitOwnedUnityExit.ps1"
 . $ResourceGuardPath
 if(Get-QualificationBlockingWorkload -HostPath $hostResolved -EditorOnly){throw 'Another Unity workload owns the editor slot.'}
 $lease=Enter-QualificationHostLease -HostPath $hostResolved -BudgetGB 4
@@ -30,8 +31,8 @@ try{
     $arguments=@('-batchmode','-force-d3d12','-buildTarget','Win64','-job-worker-count','2','-projectPath',('"{0}"' -f $hostResolved),'-executeMethod',$Method,'-logFile',('"{0}"' -f $log))
     $process=Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory $hostResolved -WindowStyle Hidden -PassThru
     @{pid=$process.Id; birth_utc=$process.StartTime.ToUniversalTime().ToString('o'); log=$log; method=$Method} | ConvertTo-Json | Set-Content (Join-Path $outFull "$Run-PROCESS.json")
-    if(!$process.WaitForExit(480000)){throw "Owned Unity process $($process.Id) still running."}
-    @{pid=$process.Id; result=$process.ExitCode; end_utc=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content (Join-Path $outFull "$Run-EXIT.json")
+    $shutdownForced=Wait-OwnedUnityExit $process $log
+    @{pid=$process.Id; result=$process.ExitCode; forced_shutdown=$shutdownForced; end_utc=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content (Join-Path $outFull "$Run-EXIT.json")
     exit $process.ExitCode
 } finally {
     Exit-QualificationHostLease $lease
