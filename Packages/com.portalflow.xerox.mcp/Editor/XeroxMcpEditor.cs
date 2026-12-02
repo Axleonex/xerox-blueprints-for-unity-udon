@@ -155,6 +155,11 @@ namespace PortalFlow.Xerox.Mcp
                 catch (Exception error)
                 {
                     response = new JObject { ["error"] = error.GetBaseException().Message };
+                    if (error is XeroxMcpException typed)
+                    {
+                        response["error_code"] = typed.Code;
+                        if (typed.Details != null) response["error_details"] = typed.Details;
+                    }
                 }
                 Publish(Path.Combine(mailbox, id + ".response.json"), response);
             }

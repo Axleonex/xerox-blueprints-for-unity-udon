@@ -51,4 +51,14 @@ The Cooldown recipe uses the imported sample graph as its donor. The Synced Door
 
 To use the bridge in a separate Unity project, install Xerox, Story Pack, and Xerox MCP in that order. Pass `--include-mcp` to `Tools/BuildPackages.py` to include the optional package and stdio server in a local release.
 
-[MCP preview downloads](G:/LapArt/output/Xerox/releases/mcp-preview.1/README.md)
+[MCP preview downloads](G:/LapArt/output/Xerox/releases/mcp-preview.2/README.md)
+
+### Compact discovery and batch edits
+
+- Use `xerox_catalog` with `view: "compact"` and a small `limit` to find candidates. Add `id` for an exact definition, `placeable: true` for eligible Udon nodes, or `tags` for topics such as `flow-control`, `networking`, and `dialogue`. Use the default full view to read the selected node's help and pins.
+- To find nodes that accept a Boolean output, add `pin: {"direction": "input", "type": "System.Boolean"}`. Use `{"direction": "input", "flow": true}` for an execution output. The final connection is checked in Unity.
+- Use `xerox_inspect` with `view: "summary"` to fetch a revision and node count, or `node_ids` to inspect selected graph nodes. Both views return the same revision as full inspection.
+- For stock Udon edits, pass `operations` to `xerox_edit_udon`. A place operation can declare an alias such as `"as": "$trigger"` for later operations. Preview checks definitions and references without changing the graph. Apply with the preview revision and set `compile: true` to compile the completed batch. The batch is a single Unity Undo step. Synced Door and recipes still use their individual operations.
+- Clients that list MCP prompts can request `wire_udon`, `wire_synced_door`, or `branch_dialogue`. Each accepts an optional Unity asset path or GUID.
+
+[Efficiency plan](.planning/MCP-EFFICIENCY-PLAN.md) · [Verification and measurements](G:/LapArt/output/Xerox/verification/PF-XEROX-MCP-EFFICIENCY-20261202/RESULTS.md)

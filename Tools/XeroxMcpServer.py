@@ -1,6 +1,7 @@
 """Local stdio MCP server for the Xerox Unity editor."""
 import argparse
 import json
+import math
 import re
 import sys
 import time
@@ -13,6 +14,9 @@ TEXT = {"type": "string"}
 BOOL = {"type": "boolean"}
 NUMBER = {"type": "number"}
 INDEX = {"type": "integer", "minimum": 0}
+OBJECT = {"type": "object"}
+REVISION = {"type": "string"}
+TAGS = ("flow-control", "networking", "dialogue", "player", "audio", "animation", "physics", "ui")
 PAGE = {"query": TEXT, "offset": INDEX, "limit": {"type": "integer", "minimum": 1, "maximum": 100}}
 ASSET = {"asset": {"type": "string", "description": "A Unity asset path or GUID from xerox_assets."}}
 EDIT = {**ASSET, "apply": {"type": "boolean", "description": "Omit for preview."},
@@ -27,66 +31,152 @@ def obj(properties, required=()):
     return {"type": "object", "properties": properties, "required": list(required), "additionalProperties": False}
 
 
-def tool(name, summary, properties=None, required=(), read_only=True, destructive=False):
+def array(items, maximum, minimum=1):
+    return {"type": "array", "items": items, "minItems": minimum, "maxItems": maximum}
+
+
+def operation(kind, fields, required=()):
+    return obj({"kind": {"const": kind}, **fields}, ("kind", *required))
+
+
+def choices(operations):
+    return {"oneOf": list(operations)}
+
+
+POSITION = {"x": NUMBER, "y": NUMBER}
+NODE_ID = {"id": TEXT, **POSITION}
+WIRE = {"from": TEXT, "to": TEXT, "input": INDEX, "output": INDEX, "flow": BOOL}
+STOCK = (
+    operation("place", NODE_ID, ("id",)),
+    operation("connect", WIRE, ("from", "to", "input", "output")),
+    operation("disconnect", WIRE, ("from", "to", "input", "output")),
+    operation("set_value", {"uid": TEXT, "input": INDEX, "value": {}}, ("uid", "input", "value")),
+    operation("remove", {"uid": TEXT}, ("uid",)),
+)
+BATCH_REFS = tuple({"$ref": "#/$defs/" + spec["properties"]["kind"]["const"]} for spec in STOCK[1:])
+SINGLE = choices((STOCK[0], *BATCH_REFS,
+    operation("place_with_receiver", NODE_ID, ("id",)),
+    operation("recipe", {**NODE_ID, "count": INDEX, "donor": TEXT, "seconds": NUMBER}, ("id",)),
+    operation("door", {"uid": TEXT, "caller": TEXT, "target": TEXT, "open": BOOL}, ("uid", "caller", "target")),
+))
+BATCH = choices((operation("place", {**NODE_ID, "as": {"type": "string", "pattern": r"^\$[A-Za-z][A-Za-z0-9_]{0,31}$"}},
+                           ("id",)), *BATCH_REFS))
+STORY = choices((
+    operation("put_node", {"id": TEXT, "fields": OBJECT}, ("id", "fields")),
+    operation("remove_node", {"id": TEXT}, ("id",)),
+    operation("settings", {"fields": OBJECT}, ("fields",)),
+))
+
+
+def tool(name, summary, properties=None, required=(), read_only=True, destructive=False, output=None):
     return {"name": "xerox_" + name, "description": summary, "inputSchema": obj(properties or {}, required),
-            "annotations": {"readOnlyHint": read_only, "destructiveHint": destructive, "openWorldHint": False}}
+            "annotations": {"readOnlyHint": read_only, "destructiveHint": destructive, "openWorldHint": False},
+            "outputSchema": {"type": "object", "properties": output, "required": list(output)}}
 
 
+PAGE_RESULT = {"items": {"type": "array", "items": OBJECT}, "next_offset": {"type": ["integer", "null"]}}
+EDIT_RESULT = {"applied": BOOL, "revision": REVISION}
 TOOLS = [
-    tool("status", "Report installed Unity, VRChat Worlds SDK and graph editing support."),
-    tool("catalog", "Search native SDK nodes, Blueprint and Bolt matches and references, Xerox recipes, and Story Pack operations.",
-         {**PAGE, "source": enum("all", "udon", "blueprint", "bolt", "recipe", "story")}),
-    tool("assets", "List project Udon Graph, Story Pack, and Xerox contract assets.",
-         {**PAGE, "kind": enum("all", "udon", "story", "contract")}),
-    tool("scene_behaviours", "Find Udon behaviours in open saved scenes and their Unity GlobalObjectIds.", PAGE),
-    tool("inspect", "Read graph nodes, wires, defaults, story fields, or contracts and return their revision.", ASSET, ("asset",)),
+    tool("status", "Report installed Unity, Worlds SDK, and editing support.",
+         output={"unity": TEXT, "worlds_sdk": {"type": ["string", "null"]}, "editing_enabled": BOOL,
+                 "udon_editing_supported": BOOL}),
+    tool("catalog", "Find Udon nodes, Blueprint/Bolt matches, recipes, and story operations. Use a compact view for discovery.",
+         {**PAGE, "source": enum("all", "udon", "blueprint", "bolt", "recipe", "story"),
+          "id": TEXT, "view": enum("full", "compact"), "tags": array(enum(*TAGS), len(TAGS)), "placeable": BOOL,
+          "pin": obj({"direction": enum("input", "output"), "flow": BOOL, "type": TEXT}, ("direction",))},
+         output=PAGE_RESULT),
+    tool("assets", "List Udon Graph, Story Pack, and Xerox contract assets with GUIDs.",
+         {**PAGE, "kind": enum("all", "udon", "story", "contract")}, output=PAGE_RESULT),
+    tool("scene_behaviours", "Find saved scene Udon behaviours and IDs for scene bindings.", PAGE, output=PAGE_RESULT),
+    tool("inspect", "Read an asset and its revision. Use summary for identity or node_ids for a subset.",
+         {**ASSET, "view": enum("full", "summary"), "node_ids": array(TEXT, 100)}, ("asset",),
+         output={"kind": TEXT, "path": TEXT, "id": TEXT, "revision": REVISION}),
     tool("validate", "Validate a Story or contract, or read Udon diagnostics. compile=true runs the native SDK compiler and requires editing.",
-         {**ASSET, "compile": BOOL, "target": TEXT}, ("asset",), False),
-    tool("edit_udon", "Preview or apply an Undoable stock Udon graph edit.",
-         {**EDIT, "operation": obj({
-             "kind": enum("place", "place_with_receiver", "recipe", "door", "connect", "disconnect", "set_value", "remove"),
-             "id": TEXT, "uid": TEXT, "from": TEXT, "to": TEXT, "input": INDEX, "output": INDEX, "flow": BOOL,
-             "x": NUMBER, "y": NUMBER, "value": {"description": "Typed JSON value or a Unity GlobalObjectId."},
-             "count": INDEX, "donor": TEXT, "seconds": NUMBER, "caller": TEXT, "target": TEXT, "open": BOOL,
-         }, ("kind",))}, ("asset", "operation"), False, True),
+         {**ASSET, "compile": BOOL, "target": TEXT}, ("asset",), False, output={"valid": BOOL}),
+    tool("edit_udon", "Preview or apply a single edit or an Undoable stock batch. Bind earlier place results with $aliases.",
+         {**EDIT, "operation": SINGLE, "operations": array(BATCH, 32), "compile": BOOL},
+         ("asset",), False, True, EDIT_RESULT),
     tool("edit_story", "Preview or apply a batch of Story Pack edits. Fields use the casing returned by xerox_inspect.",
-         {**EDIT, "operations": {"type": "array", "minItems": 1, "maxItems": 100, "items": obj({
-             "kind": enum("put_node", "remove_node", "settings"), "id": TEXT, "fields": {"type": "object"}
-         }, ("kind",))}}, ("asset", "operations"), False, True),
+         {**EDIT, "operations": array(STORY, 100)}, ("asset", "operations"), False, True, EDIT_RESULT),
     tool("create_graph", "Create a new native Udon graph or Story Pack asset.",
-         {"kind": enum("udon", "story"), "path": TEXT}, ("kind", "path"), False),
+         {"kind": enum("udon", "story"), "path": TEXT}, ("kind", "path"), False,
+         output={"kind": TEXT, "path": TEXT, "id": TEXT, "revision": REVISION}),
     tool("bake_story", "Compile a Story graph and bake a prefab at a new path.",
-         {**ASSET, "path": TEXT, "expected_revision": TEXT}, ("asset", "path", "expected_revision"), False),
+         {**ASSET, "path": TEXT, "expected_revision": TEXT}, ("asset", "path", "expected_revision"), False,
+         output={"path": TEXT}),
 ]
 BY_NAME = {spec["name"]: spec for spec in TOOLS}
+UDON_SCHEMA = BY_NAME["xerox_edit_udon"]["inputSchema"]
+UDON_SCHEMA["oneOf"] = [{"required": ["operation"]}, {"required": ["operations"]}]
+UDON_SCHEMA["$defs"] = {spec["properties"]["kind"]["const"]: spec for spec in STOCK[1:]}
+
+WORKFLOWS = {
+    "wire_udon": ("Wire native Udon nodes",
+        "Find the exact node IDs with a compact catalog search. Inspect the target graph or use its revision summary. "
+        "Preview a stock operations batch with $aliases on place operations, then apply the same batch with the preview revision "
+        "and compile=true. Check validation and the relevant node IDs."),
+    "wire_synced_door": ("Connect a Synced Door",
+        "Find the saved scene caller and target with xerox_scene_behaviours. Validate the door contract and use an unwired native Interact. "
+        "Preview a door operation with the Interact UID, caller ID and target ID. Apply against the returned revision, inspect the Interact wiring, "
+        "and save the scene in Unity for the binding to persist."),
+    "branch_dialogue": ("Add a branching Story Pack conversation",
+        "Inspect the Story Pack graph for its entry and the IDs to connect. Preview a batch that adds Choice and Dialogue nodes, "
+        "points the choice targets at those nodes, and connects the branches to an existing continuation. Apply against the preview revision, "
+        "validate the saved story and bake only if a new prefab is needed."),
+}
 
 
 class BridgeError(Exception):
-    pass
+    def __init__(self, message, code="unity_error", details=None):
+        super().__init__(message)
+        self.code = code
+        self.details = details
 
 
-def check(value, spec, field):
+def invalid(message):
+    raise BridgeError(message, "invalid_arguments")
+
+
+def check(value, spec, field, definitions):
+    if "oneOf" in spec:
+        options = [definitions[option["$ref"].rsplit("/", 1)[-1]] if "$ref" in option else option
+                   for option in spec["oneOf"]]
+        if "properties" in options[0]:
+            kind = value.get("kind") if isinstance(value, dict) else None
+            selected = next((option for option in options if option["properties"]["kind"]["const"] == kind), None)
+            if selected is None:
+                invalid(f"{field}.kind is missing or unsupported.")
+            check(value, selected, field, definitions)
+        elif not isinstance(value, dict) or sum(set(option["required"]) <= value.keys() for option in options) != 1:
+            invalid(f"{field} requires exactly one of operation or operations.")
     kind = spec.get("type")
     types = {"string": str, "boolean": bool, "integer": int, "number": (int, float), "object": dict, "array": list}
     if kind and (not isinstance(value, types[kind]) or (type(value) is bool and kind in ("integer", "number"))):
-        raise BridgeError(f"{field} must be {kind}.")
+        invalid(f"{field} must be {kind}.")
     if "enum" in spec and value not in spec["enum"]:
-        raise BridgeError(f"Unsupported {field}.")
+        invalid(f"Unsupported {field}.")
+    if kind == "number" and isinstance(value, float) and not math.isfinite(value):
+        invalid(f"{field} must be finite.")
+    if "pattern" in spec and not re.fullmatch(spec["pattern"], value):
+        invalid(f"{field} must be a $node_alias.")
     if ("minimum" in spec and value < spec["minimum"]) or ("maximum" in spec and value > spec["maximum"]):
-        raise BridgeError(f"{field} is out of range.")
+        invalid(f"{field} is out of range.")
     if kind == "object":
         properties = spec.get("properties", {})
-        if set(spec.get("required", ())) - value.keys() or (
-                spec.get("additionalProperties") is False and value.keys() - properties.keys()):
-            raise BridgeError(f"Invalid fields for {field}.")
+        missing = set(spec.get("required", ())) - value.keys()
+        if missing:
+            invalid(f"{field} is missing {', '.join(sorted(missing))}.")
+        extra = value.keys() - properties.keys()
+        if spec.get("additionalProperties") is False and extra:
+            invalid(f"{field} has unsupported fields: {', '.join(sorted(extra))}.")
         for name, item in value.items():
             if name in properties:
-                check(item, properties[name], f"{field}.{name}")
+                check(item, properties[name], f"{field}.{name}", definitions)
     if kind == "array":
         if not spec.get("minItems", 0) <= len(value) <= spec.get("maxItems", MAX_BYTES):
-            raise BridgeError(f"{field} has an invalid length.")
-        for item in value:
-            check(item, spec.get("items", {}), field)
+            invalid(f"{field} has an invalid length.")
+        for index, item in enumerate(value):
+            check(item, spec.get("items", {}), f"{field}[{index}]", definitions)
 
 class UnityBridge:
     def __init__(self, project, timeout):
@@ -127,7 +217,7 @@ class UnityBridge:
                 if payload is not None:
                     data = json.loads(payload)
                     if "error" in data:
-                        raise BridgeError(data["error"])
+                        raise BridgeError(data["error"], data.get("error_code", "unity_error"), data.get("error_details"))
                     return data
                 time.sleep(.10)
             raise BridgeError("Unity did not reply before the deadline. Inspect the asset before retrying an edit.")
@@ -161,26 +251,58 @@ class Server:
         if method == "initialize":
             requested = params.get("protocolVersion")
             self.version = requested if requested in PROTOCOLS else PROTOCOLS[0]
-            return {"protocolVersion": self.version, "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "xerox", "version": "0.1.0"}}, None
+            return {"protocolVersion": self.version, "capabilities": {"tools": {}, "prompts": {}},
+                    "serverInfo": {"name": "xerox", "version": "0.2.0"}}, None
         if method == "ping":
             return {}, None
-        if method not in ("tools/list", "tools/call"):
+        if method not in ("tools/list", "tools/call", "prompts/list", "prompts/get"):
             return None, error(-32601, "Method not found")
         if self.version is None:
             return None, error(-32002, "Initialize the server first")
         if method == "tools/list":
-            return {"tools": TOOLS}, None
+            return {"tools": TOOLS if self.version in PROTOCOLS[:2] else [
+                {k: v for k, v in spec.items() if k != "outputSchema"} for spec in TOOLS]}, None
+        if method == "prompts/list":
+            return {"prompts": [{"name": name, "description": title,
+                                "arguments": [{"name": "asset", "description": "Optional Unity path or GUID."}]}
+                                for name, (title, _) in WORKFLOWS.items()]}, None
+        if method == "prompts/get":
+            name = params.get("name")
+            arguments = params.get("arguments", {})
+            if (not isinstance(name, str) or name not in WORKFLOWS or not isinstance(arguments, dict) or
+                    arguments.keys() - {"asset"} or ("asset" in arguments and not isinstance(arguments["asset"], str))):
+                return None, error(-32602, "Unknown workflow or unexpected arguments")
+            title, instructions = WORKFLOWS[name]
+            if target := arguments.get("asset"):
+                instructions = f"Target Unity asset {json.dumps(target)}. {instructions}"
+            return {"description": title, "messages": [
+                {"role": "user", "content": {"type": "text", "text": instructions}}]}, None
         name = params.get("name")
         if not isinstance(name, str) or name not in BY_NAME:
             return None, error(-32602, "Unknown tool")
         args = params.get("arguments", {})
         try:
-            check(args, BY_NAME[name]["inputSchema"], "arguments")
+            schema = BY_NAME[name]["inputSchema"]
+            check(args, schema, "arguments", schema.get("$defs", {}))
+            if args.get("apply") and not str(args.get("expected_revision", "")).strip():
+                invalid("expected_revision is required when apply=true.")
+            if name == "xerox_edit_udon" and "compile" in args and "operations" not in args:
+                invalid("compile is available for an operations batch.")
+            if name == "xerox_catalog" and "pin" in args:
+                pin = args["pin"]
+                if bool(pin.get("flow")) == bool(pin.get("type")):
+                    invalid("Supply exactly one pin type or flow=true.")
+            if name == "xerox_inspect" and args.get("view") == "summary" and "node_ids" in args:
+                invalid("Choose a summary or selected nodes.")
             data = self.bridge.call(name, args)
         except BridgeError as reason:
-            return {"isError": True, "content": [{"type": "text", "text": str(reason)}]}, None
-        result = {"content": [{"type": "text", "text": json.dumps(data, ensure_ascii=True)}]}
+            result = {"isError": True, "content": [{"type": "text", "text": str(reason)}]}
+            if self.version in PROTOCOLS[:2]:
+                result["structuredContent"] = {"code": reason.code, "message": str(reason)}
+                if reason.details is not None:
+                    result["structuredContent"]["details"] = reason.details
+            return result, None
+        result = {"content": [{"type": "text", "text": json.dumps(data, ensure_ascii=True, separators=(",", ":"))}]}
         if self.version in PROTOCOLS[:2]:
             result["structuredContent"] = data
         return result, None

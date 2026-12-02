@@ -15,6 +15,7 @@ using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VRC.Udon;
+using VRC.Udon.Editor;
 using VRC.Udon.Editor.ProgramSources.UdonGraphProgram;
 using VRC.Udon.Editor.ProgramSources.UdonGraphProgram.UI.GraphView;
 using VRC.Udon.ProgramSources;
@@ -22,6 +23,18 @@ using Object = UnityEngine.Object;
 
 namespace PortalFlow.Xerox.Mcp
 {
+    internal sealed class XeroxMcpException : InvalidOperationException
+    {
+        public string Code { get; }
+        public JObject Details { get; }
+
+        public XeroxMcpException(string code, string message, JObject details = null) : base(message)
+        {
+            Code = code;
+            Details = details;
+        }
+    }
+
     public static class XeroxMcpTools
     {
         private static readonly Lazy<XeroxNodeEntry[]> References = new Lazy<XeroxNodeEntry[]>(XeroxNodeSearch.LoadLibraryReferences);
@@ -38,7 +51,7 @@ namespace PortalFlow.Xerox.Mcp
                 case "xerox_catalog": return Catalog(args);
                 case "xerox_assets": return Assets(args);
                 case "xerox_scene_behaviours": return SceneBindings(args);
-                case "xerox_inspect": return Inspect(Load(args));
+                case "xerox_inspect": return InspectView(Load(args), args);
                 case "xerox_validate": return Validate(args);
                 case "xerox_edit_udon": return EditUdon(args);
                 case "xerox_edit_story": return EditStory(args);
@@ -55,41 +68,129 @@ namespace PortalFlow.Xerox.Mcp
         {
             string query = args.Value<string>("query") ?? "";
             string source = args.Value<string>("source") ?? "all";
+            string id = args.Value<string>("id");
+            bool compact = args.Value<string>("view") == "compact";
+            bool? placeable = args.Value<bool?>("placeable");
+            var tags = (args["tags"] as JArray)?.Values<string>().ToArray() ?? Array.Empty<string>();
+            var pin = args["pin"] is JObject filter ? SearchPin(filter) : null;
+            bool editable = XeroxStockNodePlacement.SupportsEditing;
+            bool Select(string rowId, bool canPlace, string[] rowTags) =>
+                (id == null || rowId == id) && (!placeable.HasValue || placeable.Value == canPlace) &&
+                tags.All(tag => rowTags.Contains(tag));
             IEnumerable<JObject> rows = Enumerable.Empty<JObject>();
             if (new[] { "all", "udon", "blueprint", "bolt" }.Contains(source))
             {
                 var catalog = XeroxUdonNodeCatalog.Current;
                 var prefix = source is "blueprint" or "bolt" ? source + " " : "";
-                var entries = query.Length == 0 && prefix == "" ? catalog.Entries : catalog.Find(prefix + query, limit: int.MaxValue);
-                if (source != "udon")
-                    entries = entries.Concat(References.Value.Where(entry =>
-                        (source != "blueprint" || !string.IsNullOrEmpty(entry.Library?.blueprints)) &&
-                        (source != "bolt" || !string.IsNullOrEmpty(entry.Library?.bolt)) &&
-                        Match(entry.Id + " " + entry.Title + " " + entry.Library?.blueprints + " " + entry.Library?.bolt, query)))
-                        .GroupBy(entry => entry.Id, StringComparer.Ordinal).Select(group => group.First()).ToArray();
-                rows = entries.Select(entry => new JObject
+                var exact = id == null ? null : catalog.Exact(id);
+                IEnumerable<XeroxNodeEntry> entries = id == null
+                    ? query.Length == 0 && prefix == "" ? catalog.Entries : catalog.Find(prefix + query, limit: int.MaxValue)
+                    : exact != null && Match(exact.Id + " " + exact.Title + " " + exact.Library?.blueprints + " " + exact.Library?.bolt, query) &&
+                      LibrarySource(exact, source) ? new[] { exact } : Array.Empty<XeroxNodeEntry>();
+                if (source != "udon" && (id == null || exact == null))
                 {
-                    ["id"] = entry.Id, ["title"] = entry.Title, ["category"] = entry.Category,
-                    ["can_place"] = entry.CanPlace && XeroxStockNodePlacement.SupportsEditing,
-                    ["reference_reason"] = entry.Library?.referenceStatus,
-                    ["library"] = entry.Library == null ? null : JObject.FromObject(entry.Library),
-                    ["help"] = entry.Help == null ? null : JObject.FromObject(entry.Help),
-                    ["ports"] = new JArray(entry.Pins.Select(pin => new JObject
-                        { ["name"] = pin.Name, ["type"] = pin.Type?.FullName, ["output"] = pin.Output, ["flow"] = pin.Flow }))
+                    var seen = new HashSet<string>(StringComparer.Ordinal);
+                    entries = entries.Concat(References.Value.Where(entry =>
+                            (id == null || entry.Id == id) && LibrarySource(entry, source) &&
+                            Match(entry.Id + " " + entry.Title + " " + entry.Library?.blueprints + " " + entry.Library?.bolt, query)))
+                        .Where(entry => seen.Add(entry.Id));
+                }
+                rows = entries.Where(entry => pin == null || entry.Pins.Any(candidate => candidate.Matches(pin)))
+                    .Select(entry => (entry, tags: CatalogTags(entry.Id)))
+                    .Where(row => Select(row.entry.Id, row.entry.CanPlace && editable, row.tags))
+                    .Select(row =>
+                {
+                    var entry = row.entry;
+                    var result = new JObject
+                    {
+                        ["id"] = entry.Id, ["title"] = entry.Title, ["category"] = entry.Category,
+                        ["can_place"] = entry.CanPlace && editable
+                    };
+                    if (compact || tags.Length > 0) result["tags"] = new JArray(row.tags);
+                    if (!compact || !string.IsNullOrEmpty(entry.Library?.referenceStatus))
+                        result["reference_reason"] = entry.Library?.referenceStatus;
+                    if (!compact)
+                    {
+                        result["library"] = entry.Library == null ? null : JObject.FromObject(entry.Library);
+                        result["help"] = entry.Help == null ? null : JObject.FromObject(entry.Help);
+                        result["ports"] = new JArray(entry.Pins.Select(port => new JObject
+                            { ["name"] = port.Name, ["type"] = port.Type?.FullName, ["output"] = port.Output, ["flow"] = port.Flow }));
+                    }
+                    return result;
                 });
             }
-            if (source is "all" or "recipe")
+            if (pin == null && (source is "all" or "recipe"))
             {
                 var ids = XeroxFlowRecipes.Kinds.Select(kind => XeroxFlowRecipes.IdPrefix + kind)
                     .Concat(Enum.GetNames(typeof(XeroxTrailBufferRecipes.Kind)).Select(kind => XeroxTrailBufferRecipes.IdPrefix + kind))
                     .Concat(new[] { "xerox.cooldown", "xerox.synced_door" });
-                rows = rows.Concat(ids.Where(id => Match(id, query)).Select(id =>
-                    new JObject { ["id"] = id, ["category"] = "recipe", ["can_place"] = XeroxStockNodePlacement.SupportsEditing }));
+                rows = rows.Concat(ids.Where(recipe => Match(recipe, query))
+                    .Select(recipe => (recipe, tags: CatalogTags(recipe)))
+                    .Where(row => Select(row.recipe, editable, row.tags))
+                    .Select(row =>
+                    {
+                        var result = new JObject { ["id"] = row.recipe, ["category"] = "recipe", ["can_place"] = editable };
+                        if (compact || tags.Length > 0)
+                        {
+                            result["tags"] = new JArray(row.tags);
+                            result["operation"] = row.recipe == "xerox.synced_door" ? "door" : "recipe";
+                        }
+                        return result;
+                    }));
             }
-            if (source is "all" or "story")
-                rows = rows.Concat(Enum.GetNames(typeof(StoryOp)).Where(op => Match(op, query))
-                    .Select(op => new JObject { ["id"] = op, ["category"] = "story" }));
+            if (pin == null && (source is "all" or "story"))
+                rows = rows.Concat(Enum.GetNames(typeof(StoryOp))
+                    .Where(op => Match(op, query) && Select(op, false, StoryTags))
+                    .Select(op =>
+                    {
+                        var result = new JObject { ["id"] = op, ["category"] = "story" };
+                        if (compact || tags.Length > 0) result["tags"] = new JArray(StoryTags);
+                        return result;
+                    }));
             return Page(rows, args);
+        }
+
+        private static readonly string[] StoryTags = { "dialogue" };
+
+        private static bool LibrarySource(XeroxNodeEntry entry, string source) =>
+            (source != "blueprint" || !string.IsNullOrEmpty(entry.Library?.blueprints)) &&
+            (source != "bolt" || !string.IsNullOrEmpty(entry.Library?.bolt));
+
+        private static string[] CatalogTags(string id)
+        {
+            var tags = new List<string>();
+            if (id is "Branch" or "Block" or "For" or "ForEach" or "While" or "xerox.cooldown" ||
+                id.StartsWith(XeroxFlowRecipes.IdPrefix, StringComparison.Ordinal)) tags.Add("flow-control");
+            if (id == "xerox.synced_door" || id.StartsWith("VRCSDKBaseNetworking.", StringComparison.Ordinal) ||
+                Match(id, "NetworkEvent") || id is "Event_OnDeserialization" or "Event_OnOwnershipTransferred")
+                tags.Add("networking");
+            foreach (var pair in DomainTags)
+                if (id.StartsWith(pair.Key, StringComparison.Ordinal)) tags.Add(pair.Value);
+            return tags.ToArray();
+        }
+
+        private static readonly KeyValuePair<string, string>[] DomainTags = {
+            new KeyValuePair<string, string>("VRCSDKBaseVRCPlayerApi.", "player"),
+            new KeyValuePair<string, string>("UnityEngineAudio", "audio"),
+            new KeyValuePair<string, string>("UnityEngineAnimator.", "animation"),
+            new KeyValuePair<string, string>("UnityEnginePhysics.", "physics"),
+            new KeyValuePair<string, string>("UnityEngineUI", "ui")
+        };
+
+        private static readonly Lazy<IReadOnlyDictionary<string, Type>> PinTypes =
+            new Lazy<IReadOnlyDictionary<string, Type>>(() => XeroxUdonNodeCatalog.Current.Entries.SelectMany(entry => entry.Pins)
+                .Select(port => port.Type).Where(type => type?.FullName != null)
+                .GroupBy(type => type.FullName, StringComparer.Ordinal).ToDictionary(group => group.Key, group => group.First(),
+                    StringComparer.Ordinal));
+
+        private static XeroxNodePin SearchPin(JObject filter)
+        {
+            bool flow = filter.Value<bool?>("flow") == true;
+            bool input = Required(filter, "direction") == "input";
+            Type type = null;
+            if (!flow && !PinTypes.Value.TryGetValue(Required(filter, "type"), out type))
+                throw new ArgumentException("Use a fully qualified pin type returned by the SDK catalogue.");
+            return new XeroxNodePin("", type, input, flow);
         }
 
         private static JObject Assets(JObject args)
@@ -166,6 +267,36 @@ namespace PortalFlow.Xerox.Mcp
             return result;
         }
 
+        private static JObject InspectView(Object asset, JObject args)
+        {
+            var result = Inspect(asset);
+            if (args.Value<string>("view") == "summary")
+            {
+                var summary = new JObject
+                {
+                    ["kind"] = result["kind"], ["path"] = result["path"],
+                    ["id"] = result["id"], ["revision"] = result["revision"]
+                };
+                if (result["nodes"] is JArray nodes) summary["node_count"] = nodes.Count;
+                return summary;
+            }
+            if (args["node_ids"] is JArray selected)
+            {
+                if (!(result["nodes"] is JArray nodes))
+                    throw new ArgumentException("Node selection requires an Udon or Story graph.");
+                string key = asset is StoryAsset ? "Id" : "uid";
+                var requested = new HashSet<string>(selected.Values<string>(), StringComparer.Ordinal);
+                var subset = nodes.Where(node => requested.Contains(node.Value<string>(key))).ToArray();
+                if (subset.Length != requested.Count) throw new ArgumentException("One or more graph node IDs were not found.");
+                return new JObject
+                {
+                    ["kind"] = result["kind"], ["path"] = result["path"], ["id"] = result["id"],
+                    ["revision"] = result["revision"], ["nodes"] = new JArray(subset)
+                };
+            }
+            return result;
+        }
+
         // The SDK can deserialize an empty slot as either null or an empty string.
         private static JArray Wires(string[] slots) =>
             new JArray((slots ?? Array.Empty<string>()).Select(slot => slot ?? ""));
@@ -184,7 +315,13 @@ namespace PortalFlow.Xerox.Mcp
             }
             var graph = asset as UdonGraphProgramAsset ?? throw new ArgumentException("No Xerox validator for this asset.");
             bool compile = args.Value<bool?>("compile") == true;
-            if (compile) { RequireWrite(graph); graph.RefreshProgram(); }
+            if (compile) RequireWrite(graph);
+            return ValidateGraph(graph, compile);
+        }
+
+        private static JObject ValidateGraph(UdonGraphProgramAsset graph, bool compile)
+        {
+            if (compile) graph.RefreshProgram();
             string error = graph.AssemblyError;
             string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(graph));
             // The SDK property can create or replace the compiled asset. A read uses its saved snapshot.
@@ -197,17 +334,32 @@ namespace PortalFlow.Xerox.Mcp
         private static JObject EditUdon(JObject args)
         {
             var asset = Load(args) as UdonGraphProgramAsset ?? throw new ArgumentException("Expected an Udon Graph asset.");
-            var op = args["operation"] as JObject ?? throw new ArgumentException("Provide an operation object.");
-            var kind = Required(op, "kind");
             bool apply = CheckRevision(asset, args);
             if (!XeroxStockNodePlacement.SupportsEditing)
                 throw new InvalidOperationException("Udon edits require Unity 2022.3.22f1 and Worlds SDK 3.10.6.");
+            if (args["operations"] is JArray batch)
+                return EditUdonBatch(asset, batch, apply, args.Value<bool?>("compile") == true);
+            var op = args["operation"] as JObject ?? throw new ArgumentException("Provide an operation object.");
+            var view = EditableView(asset);
+            var detail = RunUdonOperation(asset, view, op, apply);
+            if (apply) AssetDatabase.SaveAssetIfDirty(asset);
+            return new JObject { ["applied"] = apply, ["detail"] = detail, ["revision"] = Inspect(asset)["revision"] };
+        }
+
+        private static UdonGraph EditableView(UdonGraphProgramAsset asset)
+        {
+            var view = OpenGraph(asset);
+            if (!XeroxStockNodePlacement.IsEditable(view, asset)) throw new InvalidOperationException("The graph is not editable.");
+            return view;
+        }
+
+        private static string RunUdonOperation(UdonGraphProgramAsset asset, UdonGraph view, JObject op, bool apply, bool inBatch = false)
+        {
+            var kind = Required(op, "kind");
             string id = op.Value<string>("id");
             var position = new Vector2(op.Value<float?>("x") ?? 0, op.Value<float?>("y") ?? 0);
             if (float.IsNaN(position.x) || float.IsInfinity(position.x) || float.IsNaN(position.y) || float.IsInfinity(position.y))
                 throw new ArgumentException("Node positions must be finite.");
-            var view = OpenGraph(asset);
-            if (!XeroxStockNodePlacement.IsEditable(view, asset)) throw new InvalidOperationException("The graph is not editable.");
             string detail;
             switch (kind)
             {
@@ -218,9 +370,16 @@ namespace PortalFlow.Xerox.Mcp
                         throw new InvalidOperationException(entry.Library?.referenceStatus ?? "This node cannot be placed here.");
                     if (kind == "place_with_receiver" && !XeroxStockNodePlacement.CanPlaceWithManagedReceiver(id))
                         throw new ArgumentException("This definition has no managed receiver recipe.");
-                    detail = !apply ? entry.Title : kind == "place"
-                        ? XeroxStockNodePlacement.Place(view, asset, id, position).uid
-                        : XeroxStockNodePlacement.PlaceWithManagedReceiver(view, asset, id, position);
+                    if (apply && inBatch)
+                    {
+                        var placed = view.AddNodeFromSearch(UdonEditorManager.Instance.GetNodeDefinition(id), position)
+                            ?? throw new InvalidOperationException("The SDK did not place the selected node.");
+                        detail = placed.uid;
+                    }
+                    else
+                        detail = !apply ? entry.Title : kind == "place"
+                            ? XeroxStockNodePlacement.Place(view, asset, id, position).uid
+                            : XeroxStockNodePlacement.PlaceWithManagedReceiver(view, asset, id, position);
                     break;
                 case "recipe":
                     if (XeroxTrailBufferRecipes.TryKind(id, out var trail))
@@ -257,7 +416,7 @@ namespace PortalFlow.Xerox.Mcp
                     break;
                 case "connect":
                 case "disconnect":
-                    detail = Wire(view, asset, op, kind == "disconnect", apply);
+                    detail = Wire(view, asset, op, kind == "disconnect", apply, inBatch);
                     break;
                 case "set_value":
                     var node = Node(view, Required(op, "uid"));
@@ -266,23 +425,130 @@ namespace PortalFlow.Xerox.Mcp
                         throw new ArgumentException("Select an unconnected value input.");
                     var value = FromJson(op["value"] ?? throw new ArgumentException("Supply a value."), port.portType);
                     var valueType = port.portType == typeof(object) && value != null ? value.GetType() : port.portType;
-                    if (apply) WithUndo(asset, view, () => node.SetNewValue(value, index, valueType));
+                    if (apply) ApplyGraphChange(asset, view, inBatch, () => node.SetNewValue(value, index, valueType));
                     detail = port.portName;
                     break;
                 case "remove":
                     var remove = Node(view, Required(op, "uid"));
                     if (remove.IsVariableNode || remove.definition.fullName.StartsWith("Variable_", StringComparison.Ordinal))
                         throw new ArgumentException("Edit variable declarations in the native graph sidebar.");
-                    if (apply) WithUndo(asset, view, () => view.DeleteElements(new[] { remove }));
+                    if (apply) ApplyGraphChange(asset, view, inBatch, () => view.DeleteElements(new[] { remove }));
                     detail = remove.title;
                     break;
                 default: throw new ArgumentException("Unknown Udon edit operation.");
             }
-            if (apply) AssetDatabase.SaveAssetIfDirty(asset);
-            return new JObject { ["applied"] = apply, ["detail"] = detail, ["revision"] = Inspect(asset)["revision"] };
+            return detail;
         }
 
-        private static string Wire(UdonGraph view, UdonGraphProgramAsset asset, JObject op, bool disconnect, bool apply)
+        private static string[] NodeReferences(string kind) =>
+            kind is "connect" or "disconnect" ? new[] { "from", "to" } :
+            kind is "set_value" or "remove" ? new[] { "uid" } : Array.Empty<string>();
+
+        private static JObject EditUdonBatch(UdonGraphProgramAsset asset, JArray batch, bool apply, bool compile)
+        {
+            if (batch.Count < 1 || batch.Count > 32) throw new ArgumentException("Use between 1 and 32 stock operations.");
+            var available = new HashSet<string>(asset.graphData.nodes.Select(node => node.uid), StringComparer.Ordinal);
+            var defined = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var entry in batch)
+            {
+                var op = entry as JObject ?? throw new ArgumentException("Batch entries must be objects.");
+                var kind = Required(op, "kind");
+                if (kind == "place")
+                {
+                    string id = Required(op, "id");
+                    if (XeroxUdonNodeCatalog.Current.Exact(id)?.CanPlace != true)
+                        throw new ArgumentException("This SDK node is unavailable for placement: " + id);
+                    string alias = op.Value<string>("as");
+                    if (alias != null && (!alias.StartsWith("$", StringComparison.Ordinal) || !defined.Add(alias) || !available.Add(alias)))
+                        throw new ArgumentException("Use a unique $alias for each new node.");
+                    continue;
+                }
+                var references = NodeReferences(kind);
+                if (references.Length == 0) throw new ArgumentException("This operation must be called individually: " + kind);
+                foreach (string key in references)
+                {
+                    string reference = Required(op, key);
+                    if (!available.Contains(reference))
+                        throw new ArgumentException("Use an existing node UID or an earlier batch alias: " + reference);
+                    if (kind == "remove") available.Remove(reference);
+                }
+            }
+            if (!apply)
+                return new JObject
+                {
+                    ["applied"] = false, ["revision"] = Inspect(asset)["revision"],
+                    ["operations"] = batch.Count, ["compile_on_apply"] = compile,
+                    ["checks"] = "Checked stock definitions and node references. Unity checks the live pins during apply."
+                };
+
+            var view = EditableView(asset);
+            var aliases = new JObject();
+            JObject validation = null;
+            bool compiled = false;
+            void DeferCompile(ExecuteCommandEvent evt)
+            {
+                if (evt.commandName == UdonGraphCommands.Compile && evt.target is VisualElement target && view.Contains(target))
+                    evt.StopImmediatePropagation();
+            }
+            var eventRoot = view.parent ?? view;
+            eventRoot.RegisterCallback<ExecuteCommandEvent>(DeferCompile, TrickleDown.TrickleDown);
+            try
+            {
+                WithUndo(asset, view, () =>
+                {
+                    for (int i = 0; i < batch.Count; i++)
+                    {
+                        var op = (JObject)batch[i].DeepClone();
+                        var kind = Required(op, "kind");
+                        foreach (string key in NodeReferences(kind))
+                        {
+                            string reference = op.Value<string>(key);
+                            if (reference.StartsWith("$", StringComparison.Ordinal))
+                                op[key] = aliases.Value<string>(reference);
+                        }
+                        try
+                        {
+                            string detail = RunUdonOperation(asset, view, op, true, inBatch: true);
+                            if (op.Value<string>("as") is string alias) aliases[alias] = detail;
+                        }
+                        catch (Exception error)
+                        {
+                            var typed = error as XeroxMcpException;
+                            var details = typed?.Details ?? new JObject();
+                            details["operation_index"] = i;
+                            details["kind"] = kind;
+                            throw new XeroxMcpException(typed?.Code ?? "batch_operation_failed", error.Message, details);
+                        }
+                    }
+                    if (compile)
+                    {
+                        compiled = true;
+                        validation = ValidateGraph(asset, true);
+                        if (validation.Value<bool>("valid") != true)
+                            throw new XeroxMcpException("compile_failed", "The SDK could not compile the batch. The graph was restored.", validation);
+                    }
+                }, save: true);
+            }
+            catch
+            {
+                // Refresh the prior program only if this batch attempted to replace it.
+                if (compiled) asset.RefreshProgram();
+                throw;
+            }
+            finally
+            {
+                eventRoot.UnregisterCallback<ExecuteCommandEvent>(DeferCompile, TrickleDown.TrickleDown);
+            }
+            var result = new JObject
+            {
+                ["applied"] = true, ["revision"] = Inspect(asset)["revision"], ["operations"] = batch.Count,
+                ["aliases"] = aliases
+            };
+            if (validation != null) result["validation"] = validation;
+            return result;
+        }
+
+        private static string Wire(UdonGraph view, UdonGraphProgramAsset asset, JObject op, bool disconnect, bool apply, bool inBatch)
         {
             var from = Node(view, Required(op, "from"));
             var to = Node(view, Required(op, "to"));
@@ -292,29 +558,43 @@ namespace PortalFlow.Xerox.Mcp
                 : from.portsOut.TryGetValue(output, out var outPort) ? outPort : null;
             var right = flow ? to.portsFlowIn.ElementAtOrDefault(input)
                 : to.portsIn.TryGetValue(input, out var inPort) ? inPort : null;
-            if (left == null || right == null || from == to) throw new ArgumentException("Select existing ports on different nodes.");
+            var pins = new JObject
+            {
+                ["from"] = from.uid, ["to"] = to.uid, ["output"] = output, ["input"] = input,
+                ["output_type"] = left == null ? null : left.portType?.FullName ?? "flow",
+                ["input_type"] = right == null ? null : right.portType?.FullName ?? "flow"
+            };
+            if (left == null || right == null || from == to)
+                throw new XeroxMcpException("invalid_connection", "Select existing ports on different nodes.", pins);
             var existing = left.connections.SingleOrDefault(edge => edge.input == right);
             if (disconnect)
             {
-                if (existing == null) throw new ArgumentException("Those ports are not connected.");
-                if (apply) WithUndo(asset, view, () => view.DeleteElements(new[] { existing }));
+                if (existing == null) throw new XeroxMcpException("invalid_connection", "Those ports are not connected.", pins);
+                if (apply) ApplyGraphChange(asset, view, inBatch, () => view.DeleteElements(new[] { existing }));
             }
             else
             {
                 if (!view.GetCompatiblePorts(left, new NodeAdapter()).Contains(right) ||
                     existing != null || (left.capacity == Port.Capacity.Single && left.connections.Any()))
-                    throw new ArgumentException("The ports are incompatible or occupied.");
-                if (apply) WithUndo(asset, view, () =>
+                    throw new XeroxMcpException("invalid_connection", "The ports are incompatible or occupied.", pins);
+                if (apply) ApplyGraphChange(asset, view, inBatch, () =>
                 {
                     var edge = new Edge { output = left, input = right };
                     to.OnDrop(view, edge);
-                    if (!left.connections.Contains(edge)) throw new InvalidOperationException("The SDK rejected the connection.");
+                    if (!left.connections.Contains(edge))
+                        throw new XeroxMcpException("invalid_connection", "The SDK rejected the connection.", pins);
                 });
             }
             return from.uid + ":" + output + " -> " + to.uid + ":" + input;
         }
 
-        private static void WithUndo(UdonGraphProgramAsset asset, UdonGraph view, Action change)
+        private static void ApplyGraphChange(UdonGraphProgramAsset asset, UdonGraph view, bool inBatch, Action change)
+        {
+            if (inBatch) change();
+            else WithUndo(asset, view, change);
+        }
+
+        private static void WithUndo(UdonGraphProgramAsset asset, UdonGraph view, Action change, bool save = false)
         {
             Undo.IncrementCurrentGroup();
             int group = Undo.GetCurrentGroup();
@@ -326,6 +606,7 @@ namespace PortalFlow.Xerox.Mcp
                 view.SaveGraphToDisk();
                 Undo.FlushUndoRecordObjects();
                 Undo.CollapseUndoOperations(group);
+                if (save) AssetDatabase.SaveAssetIfDirty(asset);
             }
             catch
             {
@@ -476,8 +757,10 @@ namespace PortalFlow.Xerox.Mcp
 
         private static void VerifyRevision(Object asset, JObject args)
         {
-            if (Inspect(asset).Value<string>("revision") != Required(args, "expected_revision"))
-                throw new InvalidOperationException("Asset changed. Inspect its current revision before writing.");
+            string current = Inspect(asset).Value<string>("revision");
+            if (current != Required(args, "expected_revision"))
+                throw new XeroxMcpException("stale_revision", "Asset changed. Inspect its current revision before writing.",
+                    new JObject { ["current_revision"] = current });
         }
 
         private static void RequireWrite(Object asset = null)
