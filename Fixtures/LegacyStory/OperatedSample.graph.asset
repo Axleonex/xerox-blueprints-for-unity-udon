@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2fc44be334d21047a5d5ef9008daff7, type: 3}
+  m_Name: OperatedSample.graph
+  m_EditorClassIdentifier: 
+  GraphJson: '{"formatVersion":1,"revision":0,"resolvedNodes":{"10000000-0000-0000-0000-000000000001":{"nodeInstanceId":"10000000-0000-0000-0000-000000000001","nodeTypeId":"vn.start","position":{"x":0.0,"y":0.0},"schemaVersion":{"major":1,"minor":0},"ports":[{"portId":"out","portType":"flow","labelKey":"","direction":"Output","visibility":"Always","isAdvancedPort":false}],"propertyBag":{"sceneNameKey":{"variant":"primitive","type":"String","value":""},"schemaRevision":{"variant":"primitive","type":"Int","value":1}},"platformRequirements":{"requirements":{}}},"10000000-0000-0000-0000-000000000002":{"nodeInstanceId":"10000000-0000-0000-0000-000000000002","nodeTypeId":"vn.dialogue_line","position":{"x":260.0,"y":0.0},"schemaVersion":{"major":1,"minor":0},"ports":[{"portId":"in","portType":"flow","labelKey":"","direction":"Input","visibility":"Always","isAdvancedPort":false},{"portId":"out","portType":"flow","labelKey":"","direction":"Output","visibility":"Always","isAdvancedPort":false}],"propertyBag":{"textKey":{"variant":"primitive","type":"String","value":"Welcome!
+    This story runs locally for each visitor. Continue to finish."},"notes":{"variant":"primitive","type":"String","value":""}},"platformRequirements":{"requirements":{}}},"10000000-0000-0000-0000-000000000003":{"nodeInstanceId":"10000000-0000-0000-0000-000000000003","nodeTypeId":"vn.end","position":{"x":520.0,"y":0.0},"schemaVersion":{"major":1,"minor":0},"ports":[{"portId":"in","portType":"flow","labelKey":"","direction":"Input","visibility":"Always","isAdvancedPort":false}],"propertyBag":{"endingType":{"variant":"primitive","type":"Enum","value":"ReturnToTitle"}},"platformRequirements":{"requirements":{}}}},"unresolvedNodes":{},"wires":{"58cce626-a7c8-45e9-b92d-d1a650534c97":{"wireId":"58cce626-a7c8-45e9-b92d-d1a650534c97","sourceNodeInstanceId":"10000000-0000-0000-0000-000000000001","sourcePortId":"out","targetNodeInstanceId":"10000000-0000-0000-0000-000000000002","targetPortId":"in"},"f0035ea2-56aa-44b6-b840-8f323763edd6":{"wireId":"f0035ea2-56aa-44b6-b840-8f323763edd6","sourceNodeInstanceId":"10000000-0000-0000-0000-000000000002","sourcePortId":"out","targetNodeInstanceId":"10000000-0000-0000-0000-000000000003","targetPortId":"in"}},"groups":{},"subgraphs":{},"portals":{},"metadata":{"kind":"vn-scene-v1"}}'

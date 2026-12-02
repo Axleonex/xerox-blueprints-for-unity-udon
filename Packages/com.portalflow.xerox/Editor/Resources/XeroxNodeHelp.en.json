@@ -1,0 +1,2497 @@
+{
+  "entries": [
+    {
+      "id": "Event_Interact",
+      "title": "Interact",
+      "aliases": "when someone presses this; click button; use object",
+      "summary": "Runs when the local player uses the interactive object.",
+      "example": "Connect it to a door caller.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_Start",
+      "title": "Start",
+      "aliases": "when world starts; initialize on load",
+      "summary": "Runs when this behaviour starts locally.",
+      "example": "Initialize local visuals from the current value.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_Update",
+      "title": "Update",
+      "aliases": "each frame; game loop; every frame",
+      "summary": "Runs once each rendered frame while active.",
+      "example": "Update a local readout when frame-by-frame work is necessary.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_LateUpdate",
+      "title": "Late Update",
+      "aliases": "after update; late frame",
+      "summary": "Runs after Update for the frame.",
+      "example": "Apply a local follow transform after movement updates.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_FixedUpdate",
+      "title": "Fixed Update",
+      "aliases": "fixed timestep; physics update",
+      "summary": "Runs on Unity's fixed timestep.",
+      "example": "Apply regular physics-related adjustments.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnPlayerJoined",
+      "title": "On Player Joined",
+      "aliases": "when a player joins; player entered",
+      "summary": "Runs when a player joins and supplies that player reference.",
+      "example": "Update a local player list.",
+      "sync": "Use synced state for persistent world changes.",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnPlayerLeft",
+      "title": "On Player Left",
+      "aliases": "when a player leaves; player disconnected",
+      "summary": "Runs when a player leaves and supplies that player reference.",
+      "example": "Remove the departing player from a list.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnDeserialization",
+      "title": "On Deserialization",
+      "aliases": "when synced data arrives; update remote visual",
+      "summary": "Runs after incoming synced values are applied.",
+      "example": "Render a door using the newly received isOpen value.",
+      "sync": "Late joiners can receive the current state through this event.",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnOwnershipTransferred",
+      "title": "On Ownership Transferred",
+      "aliases": "ownership changed; new object owner",
+      "summary": "Runs when ownership changes and supplies the new owner.",
+      "example": "Refresh an ownership indicator.",
+      "sync": "Only the current owner should write synced state.",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnOwnershipRequest",
+      "title": "On Ownership Request",
+      "aliases": "ownership request; allow ownership transfer",
+      "summary": "Runs to evaluate a request to transfer ownership.",
+      "example": "Decide whether the requested transfer is allowed.",
+      "sync": "Evaluate ownership requests consistently.",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnPickup",
+      "title": "On Pickup",
+      "aliases": "grab object; when held",
+      "summary": "Runs when the object is picked up.",
+      "example": "Turn on a local held-state indicator.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnDrop",
+      "title": "On Drop",
+      "aliases": "release pickup; when dropped",
+      "summary": "Runs when the object is dropped.",
+      "example": "Clear a local held-state indicator.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnPickupUseDown",
+      "title": "On Pickup Use Down",
+      "aliases": "use held item; press trigger pickup",
+      "summary": "Runs when a player presses the use control while holding the pickup.",
+      "example": "Start an action for the held tool.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnPickupUseUp",
+      "title": "On Pickup Use Up",
+      "aliases": "release trigger pickup; stop using held item",
+      "summary": "Runs when a player releases the use control on the pickup.",
+      "example": "Stop the held tool's action.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnPlayerTriggerEnter",
+      "title": "On Player Trigger Enter",
+      "aliases": "player enters zone; proximity trigger",
+      "summary": "Runs when a player enters a trigger collider.",
+      "example": "Use the player output to decide whether to show a local prompt.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnPlayerTriggerExit",
+      "title": "On Player Trigger Exit",
+      "aliases": "player leaves zone; exit proximity trigger",
+      "summary": "Runs when a player exits a trigger collider.",
+      "example": "Hide a prompt when its player leaves the zone.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnEnable",
+      "title": "On Enable",
+      "aliases": "enabled; activate behaviour",
+      "summary": "Runs when the behaviour becomes enabled.",
+      "example": "Restore local UI state after enabling the object.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnDisable",
+      "title": "On Disable",
+      "aliases": "disabled; deactivate behaviour",
+      "summary": "Runs when the behaviour becomes disabled.",
+      "example": "Clear temporary local UI.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_Custom",
+      "title": "Custom Event",
+      "aliases": "named entry point; custom event receiver",
+      "summary": "Defines a named entry point for another node to call.",
+      "example": "Name a handler FinishWait and schedule that name.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnPreSerialization",
+      "title": "On Pre Serialization",
+      "aliases": "before serialize; prepare synced data",
+      "summary": "Runs before Udon serializes this behaviour's synced fields.",
+      "example": "Prepare derived synced values just before sending.",
+      "sync": "Use this with the owner's synced data.",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Event_OnPostSerialization",
+      "title": "On Post Serialization",
+      "aliases": "after serialize; check network write",
+      "summary": "Reports the result of a serialization attempt.",
+      "example": "Check the success flag when diagnosing sync.",
+      "sync": "A serialization attempt is separate from a client rendering the update.",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/event-nodes/"
+    },
+    {
+      "id": "Branch",
+      "title": "Branch",
+      "aliases": "check if true; if else; conditional; Blueprint Branch; Bolt If; if then else",
+      "summary": "Chooses one of two flow outputs from a Boolean value.",
+      "example": "Send True to the action and False to the alternative.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "Block",
+      "title": "Block",
+      "aliases": "sequence; ordered execution; Blueprint Sequence; sequence steps; run in order",
+      "summary": "Runs its flow outputs in order.",
+      "example": "Perform two actions from a single entry.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "Get_Variable",
+      "title": "Get Variable",
+      "aliases": "read variable; get stored value",
+      "summary": "Reads a variable from the graph's variable sidebar.",
+      "example": "Read the local busy flag before evaluating a Branch.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "Set_Variable",
+      "title": "Set Variable",
+      "aliases": "write variable; store value",
+      "summary": "Writes a value into an existing graph variable.",
+      "example": "Set busy before scheduling the reset.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "Const_This",
+      "title": "This",
+      "aliases": "self object; current object; this object",
+      "summary": "References this behaviour's object or an exposed component context.",
+      "example": "Use it as the object input for an ownership check.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "Const_SystemBoolean",
+      "title": "Boolean Constant",
+      "aliases": "true false; boolean literal",
+      "summary": "Provides a Boolean value without an execution input.",
+      "example": "Use true as the new value for a flag.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "Const_SystemString",
+      "title": "String Constant",
+      "aliases": "text literal; string constant",
+      "summary": "Provides text to a compatible input.",
+      "example": "Pass a named event or short message.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "Const_SystemSingle",
+      "title": "Float Constant",
+      "aliases": "decimal number; float literal",
+      "summary": "Provides a single-precision number.",
+      "example": "Use 3.0 as a delay duration.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "Const_SystemInt32",
+      "title": "Integer Constant",
+      "aliases": "whole number; int literal",
+      "summary": "Provides a signed 32-bit integer.",
+      "example": "Use 1 as the frame count.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid",
+      "title": "GameObject SetActive",
+      "aliases": "turn this object off; hide object; show object; toggle game object; hide object; enable game object",
+      "summary": "Changes the target GameObject's active state.",
+      "example": "Connect the visual object and use false to hide it.",
+      "sync": "Replicate the desired state separately when all clients need to see it.",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/"
+    },
+    {
+      "id": "VRCSDKBaseNetworking.__GetOwner__UnityEngineGameObject__VRCSDKBaseVRCPlayerApi",
+      "title": "Networking GetOwner",
+      "aliases": "see who owns this object; current owner",
+      "summary": "Returns the player who currently owns the specified object.",
+      "example": "Read ownership before deciding where to send a request.",
+      "sync": "Synced state belongs to the current owner.",
+      "source": "https://creators.vrchat.com/worlds/udon/networking/ownership/"
+    },
+    {
+      "id": "VRCSDKBaseNetworking.__IsOwner__UnityEngineGameObject__SystemBoolean",
+      "title": "Networking IsOwner",
+      "aliases": "am i the owner; can write synced state",
+      "summary": "Checks whether the local player owns the given object.",
+      "example": "Branch before updating a synced field.",
+      "sync": "Only the owner should serialize the new value.",
+      "source": "https://creators.vrchat.com/worlds/udon/networking/ownership/"
+    },
+    {
+      "id": "VRCSDKBaseNetworking.__SetOwner__VRCSDKBaseVRCPlayerApi_UnityEngineGameObject__SystemVoid",
+      "title": "Networking SetOwner",
+      "aliases": "transfer ownership; change object owner",
+      "summary": "Requests ownership for the selected player and object.",
+      "example": "Assign ownership before an interaction that requires it.",
+      "sync": "Use the confirmed owner before writing synced state.",
+      "source": "https://creators.vrchat.com/worlds/udon/networking/ownership/"
+    },
+    {
+      "id": "VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid",
+      "title": "Send Custom Event",
+      "aliases": "call another behaviour; local event; run named action",
+      "summary": "Calls a named event on the target UdonBehaviour locally.",
+      "example": "From Interact call RequestOpen on the door instance.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEventDelayedSeconds__SystemString_SystemSingle_VRCUdonCommonEnumsEventTiming__SystemVoid",
+      "title": "Send Custom Event Delayed Seconds",
+      "aliases": "wait three seconds; delay event seconds; timer",
+      "summary": "Schedules a named event after a number of seconds. The current flow continues.",
+      "example": "Schedule ResetBusy with 3 seconds.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEventDelayedFrames__SystemString_SystemInt32_VRCUdonCommonEnumsEventTiming__SystemVoid",
+      "title": "Send Custom Event Delayed Frames",
+      "aliases": "run this next frame; delay event frames",
+      "summary": "Schedules a named event using a frame count.",
+      "example": "Schedule a refresh with a one-frame delay.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomNetworkEvent__VRCUdonCommonInterfacesNetworkEventTarget_SystemString__SystemVoid",
+      "title": "Send Custom Network Event",
+      "aliases": "send an event to the owner; remote event; multiplayer event",
+      "summary": "Calls a named network event for the selected target.",
+      "example": "Choose Owner and pass the name of the owner's request handler.",
+      "sync": "A late joiner does not replay past events.",
+      "source": "https://creators.vrchat.com/worlds/udon/networking/events/"
+    },
+    {
+      "id": "VRCUdonCommonInterfacesIUdonEventReceiver.__RequestSerialization__SystemVoid",
+      "title": "Request Serialization",
+      "aliases": "push synced state to players; publish state; manual sync",
+      "summary": "Requests serialization of this behaviour's synced variables.",
+      "example": "The door owner writes isOpen and then requests serialization.",
+      "sync": "Only the owner publishes state. A late joiner receives the latest synced value.",
+      "source": "https://creators.vrchat.com/worlds/udon/networking/variables/"
+    },
+    {
+      "id": "UnityEngineDebug.__Log__SystemObject__SystemVoid",
+      "title": "Debug Log",
+      "aliases": "print message; debug output",
+      "summary": "Writes a value to the local log.",
+      "example": "Log which local branch ran when diagnosing an interaction.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "UnityEngineVector3.__ctor__SystemSingle_SystemSingle_SystemSingle__UnityEngineVector3",
+      "title": "Vector3",
+      "aliases": "make vector; xyz coordinates",
+      "summary": "Builds a vector from three component values.",
+      "example": "Make a local movement offset.",
+      "sync": "",
+      "source": "https://creators.vrchat.com/worlds/udon/graph/special-nodes/"
+    },
+    {
+      "id": "xerox.behavior.syncedDoor",
+      "title": "Synced Door",
+      "aliases": "keep the door open for late joiners; reusable synced door; networked door",
+      "summary": "Place instances of one shared door behavior with independent state and bindings.",
+      "example": "Wire two stock Interact callers to separate instances with the Xerox Door Call tool.",
+      "sync": "The door owner writes and serializes its Boolean state. Late joiners receive the current value.",
+      "source": "https://creators.vrchat.com/worlds/udon/networking/late-joiners/"
+    },
+    {
+      "id": "xerox.recipe.cooldown",
+      "title": "Editable Cooldown",
+      "aliases": "editable cooldown; local cooldown; wait before pressing again; busy gate",
+      "summary": "Insert editable stock nodes for a separate busy flag and scheduled reset.",
+      "example": "Insert separate three- and six-second copies. Call each generated entry event from your stock graph.",
+      "sync": "This recipe tracks local state. Use a synced behaviour when state must replicate."
+    },
+    {
+      "id": "While",
+      "aliases": "Blueprint WhileLoop; Bolt While Loop; repeat while",
+      "summary": "Repeat while the condition is true. Ensure the body can reach a stopping condition."
+    },
+    {
+      "id": "For",
+      "aliases": "Blueprint ForLoop; Bolt For Loop; indexed loop",
+      "summary": "Udon's end bound is exclusive. Use a guarded loop for inclusive ranges that reach the maximum integer."
+    },
+    {
+      "id": "SystemInt32.__op_Addition__SystemInt32_SystemInt32__SystemInt32",
+      "aliases": "integer add; add ints; increment counter",
+      "summary": "Add two Int32 values. Check overflow limits in counters."
+    },
+    {
+      "id": "SystemInt32.__op_LessThan__SystemInt32_SystemInt32__SystemBoolean",
+      "aliases": "integer less than; compare counter to limit",
+      "summary": "Compare two integers. Wire the result to Branch."
+    },
+    {
+      "id": "SystemString.__op_Equality__SystemString_SystemString__SystemBoolean",
+      "aliases": "compare string; string equals; match text",
+      "summary": "Compare two strings for equality."
+    },
+    {
+      "id": "SystemInt32Array.__get_Length__SystemInt32",
+      "aliases": "array count; integer array size",
+      "summary": "Read the length of an Int32 array."
+    },
+    {
+      "id": "UnityEngineTransform.__set_position__UnityEngineVector3__SystemVoid",
+      "aliases": "set world position; move transform; Blueprint Set Actor Location alternative",
+      "summary": "Set a Unity Transform's world position. Qualify networking separately."
+    },
+    {
+      "id": "UnityEngineAnimator.__SetBool__SystemString_SystemBoolean__SystemVoid",
+      "aliases": "Animator Set Bool; animation parameter; set animation flag",
+      "summary": "Set a Boolean parameter defined on a Unity Animator."
+    },
+    {
+      "id": "UnityEngineAnimator.__SetTrigger__SystemString__SystemVoid",
+      "aliases": "Animator Set Trigger; play animation transition",
+      "summary": "Set a trigger defined on a Unity Animator."
+    },
+    {
+      "id": "UnityEngineUIText.__set_text__SystemString__SystemVoid",
+      "aliases": "set ui text; update label; legacy Unity UI text; change the text of a UI label",
+      "summary": "Set text on Unity UI Text. TextMeshPro uses a different definition."
+    },
+    {
+      "id": "UnityEnginePhysics.__Raycast__UnityEngineRay_SystemSingle__SystemBoolean",
+      "aliases": "physics raycast; line trace hit test; cast ray",
+      "summary": "Test whether a ray hits within the given distance."
+    },
+    {
+      "id": "UnityEngineTime.__get_unscaledTime__SystemSingle",
+      "aliases": "unscaled timer clock; time ignoring time scale",
+      "summary": "Read Unity's unscaled clock."
+    },
+    {
+      "id": "VRCSDK3DataDataList.__Add__VRCSDK3DataDataToken__SystemVoid",
+      "aliases": "list add; append DataToken",
+      "summary": "Append a DataToken to a VRChat DataList."
+    },
+    {
+      "id": "xerox.flow.DoOnce",
+      "title": "Do Once",
+      "aliases": "once; trigger once; Blueprint DoOnce; Bolt Once; run once until reset",
+      "summary": "Pass once per reset. Each inserted copy owns its state."
+    },
+    {
+      "id": "xerox.flow.DoN",
+      "title": "Do N Times",
+      "aliases": "do n; run limited times; Blueprint DoN",
+      "summary": "Pass up to the configured count. Zero starts exhausted."
+    },
+    {
+      "id": "xerox.flow.FlipFlop",
+      "title": "FlipFlop",
+      "aliases": "flip flop; alternate outputs; Blueprint FlipFlop",
+      "summary": "Alternate A and B. LastOutput is 0 for A and 1 for B."
+    },
+    {
+      "id": "xerox.flow.Gate",
+      "title": "Gate",
+      "aliases": "open close gate; toggle flow; Blueprint Gate; Bolt Toggle Flow",
+      "summary": "Starts closed. Open, Close, and Toggle control whether Enter passes."
+    },
+    {
+      "id": "xerox.flow.OrderedMultiGate",
+      "title": "Ordered MultiGate",
+      "aliases": "multigate sequence; Blueprint MultiGate; Blueprint Ordered MultiGate",
+      "summary": "Run each numbered output once, in order, until Reset.",
+      "example": "Set Count to 3. Call Enter on each button press and route LastOutput values 0, 1 and 2 to three actions. Track when all three have run and call Reset when you want to start at 0 again."
+    },
+    {
+      "id": "xerox.flow.IntegerSwitch",
+      "title": "Integer Switch",
+      "aliases": "switch integer; switch on int; Bolt Switch On Integer; Blueprint Switch on Int",
+      "summary": "Input 0 through count minus one selects that output. Other integers select the default."
+    },
+    {
+      "id": "xerox.coverage.exception",
+      "title": "Try Catch / Throw",
+      "aliases": "try catch; throw exception; Bolt exception handling",
+      "summary": "Stock Udon lacks the Bolt exception workflow. Validate preconditions before execution."
+    },
+    {
+      "id": "xerox.coverage.animation",
+      "title": "Unreal Animation Blueprint",
+      "aliases": "animation blueprint; unreal pose graph",
+      "summary": "Unreal pose graphs depend on Unreal. Use exposed Unity Animator parameters for applicable workflows."
+    },
+    {
+      "id": "xerox.flow.LoopingMultiGate",
+      "title": "Looping MultiGate",
+      "aliases": "loop multigate; repeat ordered outputs; Blueprint Looping MultiGate",
+      "summary": "Cycle through numbered outputs. Reset returns to output 0.",
+      "example": "Set Count to 3 for three light presets. Call Enter once per button press and read LastOutput to select the preset. The fourth press returns to 0. Reset also returns the next press to 0."
+    },
+    {
+      "id": "xerox.flow.RandomMultiGate",
+      "title": "Random MultiGate",
+      "aliases": "random multigate; random without repeats; Blueprint Random MultiGate",
+      "summary": "Choose each numbered output once in random order. Reset starts a new cycle.",
+      "example": "Set Count to 3 for three sound effects. Call Enter three times, reading LastOutput after each call to select the next sound. Call Reset before starting another shuffled set."
+    },
+    {
+      "id": "xerox.flow.LoopingRandomMultiGate",
+      "title": "Looping Random MultiGate",
+      "aliases": "loop random multigate; shuffle repeated cycles; Blueprint Looping Random MultiGate",
+      "summary": "Choose each output once per cycle, then start another cycle automatically.",
+      "example": "Set Count to 3 for three animation cues. Call Enter and route LastOutput to the selected cue. Each set of three calls uses every cue once. The next set can start with the previous set's final cue."
+    },
+    {
+      "id": "xerox.flow.StringSwitch",
+      "title": "String Switch",
+      "aliases": "switch string; switch on string; text case",
+      "summary": "Set Input and Case variables. Exact, case-sensitive matches select the first matching output."
+    },
+    {
+      "id": "xerox.flow.TokenTypeSwitch",
+      "title": "Token Type Switch",
+      "aliases": "switch enum; switch token type; typed enum",
+      "summary": "Switch on a VRChat DataToken TokenType enum with editable case values and a default."
+    },
+    {
+      "id": "xerox.flow.InclusiveFor",
+      "title": "Inclusive For Loop With Break",
+      "aliases": "inclusive for loop; blueprint for loop with break; inclusive last index",
+      "summary": "Set First and Last. Wire the body and completed Blocks. Call Break from the body to end the loop."
+    },
+    {
+      "id": "xerox.flow.ForEachInteger",
+      "title": "For Each Integer With Break",
+      "aliases": "for each; foreach array; for each loop with break",
+      "summary": "Set Items to an integer array. Read Index and Item in the body. Call Break from the body to end the loop."
+    },
+    {
+      "id": "UnityEngineAudioSource.__Play__SystemVoid",
+      "aliases": "play audio; play sound; audio source play",
+      "summary": "Start a configured Unity AudioSource."
+    },
+    {
+      "id": "UnityEngineCapsuleCollider2D.__GetShapeHash__SystemUInt32",
+      "summary": "Returns the current shape hash as a UInt32.",
+      "example": "Use it to compare repeated reads from the same collider during a local session.",
+      "sync": "The hash can change between runs or differ from Unity Editor values. Avoid using it as a saved identifier or comparing it across clients."
+    },
+    {
+      "id": "UnityEngineCircleCollider2D.__GetShapeHash__SystemUInt32",
+      "summary": "Returns the current shape hash as a UInt32.",
+      "example": "Use it to compare repeated reads from the same collider during a local session.",
+      "sync": "The hash can change between runs or differ from Unity Editor values. Avoid using it as a saved identifier or comparing it across clients."
+    },
+    {
+      "id": "UnityEngineBillboardRenderer.__ResetLocalBounds__SystemVoid",
+      "summary": "In two visible BillboardRenderer profiles in Windows VRChat Local Test on Worlds SDK 3.10.6, Reset Local Bounds kept the assigned bounds and left the billboard culled.",
+      "title": "Reset Billboard Local Bounds",
+      "example": "Save Get Local Bounds before the override, then pass that saved value to Set Local Bounds to restore visibility.",
+      "sync": "Bounds are local rendering state. Synchronize gameplay values separately when needed.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Renderer.ResetLocalBounds.html"
+    },
+    {
+      "id": "UnityEngineBillboardRenderer.__set_bounds__UnityEngineBounds__SystemVoid",
+      "summary": "In two visible BillboardRenderer profiles in Windows VRChat Local Test on Worlds SDK 3.10.6, Set Bounds left the world bounds and visibility unchanged.",
+      "title": "Set Billboard World Bounds",
+      "example": "For billboard culling, use Set Local Bounds and save the original value. Use MeshRenderer Set Bounds when a world-space override is required.",
+      "sync": "Bounds are local rendering state. Synchronize gameplay values separately when needed.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Renderer-bounds.html"
+    },
+    {
+      "id": "UnityEngineSkinnedMeshRenderer.__ResetLocalBounds__SystemVoid",
+      "summary": "In two weighted profiles in Windows VRChat Local Test on Worlds SDK 3.10.6, Reset Local Bounds kept the override with Update When Offscreen disabled. With it enabled, neither tested override persisted at readback.",
+      "title": "Reset Skinned Mesh Local Bounds",
+      "example": "With offscreen updating disabled, save Get Local Bounds before assignment and write the saved value with Set Local Bounds to restore visibility.",
+      "sync": "Skinned bounds affect local culling. Synchronize gameplay values separately when needed.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Renderer-localBounds.html"
+    },
+    {
+      "id": "xerox.trail.ReadPositions",
+      "title": "Trail Positions (Safe Buffer Recipe)",
+      "aliases": "TrailRenderer;GetPositions;ReadPositions;trail points;trail vertices;safe buffer;Bolt;Blueprint",
+      "summary": "Read trail points into your own preallocated Vector3 array using editable stock Udon nodes.",
+      "example": "Assign the public Receiver and Buffer variables. Call the prefixed Enter event. Read Count, then use only the first Count elements of Positions. Positions is the same array as Buffer; no new array is allocated by the recipe.",
+      "sync": "Local to each client. Trail samples are not automatically synchronized; synchronize the driving state separately when other players must reproduce the trail.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/TrailRenderer.GetPositions.html"
+    },
+    {
+      "id": "xerox.trail.ReadVisiblePositions",
+      "title": "Visible Trail Positions (Safe Buffer Recipe)",
+      "aliases": "TrailRenderer;GetVisiblePositions;ReadVisiblePositions;trail points;trail vertices;safe buffer;Bolt;Blueprint",
+      "summary": "Read visible trail points into your own preallocated Vector3 array using editable stock Udon nodes.",
+      "example": "Assign the public Receiver and Buffer variables. Call the prefixed Enter event. Read Count, then use only the first Count elements of Positions. Positions is the same array as Buffer; no new array is allocated by the recipe.",
+      "sync": "Local to each client. Trail samples are not automatically synchronized; synchronize the driving state separately when other players must reproduce the trail.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/TrailRenderer.GetVisiblePositions.html"
+    },
+    {
+      "id": "UnityEngineAudioSource.__GetAmbisonicDecoderFloat__SystemInt32_SystemSingleRef__SystemBoolean",
+      "summary": "Reads a parameter by index from the active custom ambisonic decoder on this AudioSource.",
+      "example": "On the same execution path, assign the Boolean success output first, then copy the Single parameter output. Use the value only when the saved success flag is true. Index 0 worked on both tested AmbiX sources.",
+      "sync": "The value belongs to the active decoder on this client.",
+      "source": "Verified with the pinned VRChat SDK in two local AmbiX scenes."
+    },
+    {
+      "id": "UnityEngineAudioSource.__SetAmbisonicDecoderFloat__SystemInt32_SystemSingle__SystemBoolean",
+      "summary": "Sets a numeric parameter by index on the active custom ambisonic decoder for this AudioSource.",
+      "example": "Save the original value, set a supported index, and check the Boolean result and a getter readback. Index 0 read back 0 and 1 and restored the original value in both local AmbiX tests.",
+      "sync": "Treat the setting as local to the current decoder.",
+      "source": "Verified with the pinned VRChat SDK in two local AmbiX scenes."
+    },
+    {
+      "id": "UnityEngineAudioSource.__GetSpatializerFloat__SystemInt32_SystemSingleRef__SystemBoolean",
+      "summary": "Reads an indexed parameter from the active custom spatializer on this AudioSource.",
+      "example": "On the same execution path, assign the Boolean success output first, then copy the Single parameter output. Check success before using the value. Read again later when the value must persist.",
+      "sync": "Index 0 and 7 each read 0 in the write event and returned to 1 by the check 15 frames later.",
+      "source": "Verified in two local VRChat spatializer timing probes on the pinned SDK."
+    },
+    {
+      "id": "UnityEngineAudioSource.__SetSpatializerFloat__SystemInt32_SystemSingle__SystemBoolean",
+      "summary": "Writes an indexed setting to the active native spatializer. In the tested Windows VRChat client, writes to indices 0 and 7 read back in the same event and reverted on the next frame.",
+      "example": "Configure persistent VRC Spatial Audio Source settings in the Inspector. Use Get Spatializer Float to inspect a tested index and AudioSource.spatialBlend to set the 2D or 3D mix.",
+      "sync": "The spatializer applies locally. The valid indices and the lifetime of a write depend on the active plugin.",
+      "source": "Replayed two configured local Windows VRChat profiles on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEngineInput.__GetKeyDown__UnityEngineKeyCode__SystemBoolean",
+      "summary": "Returns true in the frame when the local player presses the chosen KeyCode.",
+      "example": "On Update, select KeyCode.K and wire the Boolean result into a Branch to start an action when K is pressed.",
+      "sync": "Keyboard input is local. Use a supported Udon network event or synced state when other players need the result."
+    },
+    {
+      "id": "UnityEngineInput.__GetKeyDown__SystemString__SystemBoolean",
+      "summary": "Returns true in the frame when the local player presses the key identified by the input string.",
+      "example": "On Update, connect a string variable containing k and wire the Boolean result into a Branch to start an action when K is pressed.",
+      "sync": "Keyboard input is local. Use a supported Udon network event or synced state when other players need the result."
+    },
+    {
+      "id": "UnityEngineInput.__GetKeyUp__UnityEngineKeyCode__SystemBoolean",
+      "summary": "Returns true in the frame when the local player releases the chosen KeyCode.",
+      "example": "On Update, select KeyCode.M and wire the Boolean result into a Branch to end an action when M is released.",
+      "sync": "Keyboard input is local. Use a supported Udon network event or synced state when other players need the result."
+    },
+    {
+      "id": "UnityEngineInput.__GetKeyUp__SystemString__SystemBoolean",
+      "summary": "Returns true in the frame when the local player releases the key identified by the input string.",
+      "example": "On Update, connect a string variable containing m and wire the Boolean result into a Branch to end an action when M is released.",
+      "sync": "Keyboard input is local. Use a supported Udon network event or synced state when other players need the result."
+    },
+    {
+      "id": "UnityEngineTime.__Equals__SystemObject__SystemBoolean",
+      "summary": "Compare this instance with another object. The call requires a Time instance.",
+      "example": "In Xerox Finder choose Place with Receiver to wire a seeded stock variable. Wire the result into a Branch. Comparing the receiver with itself returns true; another independently created receiver returns false.",
+      "sync": "The receiver is created locally. Send an explicit result or supported synced value when other players need it."
+    },
+    {
+      "id": "UnityEngineTime.__GetHashCode__SystemInt32",
+      "summary": "Read the instance hash used for comparisons within this runtime. The call requires a Time instance.",
+      "example": "In Xerox Finder choose Place with Receiver to wire a seeded stock variable. Wire the integer into an equality check against Get Hash Code on the same receiver. Instance hashes are local and should not be synced or persisted.",
+      "sync": "The receiver is created locally. Send an explicit result or supported synced value when other players need it."
+    },
+    {
+      "id": "UnityEngineTime.__GetType__SystemType",
+      "summary": "Read the exact System.Type of this instance. The call requires a Time instance.",
+      "example": "In Xerox Finder choose Place with Receiver to wire a seeded stock variable. Compare the result with the stock type node for the receiver class.",
+      "sync": "The receiver is created locally. Send an explicit result or supported synced value when other players need it."
+    },
+    {
+      "id": "UnityEngineTime.__ToString__SystemString",
+      "summary": "Read this instance's text representation. The call requires a Time instance.",
+      "example": "In Xerox Finder choose Place with Receiver to wire a seeded stock variable. Wire the result into a string comparison or a local debug message.",
+      "sync": "The receiver is created locally. Send an explicit result or supported synced value when other players need it."
+    },
+    {
+      "id": "UnityEngineGizmos.__Equals__SystemObject__SystemBoolean",
+      "summary": "Compare this instance with another object. The call requires a Gizmos instance.",
+      "example": "In Xerox Finder choose Place with Receiver to wire a seeded stock variable. Wire the result into a Branch. Comparing the receiver with itself returns true; another independently created receiver returns false.",
+      "sync": "The receiver is created locally. Send an explicit result or supported synced value when other players need it."
+    },
+    {
+      "id": "UnityEngineGizmos.__GetHashCode__SystemInt32",
+      "summary": "Read the instance hash used for comparisons within this runtime. The call requires a Gizmos instance.",
+      "example": "In Xerox Finder choose Place with Receiver to wire a seeded stock variable. Wire the integer into an equality check against Get Hash Code on the same receiver. Instance hashes are local and should not be synced or persisted.",
+      "sync": "The receiver is created locally. Send an explicit result or supported synced value when other players need it."
+    },
+    {
+      "id": "UnityEngineGizmos.__GetType__SystemType",
+      "summary": "Read the exact System.Type of this instance. The call requires a Gizmos instance.",
+      "example": "In Xerox Finder choose Place with Receiver to wire a seeded stock variable. Compare the result with the stock type node for the receiver class.",
+      "sync": "The receiver is created locally. Send an explicit result or supported synced value when other players need it."
+    },
+    {
+      "id": "UnityEngineGizmos.__ToString__SystemString",
+      "summary": "Read this instance's text representation. The call requires a Gizmos instance.",
+      "example": "In Xerox Finder choose Place with Receiver to wire a seeded stock variable. Wire the result into a string comparison or a local debug message.",
+      "sync": "The receiver is created locally. Send an explicit result or supported synced value when other players need it."
+    },
+    {
+      "id": "UnityEngineUIGraphic.__Rebuild__UnityEngineUICanvasUpdate__SystemVoid",
+      "summary": "Rebuilds dirty UI geometry during PreRender. LatePreRender leaves the dirty mesh unchanged. A culled CanvasRenderer leaves the current mesh in place.",
+      "example": "After changing a Graphic’s width and marking vertices dirty, set the CanvasUpdate field to PreRender and wire the Graphic into the receiver pin.",
+      "sync": "Geometry updates locally on each client. Synchronize the content or size separately when players need to see the same change."
+    },
+    {
+      "id": "UnityEngineUIImage.__Rebuild__UnityEngineUICanvasUpdate__SystemVoid",
+      "summary": "Rebuilds dirty UI geometry during PreRender. LatePreRender leaves the dirty mesh unchanged. A culled CanvasRenderer leaves the current mesh in place.",
+      "example": "After resizing an Image and marking vertices dirty, set the CanvasUpdate field to PreRender. Inspect the Image mesh after the call.",
+      "sync": "Geometry updates locally on each client. Synchronize the content or size separately when players need to see the same change."
+    },
+    {
+      "id": "UnityEngineUIMaskableGraphic.__Rebuild__UnityEngineUICanvasUpdate__SystemVoid",
+      "summary": "Rebuilds dirty UI geometry during PreRender. LatePreRender leaves the dirty mesh unchanged. A culled CanvasRenderer leaves the current mesh in place.",
+      "example": "Wire a MaskableGraphic such as RawImage into the receiver, mark its vertices dirty, and select PreRender in the CanvasUpdate field.",
+      "sync": "Geometry updates locally on each client. Synchronize the content or size separately when players need to see the same change."
+    },
+    {
+      "id": "UnityEngineUIRawImage.__Rebuild__UnityEngineUICanvasUpdate__SystemVoid",
+      "summary": "Rebuilds dirty UI geometry during PreRender. LatePreRender leaves the dirty mesh unchanged. A culled CanvasRenderer leaves the current mesh in place.",
+      "example": "After resizing a RawImage and marking vertices dirty, select PreRender in the CanvasUpdate field to refresh its quad.",
+      "sync": "Geometry updates locally on each client. Synchronize the content or size separately when players need to see the same change."
+    },
+    {
+      "id": "UnityEngineUIText.__Rebuild__UnityEngineUICanvasUpdate__SystemVoid",
+      "summary": "Rebuilds dirty UI geometry during PreRender. LatePreRender leaves the dirty mesh unchanged. A culled CanvasRenderer leaves the current mesh in place.",
+      "example": "After changing a Text value, mark its vertices dirty and select PreRender in the CanvasUpdate field to rebuild the glyph geometry.",
+      "sync": "Geometry updates locally on each client. Synchronize the content or size separately when players need to see the same change."
+    },
+    {
+      "id": "UnityEngineCollider.__get_includeLayers__UnityEngineLayerMask",
+      "summary": "Reads the layers this Collider has explicitly included in contact filtering. The result is a LayerMask.",
+      "example": "Wire a scene Collider into the receiver, then read the LayerMask value to inspect the included layer bits for that Collider.",
+      "sync": "Reads collider settings on this client. Keep those settings in sync separately if clients need to use the same collision rules."
+    },
+    {
+      "id": "UnityEngineCollider.__get_excludeLayers__UnityEngineLayerMask",
+      "summary": "Reads the layers this Collider has explicitly excluded in contact filtering. The result is a LayerMask.",
+      "example": "Wire a scene Collider into the receiver, then read the LayerMask value to inspect the excluded layer bits for that Collider.",
+      "sync": "Reads collider settings on this client. Keep those settings in sync separately if clients need to use the same collision rules."
+    },
+    {
+      "id": "UnityEngineCollider.__set_excludeLayers__UnityEngineLayerMask__SystemVoid",
+      "summary": "Sets the LayerMask this Collider explicitly uses to exclude layers in contact filtering.",
+      "example": "Wire the Collider and a stock integer-to-LayerMask conversion into the setter. Read back the matching mask property to confirm the bits.",
+      "sync": "This changes the Collider on this client. Set the same collision configuration separately on other clients if the world requires it."
+    },
+    {
+      "id": "UnityEngineCollider.__set_includeLayers__UnityEngineLayerMask__SystemVoid",
+      "summary": "Sets the LayerMask this Collider explicitly uses to include layers in contact filtering.",
+      "example": "Wire the Collider and a stock integer-to-LayerMask conversion into the setter. Read back the matching mask property to confirm the bits.",
+      "sync": "This changes the Collider on this client. Set the same collision configuration separately on other clients if the world requires it."
+    },
+    {
+      "id": "UnityEngineCollider2D.__get_usedByComposite__SystemBoolean",
+      "summary": "Reads whether a supported Collider2D contributes to its connected composite.",
+      "example": "Wire a supported BoxCollider2D or PolygonCollider2D into Collider2D. Compare membership with the composite path count. The pinned Unity 2022.3 editor supports box and polygon membership. Capsule and circle behavior was observed in the tested Unity 6 client after a stock runtime write.",
+      "sync": "Membership and geometry are evaluated locally. Carry a shared state separately for multiplayer behavior."
+    },
+    {
+      "id": "UnityEngineCollider2D.__set_usedByComposite__SystemBoolean__SystemVoid",
+      "summary": "Changes whether a supported Collider2D contributes to the connected composite.",
+      "example": "Use a BoxCollider2D or PolygonCollider2D on the composite's Rigidbody2D. With manual generation, call GenerateGeometry after changing membership. The pinned Unity 2022.3 editor supports box and polygon membership. Capsule and circle behavior was observed in the tested Unity 6 client after a stock runtime write.",
+      "sync": "Membership and geometry are evaluated locally. Carry a shared state separately for multiplayer behavior."
+    },
+    {
+      "id": "UnityEngineCapsuleCollider2D.__get_usedByComposite__SystemBoolean",
+      "summary": "Reads whether this CapsuleCollider2D contributes to its composite at runtime.",
+      "example": "The pinned Unity 2022.3 editor leaves this shape out at authoring time. In the tested Unity 6 client, use the stock setter on a shape attached to the composite's Rigidbody2D. Call GenerateGeometry for manual generation, and check the flag and path count. Read after the runtime write to observe membership.",
+      "sync": "The membership and regenerated paths are local. Replicate world state separately wherever shared behavior is needed."
+    },
+    {
+      "id": "UnityEngineCapsuleCollider2D.__set_usedByComposite__SystemBoolean__SystemVoid",
+      "summary": "Changes whether this CapsuleCollider2D is included in its composite at runtime.",
+      "example": "The pinned Unity 2022.3 editor leaves this shape out at authoring time. In the tested Unity 6 client, use the stock setter on a shape attached to the composite's Rigidbody2D. Call GenerateGeometry for manual generation, and check the flag and path count.",
+      "sync": "The membership and regenerated paths are local. Replicate world state separately wherever shared behavior is needed."
+    },
+    {
+      "id": "UnityEngineCircleCollider2D.__get_usedByComposite__SystemBoolean",
+      "summary": "Reads whether this CircleCollider2D contributes to its composite at runtime.",
+      "example": "The pinned Unity 2022.3 editor leaves this shape out at authoring time. In the tested Unity 6 client, use the stock setter on a shape attached to the composite's Rigidbody2D. Call GenerateGeometry for manual generation, and check the flag and path count. Read after the runtime write to observe membership.",
+      "sync": "The membership and regenerated paths are local. Replicate world state separately wherever shared behavior is needed."
+    },
+    {
+      "id": "UnityEngineCircleCollider2D.__set_usedByComposite__SystemBoolean__SystemVoid",
+      "summary": "Changes whether this CircleCollider2D is included in its composite at runtime.",
+      "example": "The pinned Unity 2022.3 editor leaves this shape out at authoring time. In the tested Unity 6 client, use the stock setter on a shape attached to the composite's Rigidbody2D. Call GenerateGeometry for manual generation, and check the flag and path count.",
+      "sync": "The membership and regenerated paths are local. Replicate world state separately wherever shared behavior is needed."
+    },
+    {
+      "id": "UnityEngineParticleSystemRenderer.__get_trailMaterial__UnityEngineMaterial",
+      "summary": "Returns the Trail material configured on this ParticleSystemRenderer.",
+      "example": "Read the Trail material when inspecting or restoring a particle trail style.",
+      "sync": "These renderer values are local. Replicate the chosen world state separately when other players should see it."
+    },
+    {
+      "id": "UnityEngineParticleSystemRenderer.__set_trailMaterial__UnityEngineMaterial__SystemVoid",
+      "summary": "Assigns the Trail material on this ParticleSystemRenderer.",
+      "example": "Enable Trails on the Particle System and wire a Material asset before setting it.",
+      "sync": "These renderer values are local. Replicate the chosen world state separately when other players should see it."
+    },
+    {
+      "id": "UnityEngineSpriteRenderer.__get_sprite__UnityEngineSprite",
+      "summary": "Returns the Sprite currently shown by this SpriteRenderer.",
+      "example": "Read this value to compare or remember the current Sprite before changing it.",
+      "sync": "These renderer values are local. Replicate the chosen world state separately when other players should see it."
+    },
+    {
+      "id": "UnityEngineSpriteRenderer.__set_sprite__UnityEngineSprite__SystemVoid",
+      "summary": "Assigns the Sprite shown by this SpriteRenderer.",
+      "example": "Wire a Sprite asset to the image input and use the flow output after the change.",
+      "sync": "These renderer values are local. Replicate the chosen world state separately when other players should see it."
+    },
+    {
+      "id": "UnityEngineMathf.__Equals__SystemObject__SystemBoolean",
+      "summary": "Compares a boxed Mathf value with another object.",
+      "example": "Use an actual Mathf value receiver. The test compares it against another Mathf value and a different type.",
+      "sync": "Run this calculation locally. Synchronize a result separately when all players must use the same authored state."
+    },
+    {
+      "id": "UnityEngineMathf.__GetHashCode__SystemInt32",
+      "summary": "Returns the current process hash for a Mathf value.",
+      "example": "Use this hash alongside the equivalent object comparison in this session. Choose a separate stable key for saved identity.",
+      "sync": "Run this calculation locally. Synchronize a result separately when all players must use the same authored state."
+    },
+    {
+      "id": "UnityEngineMathf.__PerlinNoise__SystemSingle_SystemSingle__SystemSingle",
+      "summary": "Returns a two-dimensional Perlin noise sample.",
+      "example": "Wire or enter two float coordinates. Change the coordinates gradually for smooth variation and reuse the same pair for repeatable samples.",
+      "sync": "Run this calculation locally. Synchronize a result separately when all players must use the same authored state."
+    },
+    {
+      "id": "UnityEngineMathf.__ToString__SystemString",
+      "summary": "Returns the runtime type text for a Mathf value.",
+      "example": "Use the result as diagnostic text. Display a numeric result from a math operation separately.",
+      "sync": "Run this calculation locally. Synchronize a result separately when all players must use the same authored state."
+    },
+    {
+      "id": "UnityEngineFixedJoint2D.__GetReactionForce__SystemSingle__UnityEngineVector2",
+      "summary": "Reads the local reaction force of this FixedJoint2D.",
+      "example": "Use the physics step duration to convert the step impulse to a force or torque. Paired profiles used fixedDeltaTime and half the step.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineFixedJoint2D.__GetReactionTorque__SystemSingle__SystemSingle",
+      "summary": "Reads the local reaction torque of this FixedJoint2D.",
+      "example": "Use the physics step duration to convert the step impulse to a force or torque. Paired profiles used fixedDeltaTime and half the step.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineFixedJoint2D.__get_reactionForce__UnityEngineVector2",
+      "summary": "Reads the local reaction force of this FixedJoint2D.",
+      "example": "Read the value after a physics step. A separate unloaded joint can confirm your control state.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineFixedJoint2D.__get_reactionTorque__SystemSingle",
+      "summary": "Reads the local reaction torque of this FixedJoint2D.",
+      "example": "Read the value after a physics step. A separate unloaded joint can confirm your control state.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineFixedJoint2D.__get_referenceAngle__SystemSingle",
+      "summary": "Reads the configured reference angle for this FixedJoint2D.",
+      "example": "Inspect the authored relative angle in degrees while the fixed joint is active.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineRelativeJoint2D.__GetReactionForce__SystemSingle__UnityEngineVector2",
+      "summary": "Reads the local reaction force of this RelativeJoint2D.",
+      "example": "Use the physics step duration to convert the step impulse to a force or torque. Paired profiles used fixedDeltaTime and half the step.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineRelativeJoint2D.__GetReactionTorque__SystemSingle__SystemSingle",
+      "summary": "Reads the local reaction torque of this RelativeJoint2D.",
+      "example": "Use the physics step duration to convert the step impulse to a force or torque. Paired profiles used fixedDeltaTime and half the step.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineRelativeJoint2D.__get_reactionForce__UnityEngineVector2",
+      "summary": "Reads the local reaction force of this RelativeJoint2D.",
+      "example": "Read the value after a physics step. A separate unloaded joint can confirm your control state.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineRelativeJoint2D.__get_reactionTorque__SystemSingle",
+      "summary": "Reads the local reaction torque of this RelativeJoint2D.",
+      "example": "Read the value after a physics step. A separate unloaded joint can confirm your control state.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineRelativeJoint2D.__get_target__UnityEngineVector2",
+      "summary": "Reads the world-space target observed for this RelativeJoint2D.",
+      "example": "Compare the target from two separate joints when diagnosing an offset or follow setup.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineTargetJoint2D.__GetReactionForce__SystemSingle__UnityEngineVector2",
+      "summary": "Reads the local reaction force of this TargetJoint2D.",
+      "example": "Use the physics step duration to convert the step impulse to a force or torque. Paired profiles used fixedDeltaTime and half the step.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineTargetJoint2D.__GetReactionTorque__SystemSingle__SystemSingle",
+      "summary": "Reads the local reaction torque of this TargetJoint2D.",
+      "example": "Use the physics step duration to convert the step impulse to a force or torque. Paired profiles used fixedDeltaTime and half the step. Both tested TargetJoint2D profiles returned zero torque under their applied loads.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineTargetJoint2D.__get_reactionForce__UnityEngineVector2",
+      "summary": "Reads the local reaction force of this TargetJoint2D.",
+      "example": "Read the value after a physics step. A separate unloaded joint can confirm your control state.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineTargetJoint2D.__get_reactionTorque__SystemSingle",
+      "summary": "Reads the local reaction torque of this TargetJoint2D.",
+      "example": "Read the value after a physics step. A separate unloaded joint can confirm your control state. Both tested TargetJoint2D profiles returned zero torque under their applied loads.",
+      "sync": "These are local physics observations. Synchronize the intended world state separately when players need the same outcome."
+    },
+    {
+      "id": "UnityEngineDistanceJoint2D.__GetReactionForce__SystemSingle__UnityEngineVector2",
+      "summary": "Reads the local reaction force from a DistanceJoint2D.",
+      "example": "Supply the actual fixed-step duration in seconds. A different duration rescales the same measured impulse.",
+      "sync": "This is a local physics read. Synchronize the intended world state separately."
+    },
+    {
+      "id": "UnityEngineDistanceJoint2D.__GetReactionTorque__SystemSingle__SystemSingle",
+      "summary": "Reads the local reaction torque from a DistanceJoint2D.",
+      "example": "Supply the actual fixed-step duration in seconds. A different duration rescales the same measured impulse. Both pinned distance-joint profiles returned near-zero torque while transmitting force.",
+      "sync": "This is a local physics read. Synchronize the intended world state separately."
+    },
+    {
+      "id": "UnityEngineDistanceJoint2D.__get_reactionForce__UnityEngineVector2",
+      "summary": "Reads the local reaction force from a DistanceJoint2D.",
+      "example": "Read the current reaction after a physics step. Use an unloaded peer to check the zero response.",
+      "sync": "This is a local physics read. Synchronize the intended world state separately."
+    },
+    {
+      "id": "UnityEngineDistanceJoint2D.__get_reactionTorque__SystemSingle",
+      "summary": "Reads the local reaction torque from a DistanceJoint2D.",
+      "example": "Read the current reaction after a physics step. Use an unloaded peer to check the zero response. Both pinned distance-joint profiles returned near-zero torque while transmitting force.",
+      "sync": "This is a local physics read. Synchronize the intended world state separately."
+    },
+    {
+      "id": "UnityEngineFrictionJoint2D.__GetReactionForce__SystemSingle__UnityEngineVector2",
+      "summary": "Reads the local reaction force from a FrictionJoint2D.",
+      "example": "Supply the actual fixed-step duration in seconds. A different duration rescales the same measured impulse.",
+      "sync": "This is a local physics read. Synchronize the intended world state separately."
+    },
+    {
+      "id": "UnityEngineFrictionJoint2D.__GetReactionTorque__SystemSingle__SystemSingle",
+      "summary": "Reads the local reaction torque from a FrictionJoint2D.",
+      "example": "Supply the actual fixed-step duration in seconds. A different duration rescales the same measured impulse.",
+      "sync": "This is a local physics read. Synchronize the intended world state separately."
+    },
+    {
+      "id": "UnityEngineFrictionJoint2D.__get_reactionForce__UnityEngineVector2",
+      "summary": "Reads the local reaction force from a FrictionJoint2D.",
+      "example": "Read the current reaction after a physics step. Use an unloaded peer to check the zero response.",
+      "sync": "This is a local physics read. Synchronize the intended world state separately."
+    },
+    {
+      "id": "UnityEngineFrictionJoint2D.__get_reactionTorque__SystemSingle",
+      "summary": "Reads the local reaction torque from a FrictionJoint2D.",
+      "example": "Read the current reaction after a physics step. Use an unloaded peer to check the zero response.",
+      "sync": "This is a local physics read. Synchronize the intended world state separately."
+    },
+    {
+      "id": "UnityEngineUIGraphicRaycaster.__get_eventCamera__UnityEngineCamera",
+      "summary": "Reads the camera the Graphic Raycaster uses for UI events.",
+      "example": "Use the canvas render mode and its assigned camera to interpret the result. A screen-space overlay fixture returned an empty camera.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIGraphicRaycaster.__get_renderOrderPriority__SystemInt32",
+      "summary": "Reads the Graphic Raycaster's rendering priority.",
+      "example": "Compare the screen-space overlay result with the root Canvas render order.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIGraphicRaycaster.__get_rootRaycaster__UnityEngineEventSystemsBaseRaycaster",
+      "summary": "Reads the root raycaster associated with this Graphic Raycaster.",
+      "example": "Check a fresh receiver after changing its parent. An already-read receiver may keep its earlier cached root.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIGraphicRaycaster.__get_sortOrderPriority__SystemInt32",
+      "summary": "Reads the Graphic Raycaster's sorting priority.",
+      "example": "Check the raycaster attached to the intended Canvas. The screen-space overlay and world-space profiles exposed different priority rules.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUISelectable.__AllSelectablesNoAlloc__UnityEngineUISelectableArray__SystemInt32",
+      "summary": "Copies currently registered Selectables into a caller-owned array.",
+      "example": "Supply enough entries for the current registry and use the returned copy count. A small array only receives the entries that fit.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUISelectable.__Select__SystemVoid",
+      "summary": "Selects a UI element using the current EventSystem.",
+      "example": "Call it on an active Selectable in a scene with an EventSystem. The local test observed the target's selected tint and the untouched peer.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUISelectable.__get_allSelectableCount__SystemInt32",
+      "summary": "Reads the current count of active Selectable UI components.",
+      "example": "Read after enabling or disabling the intended local UI object. Treat the count as shared local scene state.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUISelectable.__get_allSelectablesArray__UnityEngineUISelectableArray",
+      "summary": "Reads an array of the currently registered Selectable UI components.",
+      "example": "Read again after activation changes. Use the returned array length for bounds checks and compare objects by reference.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineMaterial.__HasMatrix__SystemInt32__SystemBoolean",
+      "summary": "Checks whether this material has a matrix value for a shader property ID.",
+      "example": "Use the ID computed for the same property name. In the local fixture, assigning the matrix changed the result to true.",
+      "sync": "Material properties are local to each client. Synchronize the intended property value separately when needed."
+    },
+    {
+      "id": "UnityEngineMaterial.__HasMatrix__SystemString__SystemBoolean",
+      "summary": "Checks whether this material has a matrix value for a named shader property.",
+      "example": "Use the reference name from the material's shader. Read again after assigning the matrix with SetMatrix.",
+      "sync": "Material properties are local to each client. Synchronize the intended property value separately when needed."
+    },
+    {
+      "id": "UnityEngineMaterial.__SetPass__SystemInt32__SystemBoolean",
+      "summary": "Selects the requested pass of the material's shader and reports success.",
+      "example": "Use an index the shader provides and branch on the result. The local test matched valid and out-of-range indices.",
+      "sync": "Material properties are local to each client. Synchronize the intended property value separately when needed."
+    },
+    {
+      "id": "UnityEngineUIGraphic.__SetAllDirty__SystemVoid",
+      "summary": "Marks the UI graphic for layout, material and geometry rebuild.",
+      "example": "Call on an active graphic. Allow the canvas update to apply the new state before reading the result.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIGraphic.__SetMaterialDirty__SystemVoid",
+      "summary": "Marks the graphic's material for the next canvas update.",
+      "example": "Use this after a change that affects the rendered material. Read the CanvasRenderer after the update.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIGraphic.__SetVerticesDirty__SystemVoid",
+      "summary": "Marks the UI geometry for the next canvas update.",
+      "example": "Use this when the graphic's mesh needs rebuilding. Read the rebuilt renderer mesh after the canvas update.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIImage.__RecalculateMasking__SystemVoid",
+      "summary": "Refreshes this graphic's mask-dependent material state.",
+      "example": "Use an active masked graphic and inspect the material after the next canvas update. The private test measured the restored stencil.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIImage.__SetAllDirty__SystemVoid",
+      "summary": "Marks the UI graphic for layout, material and geometry rebuild.",
+      "example": "Call on an active graphic. Allow the canvas update to apply the new state before reading the result.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIImage.__SetMaterialDirty__SystemVoid",
+      "summary": "Marks the graphic's material for the next canvas update.",
+      "example": "Use this after a change that affects the rendered material. Read the CanvasRenderer after the update.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIImage.__SetVerticesDirty__SystemVoid",
+      "summary": "Marks the UI geometry for the next canvas update.",
+      "example": "Use this when the graphic's mesh needs rebuilding. Read the rebuilt renderer mesh after the canvas update.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIMaskableGraphic.__RecalculateMasking__SystemVoid",
+      "summary": "Refreshes this graphic's mask-dependent material state.",
+      "example": "Use an active masked graphic and inspect the material after the next canvas update. The private test measured the restored stencil.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIMaskableGraphic.__SetAllDirty__SystemVoid",
+      "summary": "Marks the UI graphic for layout, material and geometry rebuild.",
+      "example": "Call on an active graphic. Allow the canvas update to apply the new state before reading the result.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIMaskableGraphic.__SetMaterialDirty__SystemVoid",
+      "summary": "Marks the graphic's material for the next canvas update.",
+      "example": "Use this after a change that affects the rendered material. Read the CanvasRenderer after the update.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIMaskableGraphic.__SetVerticesDirty__SystemVoid",
+      "summary": "Marks the UI geometry for the next canvas update.",
+      "example": "Use this when the graphic's mesh needs rebuilding. Read the rebuilt renderer mesh after the canvas update.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIRawImage.__RecalculateMasking__SystemVoid",
+      "summary": "Refreshes this graphic's mask-dependent material state.",
+      "example": "Use an active masked graphic and inspect the material after the next canvas update. The private test measured the restored stencil.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIRawImage.__SetAllDirty__SystemVoid",
+      "summary": "Marks the UI graphic for layout, material and geometry rebuild.",
+      "example": "Call on an active graphic. Allow the canvas update to apply the new state before reading the result.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIRawImage.__SetMaterialDirty__SystemVoid",
+      "summary": "Marks the graphic's material for the next canvas update.",
+      "example": "Use this after a change that affects the rendered material. Read the CanvasRenderer after the update.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIRawImage.__SetVerticesDirty__SystemVoid",
+      "summary": "Marks the UI geometry for the next canvas update.",
+      "example": "Use this when the graphic's mesh needs rebuilding. Read the rebuilt renderer mesh after the canvas update.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIText.__FontTextureChanged__SystemVoid",
+      "summary": "Notifies a Text component that its font texture changed.",
+      "example": "Use it on active Text with an assigned font, then check the graphic after the canvas update.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIText.__RecalculateMasking__SystemVoid",
+      "summary": "Refreshes this graphic's mask-dependent material state.",
+      "example": "Use an active masked graphic and inspect the material after the next canvas update. The private test measured the restored stencil.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIText.__SetAllDirty__SystemVoid",
+      "summary": "Marks the UI graphic for layout, material and geometry rebuild.",
+      "example": "Call on an active graphic. Allow the canvas update to apply the new state before reading the result.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIText.__SetMaterialDirty__SystemVoid",
+      "summary": "Marks the graphic's material for the next canvas update.",
+      "example": "Use this after a change that affects the rendered material. Read the CanvasRenderer after the update.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIText.__SetVerticesDirty__SystemVoid",
+      "summary": "Marks the UI geometry for the next canvas update.",
+      "example": "Use this when the graphic's mesh needs rebuilding. Read the rebuilt renderer mesh after the canvas update.",
+      "sync": "This reads or changes local UI state. Synchronize the world state separately when needed."
+    },
+    {
+      "id": "UnityEngineCustomRenderTexture.__GenerateMips__SystemVoid",
+      "summary": "Regenerates lower mip levels on this CustomRenderTexture.",
+      "example": "Update the intended texture first, then generate its mipmaps. Wait for the relevant GPU operation before reading them.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEnginePhysics.__BakeMesh__SystemInt32_SystemBoolean_UnityEngineMeshColliderCookingOptions__SystemVoid",
+      "summary": "Prepares collision geometry for a mesh using the specified cooking options.",
+      "example": "Use the same convex state and cooking options as the intended MeshCollider. Check the collider with an ordinary physics query.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEnginePhysics.__BakeMesh__SystemInt32_SystemBoolean__SystemVoid",
+      "summary": "Prepares collision geometry for the identified mesh.",
+      "example": "Use the instance ID from the intended mesh. Assign it to a MeshCollider and query the collider to check the result.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEnginePhysics.__SyncTransforms__SystemVoid",
+      "summary": "Updates physics with pending Transform changes.",
+      "example": "Call after moving the intended collider and before a physics query if you need the updated position immediately.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEnginePhysics.__get_defaultPhysicsScene__UnityEnginePhysicsScene",
+      "summary": "Returns the default physics scene.",
+      "example": "Check it with PhysicsScene.IsValid before using its scene methods.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineRenderTexture.__GenerateMips__SystemVoid",
+      "summary": "Regenerates lower mip levels from this RenderTexture's current image.",
+      "example": "Enable mipmaps, disable automatic mip generation for manual control, and call after updating the top level.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineSprite.__OverrideGeometry__UnityEngineVector2Array_SystemUInt16Array__SystemVoid",
+      "summary": "Replaces the Sprite's mesh vertices and triangle indices.",
+      "example": "Provide matching local vertex coordinates and valid triangle indices. Use a separate Sprite for geometry that should remain unchanged.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineMatrix4x4.__Frustum__UnityEngineFrustumPlanes__UnityEngineMatrix4x4",
+      "summary": "Builds a perspective matrix from the six frustum plane values.",
+      "example": "Feed the intended FrustumPlanes into Frustum and use the returned Matrix4x4 with the camera.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineMatrix4x4.__get_decomposeProjection__UnityEngineFrustumPlanes",
+      "summary": "Reads the six frustum plane values represented by a projection matrix.",
+      "example": "Pass a perspective Matrix4x4 and read Left, Right, Bottom, Top, Near and Far from the result.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIAspectRatioFitter.__IsAspectModeValid__SystemBoolean",
+      "summary": "Checks whether the selected aspect ratio mode is valid for this fitter.",
+      "example": "Use the Boolean result after choosing a mode and before relying on the layout.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIAspectRatioFitter.__IsComponentValidOnObject__SystemBoolean",
+      "summary": "Checks whether the AspectRatioFitter can operate on this object.",
+      "example": "Use its Boolean result before relying on the fitter's layout changes.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIContentSizeFitter.__SetLayoutHorizontal__SystemVoid",
+      "summary": "Applies the content size fitter on the horizontal layout axis.",
+      "example": "Call after the layout input is available, then read the RectTransform width.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIContentSizeFitter.__SetLayoutVertical__SystemVoid",
+      "summary": "Applies the content size fitter on the vertical layout axis.",
+      "example": "Call after the layout input is available, then read the RectTransform height.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIScrollbar.__SetDirection__UnityEngineUIScrollbarDirection_SystemBoolean__SystemVoid",
+      "summary": "Sets the direction in which this scrollbar moves.",
+      "example": "Pass a Scrollbar.Direction and choose whether to flip the layout to match.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUIScrollbar.__SetValueWithoutNotify__SystemSingle__SystemVoid",
+      "summary": "Sets the scrollbar value without firing its value changed listeners.",
+      "example": "Use when restoring or reflecting a value without triggering another callback.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUISlider.__SetDirection__UnityEngineUISliderDirection_SystemBoolean__SystemVoid",
+      "summary": "Sets the direction in which this slider moves.",
+      "example": "Pass a Slider.Direction and choose whether to flip the layout to match.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineUISlider.__SetValueWithoutNotify__SystemSingle__SystemVoid",
+      "summary": "Sets the slider value without firing its value changed listeners.",
+      "example": "Use when showing an existing value without triggering its listener again.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineCamera.__CalculateProjectionMatrixFromPhysicalProperties__UnityEngineMatrix4x4Ref_SystemSingle_UnityEngineVector2_UnityEngineVector2_SystemSingle_SystemSingle_UnityEngineCameraGateFitParameters__SystemVoid",
+      "summary": "Calculates a perspective projection and writes it to the Matrix4x4 argument.",
+      "example": "Supply focal length, sensor size, lens shift, near and far planes, and Gate Fit parameters. Read the updated matrix from the by-reference result.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineCamera.__Reset__SystemVoid",
+      "summary": "Restores the authored Camera component's default settings.",
+      "example": "Call on the intended Camera, then read back the settings your graph needs before applying overrides.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineRenderTexture.__SupportsStencil__UnityEngineRenderTexture__SystemBoolean",
+      "summary": "Reports whether the supplied render texture supports stencil.",
+      "example": "Create the intended texture with an explicit depth-stencil format and branch on the returned Boolean. A texture with no stencil format should return false.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineCustomRenderTexture.__DiscardContents__SystemBoolean_SystemBoolean__SystemVoid",
+      "summary": "Discards the specified color and depth attachments of the render texture.",
+      "example": "Set color and depth independently. Redraw the discarded attachment before reading its contents.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineCustomRenderTexture.__DiscardContents__SystemVoid",
+      "summary": "Discards the render texture contents.",
+      "example": "Call when you no longer need the current contents, then fully redraw the texture before using it.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineCustomRenderTexture.__ResolveAntiAliasedSurface__UnityEngineRenderTexture__SystemVoid",
+      "summary": "Resolves the multisampled render texture into a destination render texture.",
+      "example": "Supply a compatible single-sample destination of matching dimensions, then sample that destination.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineRenderTexture.__DiscardContents__SystemBoolean_SystemBoolean__SystemVoid",
+      "summary": "Discards the specified color and depth attachments of the render texture.",
+      "example": "Set color and depth independently. Redraw the discarded attachment before reading its contents.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineRenderTexture.__DiscardContents__SystemVoid",
+      "summary": "Discards the render texture contents.",
+      "example": "Call when you no longer need the current contents, then fully redraw the texture before using it.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineRenderTexture.__ResolveAntiAliasedSurface__UnityEngineRenderTexture__SystemVoid",
+      "summary": "Resolves the multisampled render texture into a destination render texture.",
+      "example": "Supply a compatible single-sample destination of matching dimensions, then sample that destination.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineCustomRenderTexture.__ConvertToEquirect__UnityEngineRenderTexture_UnityEngineCameraMonoOrStereoscopicEye__SystemVoid",
+      "summary": "Projects a cubemap render texture into an equirectangular render texture.",
+      "example": "Use a cube source and a 2D destination. Mono fills the destination. Left and Right write the upper and lower stereo halves.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineMesh.__GetVertexAttributes__UnityEngineRenderingVertexAttributeDescriptorArray__SystemInt32",
+      "summary": "Writes the mesh vertex attribute descriptors into the supplied array and returns the count.",
+      "example": "Supply a descriptor array with space for the mesh attributes. Use the returned count to bound later reads.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineRenderTexture.__ConvertToEquirect__UnityEngineRenderTexture_UnityEngineCameraMonoOrStereoscopicEye__SystemVoid",
+      "summary": "Projects a cubemap render texture into an equirectangular render texture.",
+      "example": "Use a cube source and a 2D destination. Mono fills the destination. Left and Right write the upper and lower stereo halves.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineObject.__Equals__SystemObject__SystemBoolean",
+      "summary": "Compares the Unity receiver with the supplied object.",
+      "example": "Supply the other reference. Two GameObjects with the same name can still be distinct objects.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineObject.__ToString__SystemString",
+      "summary": "Returns a display string for the Unity object.",
+      "example": "Use the result for display or diagnostics. The text can include the object type and is unsuitable as a unique ID.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineRectTransform.__GetEnumerator__SystemCollectionsIEnumerator",
+      "summary": "Returns a fresh enumerator for the direct child transforms.",
+      "example": "Stock Udon Graph exposes no MoveNext or Current node for this cursor. For traversal, use childCount and GetChild(index).",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineTransform.__GetEnumerator__SystemCollectionsIEnumerator",
+      "summary": "Returns a fresh enumerator for the direct child transforms.",
+      "example": "Stock Udon Graph exposes no MoveNext or Current node for this cursor. For traversal, use childCount and GetChild(index).",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineObject.__DestroyImmediate__UnityEngineObject_SystemBoolean__SystemVoid",
+      "summary": "Destroys the referenced object immediately. The second input controls whether assets may be removed.",
+      "example": "Keep allowDestroyingAssets false for scene cleanup. For ordinary runtime cleanup, prefer Destroy.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineObject.__DestroyImmediate__UnityEngineObject__SystemVoid",
+      "summary": "Destroys the referenced object immediately.",
+      "example": "Use a disposable scene object you own. For ordinary runtime cleanup, prefer Destroy.",
+      "sync": "The result or effect is local. Synchronize the intended world state separately when needed."
+    },
+    {
+      "id": "UnityEngineAvatar.__GetInstanceID__SystemInt32",
+      "summary": "Returns the integer instance ID of this Avatar in the running Unity session.",
+      "example": "Compare object instances during the same session. Use an authored stable identifier for saved or shared identity.",
+      "sync": "Instance IDs are local to a Unity session. Synchronize an authored stable identifier when clients need shared identity."
+    },
+    {
+      "id": "UnityEngineAvatarMask.__GetInstanceID__SystemInt32",
+      "summary": "Returns the integer instance ID of this AvatarMask in the running Unity session.",
+      "example": "Compare object instances during the same session. Use an authored stable identifier for saved or shared identity.",
+      "sync": "Instance IDs are local to a Unity session. Synchronize an authored stable identifier when clients need shared identity."
+    },
+    {
+      "id": "UnityEngineMotion.__GetInstanceID__SystemInt32",
+      "summary": "Returns the integer instance ID of this Motion in the running Unity session.",
+      "example": "Compare object instances during the same session. Use an authored stable identifier for saved or shared identity.",
+      "sync": "Instance IDs are local to a Unity session. Synchronize an authored stable identifier when clients need shared identity."
+    },
+    {
+      "id": "UnityEngineBoxCollider2D.__CreateMesh__SystemBoolean_SystemBoolean__UnityEngineMesh",
+      "summary": "Creates a new planar mesh from this collider's valid 2D shapes.",
+      "example": "The two options apply body position and rotation separately. Release the mesh when your world no longer needs it.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineCapsuleCollider2D.__CreateMesh__SystemBoolean_SystemBoolean__UnityEngineMesh",
+      "summary": "Creates a new planar mesh from this collider's valid 2D shapes.",
+      "example": "The two options apply body position and rotation separately. Release the mesh when your world no longer needs it.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineCircleCollider2D.__CreateMesh__SystemBoolean_SystemBoolean__UnityEngineMesh",
+      "summary": "Creates a new planar mesh from this collider's valid 2D shapes.",
+      "example": "The two options apply body position and rotation separately. Release the mesh when your world no longer needs it.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineCollider2D.__CreateMesh__SystemBoolean_SystemBoolean__UnityEngineMesh",
+      "summary": "Creates a new planar mesh from this collider's valid 2D shapes.",
+      "example": "The two options apply body position and rotation separately. Release the mesh when your world no longer needs it.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineRuntimeAnimatorController.__get_animationClips__UnityEngineAnimationClipArray",
+      "summary": "Returns the animation clips used by the controller.",
+      "example": "Read the controller from a scene Animator. Check the clip array length before indexing.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIButton.__Select__SystemVoid",
+      "summary": "Selects this Button through the scene's EventSystem.",
+      "example": "Use an active control. Check its selected visual state when changing UI focus.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIDropdown.__Select__SystemVoid",
+      "summary": "Selects this Dropdown through the scene's EventSystem.",
+      "example": "Use an active control. Check its selected visual state when changing UI focus.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIMask.__IsRaycastLocationValid__UnityEngineVector2_UnityEngineCamera__SystemBoolean",
+      "summary": "Checks whether the Mask accepts this screen point for its event camera.",
+      "example": "Project a point with the same event camera for world-space UI. A disabled Mask accepts the point without filtering it.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIMask.__MaskEnabled__SystemBoolean",
+      "summary": "Reports whether this Mask is active and has its Graphic.",
+      "example": "Check the Mask and attached Graphic before relying on its stencil behavior.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIScrollbar.__Select__SystemVoid",
+      "summary": "Selects this Scrollbar through the scene's EventSystem.",
+      "example": "Use an active control. Check its selected visual state when changing UI focus.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUISlider.__Select__SystemVoid",
+      "summary": "Selects this Slider through the scene's EventSystem.",
+      "example": "Use an active control. Check its selected visual state when changing UI focus.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineLineRenderer.__get_isVisible__SystemBoolean",
+      "summary": "Reports whether Unity considers this LineRenderer visible to any camera.",
+      "example": "Offscreen cameras and shadow rendering can affect this value. For one camera, check its frustum and culling configuration.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineMeshRenderer.__get_isVisible__SystemBoolean",
+      "summary": "Reports whether Unity considers this MeshRenderer visible to any camera.",
+      "example": "Offscreen cameras and shadow rendering can affect this value. For one camera, check its frustum and culling configuration.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineQuaternion.__set_eulerAngles__UnityEngineVector3__SystemVoid",
+      "summary": "Sets a quaternion's rotation using Euler angles in degrees.",
+      "example": "Wire a writable Quaternion variable as the receiver, then read the variable again to use the updated rotation.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineSpriteRenderer.__get_isVisible__SystemBoolean",
+      "summary": "Reports whether Unity considers this SpriteRenderer visible to any camera.",
+      "example": "Offscreen cameras and shadow rendering can affect this value. For one camera, check its frustum and culling configuration.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineParticleSystemRenderer.__get_isVisible__SystemBoolean",
+      "summary": "Reports whether Unity considers this ParticleSystemRenderer visible to any camera.",
+      "example": "Enable the renderer and prepare trail points or particles before checking visibility. Other cameras can affect the result.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineTrailRenderer.__get_isVisible__SystemBoolean",
+      "summary": "Reports whether Unity considers this TrailRenderer visible to any camera.",
+      "example": "Enable the renderer and prepare trail points or particles before checking visibility. Other cameras can affect the result.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIMask.__GetModifiedMaterial__UnityEngineMaterial__UnityEngineMaterial",
+      "summary": "Returns the material used by a UI Mask for its stencil settings.",
+      "example": "Pass the original graphic material. An active mask may return a stencil variant. A disabled mask can return the original material.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEnginePhysics2D.__get_defaultPhysicsScene__UnityEnginePhysicsScene2D",
+      "summary": "Returns the default 2D physics scene used by ordinary colliders and rigidbodies.",
+      "example": "Connect the scene to PhysicsScene2D.IsValid or a scene-specific 2D query.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineBillboardRenderer.__get_isVisible__SystemBoolean",
+      "summary": "Reports whether the renderer is visible to a camera on the current client.",
+      "example": "Use a bound Billboard asset with a rendered camera view. Branch on the result after a render frame.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIDropdown.__Hide__SystemVoid",
+      "summary": "Closes the open Dropdown list for this client using the control's fade duration.",
+      "example": "Call Hide on the same Dropdown that Show opened. Allow its fade before checking that the list is gone.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIDropdown.__Show__SystemVoid",
+      "summary": "Opens the Dropdown list for this client when the active control has a valid template.",
+      "example": "Connect a local interaction to Show on an enabled Dropdown. The list uses its authored options and selection.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineConfigurableJoint.__get_currentForce__UnityEngineVector3",
+      "summary": "Reports the reaction force from the latest physics step for this joint.",
+      "example": "Read after physics has applied a load. Compare the relevant force component with your threshold.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineConfigurableJoint.__get_currentTorque__UnityEngineVector3",
+      "summary": "Reports the reaction torque from the latest physics step for this joint.",
+      "example": "Read after physics has applied a load. Compare the relevant torque component with your threshold.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineFixedJoint.__get_currentForce__UnityEngineVector3",
+      "summary": "Reports the reaction force from the latest physics step for this joint.",
+      "example": "Read after physics has applied a load. Compare the relevant force component with your threshold.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineFixedJoint.__get_currentTorque__UnityEngineVector3",
+      "summary": "Reports the reaction torque from the latest physics step for this joint.",
+      "example": "Read after physics has applied a load. Compare the relevant torque component with your threshold.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineJoint.__get_currentForce__UnityEngineVector3",
+      "summary": "Reports the reaction force from the latest physics step for this joint.",
+      "example": "Read after physics has applied a load. Compare the relevant force component with your threshold.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineJoint.__get_currentTorque__UnityEngineVector3",
+      "summary": "Reports the reaction torque from the latest physics step for this joint.",
+      "example": "Read after physics has applied a load. Compare the relevant torque component with your threshold.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineSpringJoint.__get_currentForce__UnityEngineVector3",
+      "summary": "Reports the reaction force from the latest physics step for this joint.",
+      "example": "Read after physics has applied a load. Compare the relevant force component with your threshold.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineBillboardRenderer.__get_isPartOfStaticBatch__SystemBoolean",
+      "summary": "Reports whether this renderer is part of a static batch.",
+      "example": "Use the result when inspecting batching. In the tested local build, this renderer stayed outside the batch even with its Batching Static flag set.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineLineRenderer.__get_isPartOfStaticBatch__SystemBoolean",
+      "summary": "Reports whether this renderer is part of a static batch.",
+      "example": "Use the result when inspecting batching. In the tested local build, this renderer stayed outside the batch even with its Batching Static flag set.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineParticleSystemRenderer.__get_isPartOfStaticBatch__SystemBoolean",
+      "summary": "Reports whether this renderer is part of a static batch.",
+      "example": "Use the result when inspecting batching. In the tested local build, this renderer stayed outside the batch even with its Batching Static flag set.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineSpriteRenderer.__get_isPartOfStaticBatch__SystemBoolean",
+      "summary": "Reports whether this renderer is part of a static batch.",
+      "example": "Use the result when inspecting batching. In the tested local build, this renderer stayed outside the batch even with its Batching Static flag set.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineTrailRenderer.__get_isPartOfStaticBatch__SystemBoolean",
+      "summary": "Reports whether this renderer is part of a static batch.",
+      "example": "Use the result when inspecting batching. In the tested local build, this renderer stayed outside the batch even with its Batching Static flag set.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineCamera.__get_activeTexture__UnityEngineRenderTexture",
+      "summary": "Returns the active rendering destination for this Camera.",
+      "example": "During PostRender on an offscreen Camera, compare it with the configured destination.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineSpringJoint.__get_currentTorque__UnityEngineVector3",
+      "summary": "Reports the latest reaction torque of the SpringJoint.",
+      "example": "Read after physics has applied a load. A center-anchored spring can stretch and rotate while reporting zero reaction torque.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineTexture2D.__ReadPixels__UnityEngineRect_SystemInt32_SystemInt32_SystemBoolean__SystemVoid",
+      "summary": "Copies a rectangular region from the active render target with optional mipmap regeneration.",
+      "example": "Confirm the active target during PostRender. Set Recalculate Mipmaps to False when only the base mip level is needed.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineTexture2D.__ReadPixels__UnityEngineRect_SystemInt32_SystemInt32__SystemVoid",
+      "summary": "Copies a rectangular region from the active render target into the destination image.",
+      "example": "Run during the offscreen Camera's PostRender callback. Confirm the active target before the copy.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineTexture2D.__GetPixel__SystemInt32_SystemInt32_SystemInt32__UnityEngineColor",
+      "aliases": "read a pixel color from a texture",
+      "summary": "Returns the color at integer coordinates in the selected mip level.",
+      "example": "Pass Mip Level 0 for the full-resolution image. Use a readable Texture2D.",
+      "sync": "The sampled color is local. Synchronize the intended world state when other clients need it."
+    },
+    {
+      "id": "UnityEngineCamera.__get_velocity__UnityEngineVector3",
+      "summary": "Reads the camera's world-space velocity for its rendered motion.",
+      "example": "Read the X component after this camera renders to inspect movement along the world X axis.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineMesh.__SetIndexBufferParams__SystemInt32_UnityEngineRenderingIndexFormat__SystemVoid",
+      "summary": "Sets the length and element format of a mesh index buffer.",
+      "example": "Use UInt16 or UInt32 to match the mesh index data. Populate the new buffer before drawing the mesh.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineGizmos.__get_probeSize__SystemSingle",
+      "summary": "Reads the scale used for Unity Editor Light Probe previews.",
+      "example": "To show a marker in a VRChat world, size a visible object through Transform.localScale.",
+      "sync": "World marker size is local unless driven by synchronized state."
+    },
+    {
+      "id": "UnityEngineUIGraphic.__SetLayoutDirty__SystemVoid",
+      "summary": "Schedules a layout pass for this Graphic component.",
+      "example": "This marks the surrounding layout group for an update after its sizing inputs change.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIImage.__SetLayoutDirty__SystemVoid",
+      "summary": "Schedules a layout pass for this Image component.",
+      "example": "This marks the surrounding layout group for an update after its sizing inputs change.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIMaskableGraphic.__SetLayoutDirty__SystemVoid",
+      "summary": "Schedules a layout pass for this MaskableGraphic component.",
+      "example": "This marks the surrounding layout group for an update after its sizing inputs change.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIRawImage.__SetLayoutDirty__SystemVoid",
+      "summary": "Schedules a layout pass for this RawImage component.",
+      "example": "This marks the surrounding layout group for an update after its sizing inputs change.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIText.__SetLayoutDirty__SystemVoid",
+      "summary": "Schedules a layout pass for this Text component.",
+      "example": "This marks the surrounding layout group for an update after its sizing inputs change.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineBoxCollider2D.__get_errorState__UnityEngineColliderErrorState2D",
+      "summary": "Reads the current physics shape error state for this BoxCollider2D component.",
+      "example": "After changing collider dimensions, read this value and Shape Count to check whether the collider still has a usable shape.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineCapsuleCollider2D.__get_errorState__UnityEngineColliderErrorState2D",
+      "summary": "Reads the current physics shape error state for this CapsuleCollider2D component.",
+      "example": "After changing collider dimensions, read this value and Shape Count to check whether the collider still has a usable shape.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineCircleCollider2D.__get_errorState__UnityEngineColliderErrorState2D",
+      "summary": "Reads the current physics shape error state for this CircleCollider2D component.",
+      "example": "After changing collider dimensions, read this value and Shape Count to check whether the collider still has a usable shape.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineCollider2D.__get_errorState__UnityEngineColliderErrorState2D",
+      "summary": "Reads the current physics shape error state for this Collider2D component.",
+      "example": "After changing collider dimensions, read this value and Shape Count to check whether the collider still has a usable shape.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEnginePhysics2D.__SyncTransforms__SystemVoid",
+      "summary": "Synchronizes pending Transform changes with Unity's 2D physics bodies and colliders.",
+      "example": "Call after moving a 2D collider and before querying its new position. In the tested VRChat profiles, the move was already visible before this call.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIGraphic.__OnCullingChanged__SystemVoid",
+      "summary": "Rechecks the Graphic component after its CanvasRenderer culling state changes.",
+      "example": "When a graphic becomes visible, call this after clearing culling to schedule its pending canvas updates.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIImage.__OnCullingChanged__SystemVoid",
+      "summary": "Rechecks the Image component after its CanvasRenderer culling state changes.",
+      "example": "When a graphic becomes visible, call this after clearing culling to schedule its pending canvas updates.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIMaskableGraphic.__OnCullingChanged__SystemVoid",
+      "summary": "Rechecks the MaskableGraphic component after its CanvasRenderer culling state changes.",
+      "example": "When a graphic becomes visible, call this after clearing culling to schedule its pending canvas updates.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIRawImage.__OnCullingChanged__SystemVoid",
+      "summary": "Rechecks the RawImage component after its CanvasRenderer culling state changes.",
+      "example": "When a graphic becomes visible, call this after clearing culling to schedule its pending canvas updates.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineUIText.__OnCullingChanged__SystemVoid",
+      "summary": "Rechecks the Text component after its CanvasRenderer culling state changes.",
+      "example": "When a graphic becomes visible, call this after clearing culling to schedule its pending canvas updates.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineSprite.__get_packed__SystemBoolean",
+      "summary": "Checks whether this sprite is currently packed in an atlas.",
+      "example": "Branch on this value before reading the sprite's packing mode.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineSprite.__get_packingMode__UnityEngineSpritePackingMode",
+      "summary": "Reads the packing mode of an atlas-packed sprite.",
+      "example": "First check Packed, then use the mode to distinguish Rectangle packing from Tight packing.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineSprite.__get_spriteAtlasTextureScale__SystemSingle",
+      "summary": "Reads the Sprite Atlas variant's texture scale for this sprite.",
+      "example": "Compare the value with 0.5 when checking whether a half-scale atlas variant is in use.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineSprite.__get_textureRectOffset__UnityEngineVector2",
+      "summary": "Reads the X and Y displacement of the sprite's texture rectangle from its original bounds.",
+      "example": "Read both components for a tightly meshed sprite. A full-rectangle sprite has a zero offset.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineSprite.__get_packingRotation__UnityEngineSpritePackingRotation",
+      "summary": "Reads the rotation Unity applied when packing this sprite into its atlas.",
+      "example": "Check Packed first. A packed sprite can return None even when the atlas allows rotation.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineSprite.__get_associatedAlphaSplitTexture__UnityEngineTexture2D",
+      "summary": "Returns the sprite's separate alpha texture when the import created one. Otherwise the output is null.",
+      "example": "Check for null before using the texture. The tested Windows VRChat sprites returned null. Unity's Android importer produced a texture with ETC1 alpha splitting enabled.",
+      "sync": "The result is local. Synchronize the intended world state separately when clients need it."
+    },
+    {
+      "id": "UnityEngineAnimator.__SetLookAtWeight__SystemSingle_SystemSingle_SystemSingle_SystemSingle_SystemSingle__SystemVoid",
+      "summary": "Sets overall, body, head and eyes look-at weights and clamps the allowed rotation.",
+      "example": "On the Animator layer with IK Pass enabled, call during On Animator IK. Use Set Look At Position with a world-space point. Raise clamp weight to limit how far the rig turns toward it.",
+      "sync": "This applies to the local Animator. Synchronize the intended target or world state when other clients need the same pose."
+    },
+    {
+      "id": "UnityEngineAnimator.__SetLookAtWeight__SystemSingle_SystemSingle_SystemSingle_SystemSingle__SystemVoid",
+      "summary": "Sets overall, body, head and eyes look-at weights for the humanoid Animator.",
+      "example": "On the Animator layer with IK Pass enabled, call during On Animator IK. Use Set Look At Position with a world-space point. Raise eyes weight to add eye motion when the avatar rig maps the eyes.",
+      "sync": "This applies to the local Animator. Synchronize the intended target or world state when other clients need the same pose."
+    },
+    {
+      "id": "UnityEngineAnimator.__SetLookAtWeight__SystemSingle_SystemSingle_SystemSingle__SystemVoid",
+      "summary": "Sets overall, body and head look-at weights for the humanoid Animator.",
+      "example": "On the Animator layer with IK Pass enabled, call during On Animator IK. Use Set Look At Position with a world-space point. Increase head weight to turn the head while keeping body weight lower.",
+      "sync": "This applies to the local Animator. Synchronize the intended target or world state when other clients need the same pose."
+    },
+    {
+      "id": "UnityEngineAnimator.__SetLookAtWeight__SystemSingle_SystemSingle__SystemVoid",
+      "summary": "Sets overall and body look-at weights for the humanoid Animator.",
+      "example": "On the Animator layer with IK Pass enabled, call during On Animator IK. Use Set Look At Position with a world-space point, then blend the overall and body weights from 0 to 1 on the same Animator.",
+      "sync": "This applies to the local Animator. Synchronize the intended target or world state when other clients need the same pose."
+    },
+    {
+      "id": "UnityEngineCamera.__get_previousViewProjectionMatrix__UnityEngineMatrix4x4",
+      "summary": "Reads Unity camera history. The previous view-projection matrix stayed fixed while both test cameras moved in the pinned Windows VRChat client.",
+      "example": "For world effects that need a prior pose, store Camera.worldToCameraMatrix once per rendered frame. Read the saved matrix before updating it. Cache Camera.projectionMatrix separately when the effect needs the prior projection.",
+      "sync": "Camera history belongs to the local render. Keep a separate history for each camera."
+    },
+    {
+      "id": "UnityEngineAnimator.__get_targetPosition__UnityEngineVector3",
+      "summary": "Reads the Animator target position in world space.",
+      "example": "Set Target on an enabled Animator with a valid clip, then read Target Position in Late Update to get the sampled point.",
+      "sync": "The property reads the Animator on this client. Share the chosen target and clip time when clients need to evaluate the same pose."
+    },
+    {
+      "id": "UnityEngineAnimator.__get_targetRotation__UnityEngineQuaternion",
+      "summary": "Reads the Animator target orientation as a world-space quaternion.",
+      "example": "Set Target on an enabled Animator with a valid clip, then read Target Rotation in Late Update to get the sampled orientation.",
+      "sync": "The property reads the Animator on this client. Share the chosen target and clip time when clients need to evaluate the same pose."
+    },
+    {
+      "id": "UnityEngineAnimator.__SetTarget__UnityEngineAvatarTarget_SystemSingle__SystemVoid",
+      "summary": "Selects an Animator avatar target and normalized clip time for the current state.",
+      "example": "Call Set Target on an enabled Animator with a valid clip. Read Target Position or Target Rotation in Late Update to observe the selected pose.",
+      "sync": "This updates the Animator on this client. Share the chosen target and clip time when other clients need to evaluate the same pose."
+    },
+    {
+      "id": "UnityEngineAnimator.__InterruptMatchTarget__SystemBoolean__SystemVoid",
+      "summary": "Stops the active Animator target match with a choice to finish the move.",
+      "example": "Set Complete Match to true to reach the intended target immediately. Set it to false to stop matching from the current pose.",
+      "sync": "Animator matching runs on this client. Share the inputs and timing when other clients need to evaluate the same motion."
+    },
+    {
+      "id": "UnityEngineAnimator.__InterruptMatchTarget__SystemVoid",
+      "summary": "Stops the active Animator target match and moves the Animator to the intended target pose.",
+      "example": "Call Interrupt Match Target on the Animator during a match to finish the move immediately.",
+      "sync": "Animator matching runs on this client. Share the inputs and timing when other clients need to evaluate the same motion."
+    },
+    {
+      "id": "UnityEngineAnimator.__get_isMatchingTarget__SystemBoolean",
+      "summary": "Reports whether the Animator is currently matching a target pose.",
+      "example": "Read Is Matching Target while a match is active to decide whether the Animator needs an interruption.",
+      "sync": "Animator matching runs on this client. Share the inputs and timing when other clients need to evaluate the same motion."
+    },
+    {
+      "id": "UnityEngineCamera.__SetupCurrent__UnityEngineCamera__SystemVoid",
+      "summary": "Makes the specified camera current for the active render context.",
+      "example": "In a camera render callback, switch to the intended offscreen camera before reading its render target. Restore the original camera before the callback ends.",
+      "sync": "Camera render state is local to each client. Synchronize shared gameplay state independently of the current camera."
+    },
+    {
+      "id": "UnityEngineAnimator.__get_gravityWeight__SystemSingle",
+      "summary": "Reads the active Animator state’s weight for gravity and baked vertical root motion.",
+      "example": "Compare Gravity Weight on a humanoid using matching clips with Bake Into Pose for root position Y enabled and disabled.",
+      "sync": "Gravity Weight reflects the local Animator. Synchronize the gameplay state that drives the animation if players should agree on it."
+    },
+    {
+      "id": "UnityEngineUIInputField.__get_wasCanceled__SystemBoolean",
+      "summary": "Reports whether a native Unity Input Field ended editing through cancellation.",
+      "example": "Read Was Canceled from the field’s native On End Edit callback. For the VRChat text popup, use On Value Changed to receive confirmed text.",
+      "sync": "The cancellation flag belongs to the local widget. Synchronize confirmed text only when the world needs other players to see it."
+    },
+    {
+      "id": "UnityEngineRectTransform.__ForceUpdateRectTransforms__SystemVoid",
+      "summary": "Recalculates RectTransform internal data. In the tested Windows VRChat world, resizing and anchor changes already applied and this call did not run queued content layout.",
+      "example": "For an immediate layout update, rebuild the affected layout root and then run Canvas Force Update Canvases. In the tested layout, that sequence changed the width from 120 to 190.",
+      "sync": "Canvas and RectTransform layout applies locally. Synchronize the world state that drives layout if other users need to see the same UI.",
+      "source": "Matched parent resize, anchor change and queued-layout controls in local Windows VRChat on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEngineUIImage.__OnAfterDeserialize__SystemVoid",
+      "summary": "Normalizes serialized Image settings, including the fill origin.",
+      "example": "For a filled Image, an out-of-range origin resets to 0. A valid origin stays unchanged. Set Fill Origin directly when choosing where a fill starts.",
+      "sync": "Image values are local. Synchronize the world state that drives the Image when other players need the same display."
+    },
+    {
+      "id": "UnityEngineUIImage.__DisableSpriteOptimizations__SystemVoid",
+      "summary": "Clears pending Image sprite layout and material optimization flags. The tested stock Image swaps matched without it. Native callback changes required a custom Image subclass that deferred dirty work.",
+      "example": "Assign the Sprite normally. Use Image Set Layout Dirty or Image Set Material Dirty when that work needs an explicit refresh.",
+      "sync": "Image dirty work applies locally. Synchronize the world state that drives the Image when other players need the same display.",
+      "source": "Compared ordinary local Windows VRChat Sprite swaps with native Unity deferred dirty-work controls on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEngineMesh.__MarkModified__SystemVoid",
+      "summary": "Notifies renderers after mesh geometry has been edited with automatic notifications deferred.",
+      "example": "After Set Vertices and Recalculate Bounds with Dont Notify Mesh Users, call Mark Modified on the same Mesh to refresh its renderers.",
+      "sync": "The refresh applies to the local Mesh. Synchronize the inputs that drive mesh edits when other players need the same result."
+    },
+    {
+      "id": "UnityEngineUIGraphic.__SetRaycastDirty__SystemVoid",
+      "summary": "Refreshes a graphic's eligibility for UI raycasts. Ordinary graphics in the local Windows VRChat tests already routed clicks correctly after animation. A custom Image callback that deferred the update showed a separate effect in native Unity.",
+      "example": "Set Raycast Target on the graphic to control whether it catches clicks or lets them reach the control behind it.",
+      "sync": "The raycast target flag is local. Synchronize the state that controls it if other players need the same click behavior.",
+      "source": "Twenty native registry controls, four isolated deferred Image controls and forty stock local Windows VRChat clicks on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEngineUIImage.__SetRaycastDirty__SystemVoid",
+      "summary": "Refreshes a graphic's eligibility for UI raycasts. Ordinary graphics in the local Windows VRChat tests already routed clicks correctly after animation. A custom Image callback that deferred the update showed a separate effect in native Unity.",
+      "example": "Set Raycast Target on the graphic to control whether it catches clicks or lets them reach the control behind it.",
+      "sync": "The raycast target flag is local. Synchronize the state that controls it if other players need the same click behavior.",
+      "source": "Twenty native registry controls, four isolated deferred Image controls and forty stock local Windows VRChat clicks on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEngineUIMaskableGraphic.__SetRaycastDirty__SystemVoid",
+      "summary": "Refreshes a graphic's eligibility for UI raycasts. Ordinary graphics in the local Windows VRChat tests already routed clicks correctly after animation. A custom Image callback that deferred the update showed a separate effect in native Unity.",
+      "example": "Set Raycast Target on the graphic to control whether it catches clicks or lets them reach the control behind it.",
+      "sync": "The raycast target flag is local. Synchronize the state that controls it if other players need the same click behavior.",
+      "source": "Twenty native registry controls, four isolated deferred Image controls and forty stock local Windows VRChat clicks on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEngineUIRawImage.__SetRaycastDirty__SystemVoid",
+      "summary": "Refreshes a graphic's eligibility for UI raycasts. Ordinary graphics in the local Windows VRChat tests already routed clicks correctly after animation. A custom Image callback that deferred the update showed a separate effect in native Unity.",
+      "example": "Set Raycast Target on the graphic to control whether it catches clicks or lets them reach the control behind it.",
+      "sync": "The raycast target flag is local. Synchronize the state that controls it if other players need the same click behavior.",
+      "source": "Twenty native registry controls, four isolated deferred Image controls and forty stock local Windows VRChat clicks on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEngineUIText.__SetRaycastDirty__SystemVoid",
+      "summary": "Refreshes a graphic's eligibility for UI raycasts. Ordinary graphics in the local Windows VRChat tests already routed clicks correctly after animation. A custom Image callback that deferred the update showed a separate effect in native Unity.",
+      "example": "Set Raycast Target on the graphic to control whether it catches clicks or lets them reach the control behind it.",
+      "sync": "The raycast target flag is local. Synchronize the state that controls it if other players need the same click behavior.",
+      "source": "Twenty native registry controls, four isolated deferred Image controls and forty stock local Windows VRChat clicks on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEnginePhysics.__Simulate__SystemSingle__SystemVoid",
+      "summary": "Requests an immediate physics step. The ordinary Windows VRChat local tests used automatic stepping, and the direct call did not advance the tested actor. Unity Play Mode showed an immediate step with simulation mode set to Script.",
+      "example": "Set Velocity on the corresponding Rigidbody to drive one body and let the client advance it on fixed ticks.",
+      "sync": "Physics steps are local. Synchronize the gameplay state that other players need to observe.",
+      "source": "Four native mode controls and four local stock client controls on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEnginePhysics2D.__Simulate__SystemSingle__SystemBoolean",
+      "summary": "Requests an immediate physics step. The ordinary Windows VRChat local tests used automatic stepping, and the direct call did not advance the tested actor. Unity Play Mode showed an immediate step with simulation mode set to Script.",
+      "example": "Set Velocity on the corresponding Rigidbody to drive one body and let the client advance it on fixed ticks.",
+      "sync": "Physics steps are local. Synchronize the gameplay state that other players need to observe.",
+      "source": "Four native mode controls and four local stock client controls on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEnginePhysics.__RebuildBroadphaseRegions__UnityEngineBounds_SystemInt32__SystemVoid",
+      "summary": "Rebuilds physics regions in Unity with Multi-box Pruning. In the tested Windows VRChat local room, neither subdivision setting changed the contacts.",
+      "example": "Use Sync Transforms after moving a collider when a physics query needs its current position.",
+      "sync": "Changing physics regions is a local engine operation.",
+      "source": "Two Unity Multi-box Pruning controls and two Windows VRChat local stock graph controls."
+    },
+    {
+      "id": "UnityEngineParticleSystem.__AllocateAxisOfRotationAttribute__SystemVoid",
+      "summary": "Allocates the particle rotation-axis channel before emission.",
+      "example": "Call this on a Particle System before Emit. Use Get Particles and read the particle axis of rotation after emission.",
+      "sync": "This changes local particle data. Synchronize any gameplay state other players need to observe."
+    },
+    {
+      "id": "UnityEngineParticleSystem.__GetTrails__UnityEngineParticleSystemTrails",
+      "summary": "Reads the current trail snapshot from a Particle System.",
+      "example": "Connect the result directly to the Trails input on Set Trails.",
+      "sync": "Particle trails are local. Synchronize any gameplay state other players need to observe."
+    },
+    {
+      "id": "UnityEngineParticleSystem.__GetTrails__UnityEngineParticleSystemTrailsRef__SystemInt32",
+      "summary": "The Int32 output returned the position storage count in the tested Windows VRChat client.",
+      "example": "Leave the Trails output unwired. Connect the parameterless Get Trails result directly to Set Trails.",
+      "sync": "Particle trails are local. Synchronize any gameplay state other players need to observe."
+    },
+    {
+      "id": "UnityEngineParticleSystem.__SetTrails__UnityEngineParticleSystemTrails__SystemVoid",
+      "summary": "Applies a trail snapshot to a Particle System.",
+      "example": "Wire the parameterless Get Trails result to the Trails input and connect the execution pins.",
+      "sync": "Particle trails are local. Synchronize any gameplay state other players need to observe."
+    },
+    {
+      "id": "UnityEngineReflectionProbe.__UpdateCachedState__SystemVoid",
+      "summary": "Refreshes reflection probe culling so a same-frame render can pick up a moved probe.",
+      "example": "After moving a probe, call Update Cached State before rendering the camera again.",
+      "sync": "This updates local rendering. Synchronize probe movement if other players need to see it."
+    },
+    {
+      "id": "UnityEngineCustomRenderTexture.__ResolveAntiAliasedSurface__SystemVoid",
+      "summary": "Resolves a multisampled render texture in place. In the measured Windows VRChat workflow with Bind MS off, the later readback reached the same color with and without the extra call in all four matched profiles.",
+      "example": "Use the overload with a separate single-sample Render Texture destination when you need an explicit resolved copy.",
+      "sync": "A render texture resolve is local. Synchronize the game state that drives the render when players need a consistent result.",
+      "source": "Eight native swatch controls and four matched Windows VRChat Local Test pairs on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEngineRenderTexture.__ResolveAntiAliasedSurface__SystemVoid",
+      "summary": "Resolves a multisampled render texture in place. In the measured Windows VRChat workflow with Bind MS off, the later readback reached the same color with and without the extra call in all four matched profiles.",
+      "example": "Use the overload with a separate single-sample Render Texture destination when you need an explicit resolved copy.",
+      "sync": "A render texture resolve is local. Synchronize the game state that drives the render when players need a consistent result.",
+      "source": "Eight native swatch controls and four matched Windows VRChat Local Test pairs on Worlds SDK 3.10.6."
+    },
+    {
+      "id": "UnityEngineMesh.__MarkDynamic__SystemVoid",
+      "summary": "Marks a mesh for frequent vertex updates.",
+      "example": "Call Mark Dynamic on a newly created Mesh before the first Set Vertices, then reuse that Mesh for each update.",
+      "sync": "The mesh is local. Synchronize the inputs that drive mesh edits when other players need the same result."
+    },
+    {
+      "id": "UnityEngineAnimator.__get_pivotWeight__SystemSingle",
+      "summary": "Reads the Animator's current pivot weight during humanoid playback.",
+      "example": "Sample Pivot Weight in Late Update while an imported humanoid walk or run clip plays. Use normalized time to compare the same phase of the motion.",
+      "sync": "This is local Animator state. Read it on each client when needed, or synchronize the animation inputs."
+    },
+    {
+      "id": "UnityEngineDebug.__DebugBreak__SystemVoid",
+      "title": "Debug Break",
+      "summary": "Requests a breakpoint in an attached debugger.",
+      "example": "Use Debug Log to record branch or state diagnostics during VRChat Local Test.",
+      "sync": "World diagnostics written to the log are local to the client.",
+      "source": "https://github.com/Unity-Technologies/UnityCsReference/blob/2022.3.22f1/Runtime/Export/Debug/Debug.bindings.cs"
+    },
+    {
+      "id": "UnityEngineParticleSystem.__SetMaximumPreMappedBufferCounts__SystemInt32_SystemInt32__SystemVoid",
+      "title": "Set Maximum Pre-Mapped Buffer Counts",
+      "summary": "Sets limits for cached particle vertex and index buffers when the graphics backend uses a pre-mapped pool.",
+      "example": "Use Emit to request a visible population and Particle Count to observe it. The graphics-buffer pool has no Udon readback.",
+      "sync": "This is local graphics state. Synchronize your world emission inputs when players need consistent particle behavior.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ParticleSystem.SetMaximumPreMappedBufferCounts.html"
+    },
+    {
+      "id": "UnityEngineParticleSystem.__AllocateCustomDataAttribute__UnityEngineParticleSystemCustomData__SystemVoid",
+      "title": "Allocate Custom Data Attribute",
+      "summary": "Allocates Unity particle-job storage. Worlds SDK 3.10.6 exposes no node to read that storage.",
+      "example": "For shader input, configure Custom Data and the matching renderer vertex streams in the Particle System Inspector.",
+      "sync": "Particle simulation is local. Synchronize emission inputs for shared effects.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/Manual/PartSysCustomDataModule.html"
+    },
+    {
+      "id": "UnityEngineCamera.__ResetStereoProjectionMatrices__SystemVoid",
+      "title": "Reset Stereo Projection Matrices",
+      "summary": "Clears custom projection matrices so the camera can return to its VR SDK projections.",
+      "example": "Use this after a temporary Set Stereo Projection Matrix override. Verify both eyes on an active headset.",
+      "sync": "This describes local camera state. Synchronize any shared effect inputs separately.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Camera.ResetStereoProjectionMatrices.html"
+    },
+    {
+      "id": "UnityEngineCamera.__ResetStereoViewMatrices__SystemVoid",
+      "title": "Reset Stereo View Matrices",
+      "summary": "Clears custom view matrices so the camera can return to its VR SDK views.",
+      "example": "Use this after a temporary Set Stereo View Matrix override. Verify both eyes on an active headset.",
+      "sync": "This describes local camera state. Synchronize any shared effect inputs separately.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Camera.ResetStereoViewMatrices.html"
+    },
+    {
+      "id": "UnityEngineCamera.__get_stereoEnabled__SystemBoolean",
+      "title": "Stereo Enabled",
+      "summary": "Reports whether the camera is rendering in stereo.",
+      "example": "Use the Boolean for a stereo or mono branch. Verify the stereo branch with an active headset.",
+      "sync": "This describes local camera state. Synchronize any shared effect inputs separately.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Camera-stereoEnabled.html"
+    },
+    {
+      "id": "UnityEngineCamera.__get_stereoActiveEye__UnityEngineCameraMonoOrStereoscopicEye",
+      "title": "Stereo Active Eye",
+      "summary": "Reports the eye the camera is currently rendering.",
+      "example": "Read it during a camera render callback. A desktop run can report Mono. Verify Left and Right on an active headset.",
+      "sync": "This describes local camera state. Synchronize any shared effect inputs separately.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Camera-stereoActiveEye.html"
+    },
+    {
+      "id": "UnityEngineCamera.__get_areVRStereoViewMatricesWithinSingleCullTolerance__SystemBoolean",
+      "title": "Stereo View Matrices Within Single Cull Tolerance",
+      "summary": "Reports whether the stereo view matrices permit shared culling.",
+      "example": "Read it after configuring stereo view matrices. Compare representative stereo views on an active headset.",
+      "sync": "This describes local camera state. Synchronize any shared effect inputs separately.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Camera-areVRStereoViewMatricesWithinSingleCullTolerance.html"
+    },
+    {
+      "id": "UnityEngineParticleSystem.__TriggerSubEmitter__SystemInt32__SystemVoid",
+      "title": "Trigger Sub-Emitter on All Particles",
+      "summary": "Triggers the selected manual sub-emitter for every live particle in the parent system.",
+      "example": "Configure a Manual sub-emitter with a burst. Connect the parent Particle System and the child index, then trigger after the parent has emitted particles.",
+      "sync": "Particle simulation is local. Synchronize the trigger and effect inputs when players need a shared effect.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ParticleSystem.TriggerSubEmitter.html"
+    },
+    {
+      "id": "UnityEngineParticleSystem.__TriggerSubEmitter__SystemInt32_UnityEngineParticleSystemParticleRef__SystemVoid",
+      "title": "Trigger Sub-Emitter on One Particle",
+      "summary": "Triggers the selected manual sub-emitter for a single live particle.",
+      "example": "Configure a Manual sub-emitter with a burst. Use Get Particles to select a live particle from the parent Particle System and connect it with the child index.",
+      "sync": "Particle simulation is local. Synchronize the trigger and effect inputs when players need a shared effect.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ParticleSystem.TriggerSubEmitter.html"
+    },
+    {
+      "id": "UnityEngineParticleSystem.__AllocateMeshIndexAttribute__SystemVoid",
+      "title": "Allocate Mesh Index Attribute",
+      "summary": "Allocates a mesh-index channel for Unity particle jobs. Worlds SDK 3.10.6 does not expose this job channel.",
+      "example": "To choose an installed renderer mesh, set Mesh Index on Emit Params and pass those parameters to Emit.",
+      "sync": "Particles simulate locally. Synchronize emission inputs when players need the same mesh selection.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ParticleSystem.Emit.html"
+    },
+    {
+      "id": "UnityEngineDebug.__LogException__SystemException__SystemVoid",
+      "title": "Log Exception",
+      "summary": "Requires a System.Exception value. Worlds SDK 3.10.6 exposes no stock node that supplies one.",
+      "example": "Use Log Error to write a diagnostic message.",
+      "sync": "Diagnostic messages are local to the client executing the graph.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Debug.LogError.html"
+    },
+    {
+      "id": "UnityEngineDebug.__LogException__SystemException_UnityEngineObject__SystemVoid",
+      "title": "Log Exception (Context)",
+      "summary": "Requires a System.Exception value. Worlds SDK 3.10.6 exposes no stock node that supplies one.",
+      "example": "Use Log Error with Context to associate a diagnostic message with a Unity object.",
+      "sync": "Diagnostic messages are local to the client executing the graph.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Debug.LogError.html"
+    },
+    {
+      "id": "UnityEngineCustomRenderTexture.__Initialize__SystemVoid",
+      "title": "Initialize Custom Render Texture",
+      "summary": "Schedules initialization of a Custom Render Texture for the next frame using its current settings.",
+      "example": "For an on-demand texture, set its Initialization Color, call Initialize, then wait before reading back pixels.",
+      "sync": "Texture pixels are local. Share the settings and trigger if each client should generate the same texture.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/CustomRenderTexture.Initialize.html"
+    },
+    {
+      "id": "UnityEngineUIInputField.__ProcessEvent__UnityEngineEvent__SystemVoid",
+      "title": "Process Input Field Event",
+      "summary": "Requires a UnityEngine.Event value. Worlds SDK 3.10.6 exposes no stock node that supplies it.",
+      "example": "For player text entry, use Activate Input Field and then read Text after the player finishes editing.",
+      "sync": "Text entry is local to the player. Synchronize the completed text if the world needs to share it.",
+      "source": "https://docs.unity3d.com/Packages/com.unity.ugui@1.0/api/UnityEngine.UI.InputField.html#UnityEngine_UI_InputField_ProcessEvent_UnityEngine_Event_"
+    },
+    {
+      "id": "UnityEngineMesh.__SetSubMeshes__UnityEngineRenderingSubMeshDescriptorArray_UnityEngineRenderingMeshUpdateFlags__SystemVoid",
+      "title": "Set Submeshes",
+      "summary": "Replaces the mesh submesh descriptors with the entire array. The descriptors refer to ranges in the mesh index buffer.",
+      "example": "Create an array with Array.CreateInstance and the SubMeshDescriptor type. Read each descriptor with Mesh.GetSubMesh, write it with Array.SetValue, then connect the array.",
+      "sync": "This edits the local mesh. Each client must apply the same descriptors if the changed geometry should match across clients.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Mesh.SetSubMeshes.html"
+    },
+    {
+      "id": "UnityEngineMesh.__SetSubMeshes__UnityEngineRenderingSubMeshDescriptorArray_SystemInt32_SystemInt32_UnityEngineRenderingMeshUpdateFlags__SystemVoid",
+      "title": "Set Submeshes (Range)",
+      "summary": "Replaces the mesh submesh descriptors with Count entries from the array starting at Start. Their index ranges must fit the mesh index buffer.",
+      "example": "Create an array with Array.CreateInstance and the SubMeshDescriptor type. Read each descriptor with Mesh.GetSubMesh, write it with Array.SetValue, then connect the array. With three descriptors, Start 1 and Count 2 apply the last two.",
+      "sync": "This edits the local mesh. Each client must apply the same descriptors if the changed geometry should match across clients.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Mesh.SetSubMeshes.html"
+    },
+    {
+      "id": "UnityEngineCubemap.__ClearRequestedMipmapLevel__SystemVoid",
+      "title": "Clear Requested Cubemap Mipmap Level",
+      "summary": "Clears an active mip request. Both Windows Local Tests left the prerequisite request unset.",
+      "example": "Use Cubemap Mipmap Count to inspect the imported mip chain. The pinned SDK exposes no creator control to enable runtime mip streaming.",
+      "sync": "Mip streaming and its observations are local to the client.",
+      "source": "https://creators.vrchat.com/worlds/udon/vrc-graphics/vrc-quality-settings/"
+    },
+    {
+      "id": "UnityEngineCubemap.__get_desiredMipmapLevel__SystemInt32",
+      "title": "Get Desired Cubemap Mipmap Level",
+      "summary": "Reports a mip streaming level. Both Windows Local Tests returned the inactive-streaming defaults.",
+      "example": "Use Cubemap Mipmap Count to inspect the imported mip chain. The pinned SDK exposes no creator control to enable runtime mip streaming.",
+      "sync": "Mip streaming and its observations are local to the client.",
+      "source": "https://creators.vrchat.com/worlds/udon/vrc-graphics/vrc-quality-settings/"
+    },
+    {
+      "id": "UnityEngineCubemap.__get_loadedMipmapLevel__SystemInt32",
+      "title": "Get Loaded Cubemap Mipmap Level",
+      "summary": "Reports a mip streaming level. Both Windows Local Tests returned the inactive-streaming defaults.",
+      "example": "Use Cubemap Mipmap Count to inspect the imported mip chain. The pinned SDK exposes no creator control to enable runtime mip streaming.",
+      "sync": "Mip streaming and its observations are local to the client.",
+      "source": "https://creators.vrchat.com/worlds/udon/vrc-graphics/vrc-quality-settings/"
+    },
+    {
+      "id": "UnityEngineCubemap.__get_loadingMipmapLevel__SystemInt32",
+      "title": "Get Loading Cubemap Mipmap Level",
+      "summary": "Reports a mip streaming level. Both Windows Local Tests returned the inactive-streaming defaults.",
+      "example": "Use Cubemap Mipmap Count to inspect the imported mip chain. The pinned SDK exposes no creator control to enable runtime mip streaming.",
+      "sync": "Mip streaming and its observations are local to the client.",
+      "source": "https://creators.vrchat.com/worlds/udon/vrc-graphics/vrc-quality-settings/"
+    },
+    {
+      "id": "UnityEngineCubemap.__get_requestedMipmapLevel__SystemInt32",
+      "title": "Get Requested Cubemap Mipmap Level",
+      "summary": "Reports a mip streaming level. Both Windows Local Tests returned the inactive-streaming defaults.",
+      "example": "Use Cubemap Mipmap Count to inspect the imported mip chain. The pinned SDK exposes no creator control to enable runtime mip streaming.",
+      "sync": "Mip streaming and its observations are local to the client.",
+      "source": "https://creators.vrchat.com/worlds/udon/vrc-graphics/vrc-quality-settings/"
+    },
+    {
+      "id": "UnityEngineCubemap.__set_requestedMipmapLevel__SystemInt32__SystemVoid",
+      "title": "Set Requested Cubemap Mipmap Level",
+      "summary": "Requests a mip level when runtime streaming is active. Both Windows Local Tests left the request unset.",
+      "example": "Use Cubemap Mipmap Count to inspect the imported mip chain. The pinned SDK exposes no creator control to enable runtime mip streaming.",
+      "sync": "Mip streaming and its observations are local to the client.",
+      "source": "https://creators.vrchat.com/worlds/udon/vrc-graphics/vrc-quality-settings/"
+    },
+    {
+      "id": "UnityEngineTexture2D.__ClearRequestedMipmapLevel__SystemVoid",
+      "title": "Clear Requested Texture2D Mipmap Level",
+      "summary": "Clears an active mip request. Both Windows Local Tests left the prerequisite request unset.",
+      "example": "Use Texture2D Mipmap Count to inspect the imported mip chain. The pinned SDK exposes no creator control to enable runtime mip streaming.",
+      "sync": "Mip streaming and its observations are local to the client.",
+      "source": "https://creators.vrchat.com/worlds/udon/vrc-graphics/vrc-quality-settings/"
+    },
+    {
+      "id": "UnityEngineTexture2D.__set_requestedMipmapLevel__SystemInt32__SystemVoid",
+      "title": "Set Requested Texture2D Mipmap Level",
+      "summary": "Requests a mip level when runtime streaming is active. Both Windows Local Tests left the request unset.",
+      "example": "Use Texture2D Mipmap Count to inspect the imported mip chain. The pinned SDK exposes no creator control to enable runtime mip streaming.",
+      "sync": "Mip streaming and its observations are local to the client.",
+      "source": "https://creators.vrchat.com/worlds/udon/vrc-graphics/vrc-quality-settings/"
+    },
+    {
+      "id": "UnityEngineTexture2D.__ClearMinimumMipmapLevel__SystemVoid",
+      "title": "Clear Minimum Texture2D Mipmap Level",
+      "summary": "Clears an active minimum mip setting. Neither streamed texture acquired an active minimum in the Windows Local Test.",
+      "example": "Use Texture2D Mipmap Count to inspect the imported mip chain. No creator control to enable runtime mip streaming was found in the pinned SDK.",
+      "sync": "Mip streaming and its observations are local to the client.",
+      "source": "https://creators.vrchat.com/worlds/udon/vrc-graphics/vrc-quality-settings/"
+    },
+    {
+      "id": "UnityEngineTexture2D.__set_minimumMipmapLevel__SystemInt32__SystemVoid",
+      "title": "Set Minimum Texture2D Mipmap Level",
+      "summary": "Sets a minimum mip level when runtime streaming is active. Both streamed textures kept a minimum of -1 in the Windows Local Test.",
+      "example": "Use Texture2D Mipmap Count to inspect the imported mip chain. No creator control to enable runtime mip streaming was found in the pinned SDK.",
+      "sync": "Mip streaming and its observations are local to the client.",
+      "source": "https://creators.vrchat.com/worlds/udon/vrc-graphics/vrc-quality-settings/"
+    },
+    {
+      "id": "UnityEngineAINavMeshData.__GetHashCode__SystemInt32",
+      "title": "NavMeshData Get Hash Code",
+      "summary": "Use this hash to compare repeated reads in the same VRChat session. Both tested Windows client runs returned stable local values.",
+      "example": "For local object identity, use NavMeshData Get Instance ID or Equals.",
+      "sync": "Hash values differed across the two tested runs and from the instance IDs. Keep hash comparisons local to one session.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Object.GetInstanceID.html"
+    },
+    {
+      "id": "UnityEngineWheelCollider.__get_isTrigger__SystemBoolean",
+      "title": "Get WheelCollider Is Trigger",
+      "summary": "Reads the trigger flag. The true flag did not survive WheelCollider save and reopen, and the Windows Local Test could not establish a true case.",
+      "example": "Use a separate BoxCollider with Is Trigger enabled when you need a trigger volume.",
+      "sync": "This call reads local collider state.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/WheelCollider.html"
+    },
+    {
+      "id": "UnityEngineAnimator.__MatchTarget__UnityEngineVector3_UnityEngineQuaternion_UnityEngineAvatarTarget_UnityEngineMatchTargetWeightMask_SystemSingle__SystemVoid",
+      "title": "Match Target (Start Time)",
+      "summary": "Aligns the selected body part to a position and rotation over a portion of the current animation. This overload uses the default end time of 1.",
+      "example": "For a humanoid root-motion clip, select Root, supply the desired pose, and start the match at 0.24 normalized time.",
+      "sync": "This node changes the local Animator. Synchronize gameplay state separately for other players.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Animator.MatchTarget.html"
+    },
+    {
+      "id": "UnityEngineAnimator.__MatchTarget__UnityEngineVector3_UnityEngineQuaternion_UnityEngineAvatarTarget_UnityEngineMatchTargetWeightMask_SystemSingle_SystemSingle__SystemVoid",
+      "title": "Match Target (Start and End Times)",
+      "summary": "Aligns the selected body part to a position and rotation between two normalized times in the current animation.",
+      "example": "For a humanoid root-motion clip, select Root and request a match from 0.24 to 0.76 normalized time.",
+      "sync": "This node changes the local Animator. Synchronize gameplay state separately for other players.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Animator.MatchTarget.html"
+    },
+    {
+      "id": "UnityEngineAnimator.__MatchTarget__UnityEngineVector3_UnityEngineQuaternion_UnityEngineAvatarTarget_UnityEngineMatchTargetWeightMask_SystemSingle_SystemSingle_SystemBoolean__SystemVoid",
+      "title": "Match Target (Complete on Interruption)",
+      "summary": "Adds a Boolean that controls whether an active pose match completes when its animation state is interrupted.",
+      "example": "Enable the Boolean to reach the target pose when crossfading away mid-match. Disable it to end the interrupted match at its current progress.",
+      "sync": "This node changes the local Animator. Synchronize gameplay state separately for other players.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Animator.MatchTarget.html"
+    },
+    {
+      "id": "UnityEngineMaterial.__SetTexture__SystemString_UnityEngineRenderTexture_UnityEngineRenderingRenderTextureSubElement__SystemVoid",
+      "title": "Set Material Texture Surface (Name)",
+      "summary": "Binds a surface of a RenderTexture to a named shader property. Default, Color and Depth were verified on saved RenderTextures in Windows VRChat. Stencil requires a shader-readable stencil format. The saved textures tested with SDK 3.10.6 returned zero for Stencil.",
+      "example": "Supply a property name such as _MainTex and choose Color for a color surface or Depth for a depth surface.",
+      "sync": "Apply material changes locally. Synchronize gameplay state separately for other players.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Material.SetTexture.html"
+    },
+    {
+      "id": "UnityEngineMaterial.__SetTexture__SystemInt32_UnityEngineRenderTexture_UnityEngineRenderingRenderTextureSubElement__SystemVoid",
+      "title": "Set Material Texture Surface (Property ID)",
+      "summary": "Binds a surface of a RenderTexture to an integer shader property ID. Default, Color and Depth were verified on saved RenderTextures in Windows VRChat. Stencil requires a shader-readable stencil format. The saved textures tested with SDK 3.10.6 returned zero for Stencil.",
+      "example": "Use Shader.PropertyToID for the property name, then choose Color or Depth to match the shader input.",
+      "sync": "Apply material changes locally. Synchronize gameplay state separately for other players.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Material.SetTexture.html"
+    },
+    {
+      "id": "UnityEngineUIInputField.__Rebuild__UnityEngineUICanvasUpdate__SystemVoid",
+      "title": "Rebuild Input Field Caret",
+      "summary": "Updates the caret or highlighted selection for a focused desktop Input Field during LatePreRender. PreRender preserves the existing caret mesh in the verified setup.",
+      "example": "After changing the selection range on a focused Input Field, choose LatePreRender to refresh its highlight.",
+      "sync": "Caret and selection geometry are local. Synchronize shared gameplay values separately.",
+      "source": "https://docs.unity3d.com/Packages/com.unity.ugui@1.0/api/UnityEngine.UI.InputField.html#UnityEngine_UI_InputField_Rebuild_UnityEngine_UI_CanvasUpdate_"
+    },
+    {
+      "id": "UnityEngineGameObject.__get_isStatic__SystemBoolean",
+      "title": "Get GameObject Static Flag",
+      "summary": "Reads Unity's editor static flags. In the measured Windows Unity Player and Worlds SDK 3.10.6 Local Test, both authored flag values returned False.",
+      "example": "Use Get Active Self to check whether the GameObject itself is enabled. Use an explicit Boolean variable for gameplay state.",
+      "sync": "Unity's static flag is local authoring data.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/GameObject-isStatic.html"
+    },
+    {
+      "id": "UnityEngineGameObject.__set_isStatic__SystemBoolean__SystemVoid",
+      "title": "Set GameObject Static Flag",
+      "summary": "Sets Unity's static flags in the editor. In the measured Windows Unity Player and Worlds SDK 3.10.6 Local Test, both write directions left runtime readback False.",
+      "example": "Use Set Active to enable or disable the GameObject. Use an explicit Boolean variable for gameplay state.",
+      "sync": "Synchronize gameplay values separately from Unity's authoring flags.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/GameObject-isStatic.html"
+    },
+    {
+      "id": "UnityEngineBillboardRenderer.__get_material__UnityEngineMaterial",
+      "title": "Get Billboard Material",
+      "summary": "Returns a Material for this BillboardRenderer. Repeated reads returned different Material instances in both measured Windows VRChat profiles.",
+      "example": "Store one result in a Material variable, then pass it to Set Color to edit that instance.",
+      "sync": "Material instances are local. Synchronize the driving gameplay value when players need consistent visuals.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Renderer-material.html"
+    },
+    {
+      "id": "UnityEngineBillboardRenderer.__ResetBounds__SystemVoid",
+      "title": "Reset Billboard World Bounds",
+      "summary": "Restores default world bounds after a custom override. Neither tested setter established a world override in two visible BillboardRenderer profiles in Windows VRChat Local Test on Worlds SDK 3.10.6.",
+      "example": "Use a MeshRenderer with Set Bounds and Reset Bounds when the object needs a verified world-space override and reset.",
+      "sync": "Bounds are local rendering state. Synchronize gameplay values separately when needed.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Renderer.ResetBounds.html"
+    },
+    {
+      "id": "UnityEngineCustomRenderTexture.__ClearUpdateZones__SystemVoid",
+      "title": "Clear Custom Texture Update Zones",
+      "summary": "Removes the custom update zones. In the measured Realtime profiles, the next scheduled update covered the full Custom Render Texture.",
+      "example": "Pass a Realtime Custom Render Texture with assigned zones, then inspect both sides of the texture on a later frame.",
+      "sync": "The generated texture is local. Synchronize the values that drive the visual when players need consistent results.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/CustomRenderTexture.ClearUpdateZones.html"
+    },
+    {
+      "id": "UnityEngineCustomRenderTexture.__SetUpdateZones__UnityEngineCustomRenderTextureUpdateZoneArray__SystemVoid",
+      "title": "Set Custom Texture Update Zones",
+      "summary": "Replaces the update zone array. Realtime updates painted each new zone while preserving pixels outside it in both measured profiles.",
+      "example": "Connect a Custom Render Texture and a Custom Render Texture Update Zone array. Read the texture after it has updated.",
+      "sync": "The generated texture is local. Synchronize the values that drive the visual when players need consistent results.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/CustomRenderTexture.SetUpdateZones.html"
+    },
+    {
+      "id": "UnityEngineCustomRenderTexture.__Update__SystemVoid",
+      "title": "Update Custom Render Texture Once",
+      "summary": "Schedules an update of the Custom Render Texture. The single-buffered OnDemand profiles updated on the next rendered frame.",
+      "example": "Pass a created OnDemand Custom Render Texture with an update material, then inspect the texture on a later frame.",
+      "sync": "The generated texture is local. Synchronize the values that drive the visual when players need consistent results.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/CustomRenderTexture.Update.html"
+    },
+    {
+      "id": "UnityEngineCustomRenderTexture.__Update__SystemInt32__SystemVoid",
+      "title": "Update Custom Render Texture Count",
+      "summary": "Schedules the requested number of update passes. The measured double-buffered profiles held the final pass in the back buffer.",
+      "example": "Pass a created OnDemand texture and an update count. Read both buffers when a pass swaps the buffer between updates.",
+      "sync": "The generated texture is local. Synchronize the values that drive the visual when players need consistent results.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/CustomRenderTexture.Update.html"
+    },
+    {
+      "id": "UnityEngineTrailRenderer.__BakeMesh__UnityEngineMesh_SystemBoolean__SystemVoid",
+      "title": "Bake Trail Mesh",
+      "summary": "Bakes the current Trail Renderer geometry into a writable Mesh. Use Transform changes whether Unity applies the renderer transform to the bake.",
+      "example": "Move the Trail Renderer to create a visible trail, pass its own empty Mesh, then inspect the baked geometry. The Windows local test used Transform Z alignment and verified both values of Use Transform.",
+      "sync": "The generated Mesh is local. Synchronize the trail inputs and bake on each client when peers need matching visuals.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/TrailRenderer.BakeMesh.html"
+    },
+    {
+      "id": "UnityEngineEdgeCollider2D.__get_usedByComposite__SystemBoolean",
+      "title": "Edge Collider Used by Composite",
+      "summary": "Returns false for EdgeCollider2D in the tested SDK. The Edge Collider keeps its own shape.",
+      "example": "For composite geometry, enable Used by Composite on a Box Collider 2D sharing the Rigidbody2D, then inspect the resulting paths.",
+      "sync": "Collider geometry is local. Match the saved collider setup across clients.",
+      "source": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-CompositeCollider2D.html"
+    },
+    {
+      "id": "UnityEngineCamera.__get_allowDynamicResolution__SystemBoolean",
+      "title": "Camera Allow Dynamic Resolution",
+      "summary": "The Camera flag read false for both saved requests in the Windows VRChat Direct3D 11 Local Test. Pinned Unity Direct3D 12 ClientSim distinguished the flag values. For a fixed-resolution camera, inspect Camera Pixel Width and Pixel Height.",
+      "example": "Call Camera Pixel Width and Pixel Height on the same Camera to inspect its fixed dimensions.",
+      "sync": "The value describes the local Camera."
+    },
+    {
+      "id": "UnityEngineCamera.__set_allowDynamicResolution__SystemBoolean__SystemVoid",
+      "title": "Set Camera Allow Dynamic Resolution",
+      "summary": "Camera Allow Dynamic Resolution stayed false after both writes in the Windows VRChat Direct3D 11 Local Test. Pinned Unity Direct3D 12 ClientSim honored both flag changes. For a fixed-resolution camera, assign a Render Texture of the required size through Camera Target Texture.",
+      "example": "Assign a fixed-size Render Texture to Camera Target Texture and inspect Camera Pixel Width and Pixel Height.",
+      "sync": "The Camera and render target are local. Match the configuration on each client."
+    },
+    {
+      "id": "UnityEngineCamera.__ResetTransparencySortSettings__SystemVoid",
+      "title": "Reset Transparency Sort Settings",
+      "summary": "Both stock reset calls left the custom transparency draw order in the Windows VRChat Direct3D 11 Local Test. Setting the same cameras to Default changed the mode readback but kept the custom draw order. Render with a separate Camera kept at Default to get the measured default draw order.",
+      "example": "Assign a separate Camera kept at Default, then connect that Camera to the stock Render node.",
+      "sync": "These Camera settings and the draw order are local to each client."
+    },
+    {
+      "id": "UnityEngineInput.__GetAxisRaw__SystemString__SystemSingle",
+      "title": "Get Axis Raw",
+      "summary": "Reads the configured axis without Unity's smoothing.",
+      "example": "In Update, read Horizontal to choose a menu direction as soon as the control moves.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__GetAxis__SystemString__SystemSingle",
+      "title": "Get Axis",
+      "summary": "Reads the current value of a configured Unity input axis with its smoothing.",
+      "example": "In Update, use Horizontal to drive a local lever or steering preview.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__GetButtonDown__SystemString__SystemBoolean",
+      "title": "Get Button Down",
+      "summary": "Reads the press edge of a configured Unity button.",
+      "example": "In Update, check Jump to start a local action on the press frame.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__GetButtonUp__SystemString__SystemBoolean",
+      "title": "Get Button Up",
+      "summary": "Reads the release edge of a configured Unity button.",
+      "example": "In Update, check Jump to end a local charging action when the button is released.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__GetButton__SystemString__SystemBoolean",
+      "title": "Get Button",
+      "summary": "Reports whether a configured Unity button is held.",
+      "example": "In Update, check Jump while a local action remains active.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__GetJoystickNames__SystemStringArray",
+      "title": "Get Joystick Names",
+      "summary": "Reads the names in local joystick slots. Unused slots can have empty names.",
+      "example": "Show nonempty names in a local controller diagnostics panel.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__GetKey__SystemString__SystemBoolean",
+      "title": "Get Key",
+      "summary": "Reports whether the key named by the string is held.",
+      "example": "In Update, pass k to keep a local indicator lit while that key is held.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__GetKey__UnityEngineKeyCode__SystemBoolean",
+      "title": "Get Key",
+      "summary": "Reports whether the key selected by the KeyCode pin is held.",
+      "example": "In Update, choose KeyCode.K to keep a local indicator lit while that key is held.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__GetMouseButtonDown__SystemInt32__SystemBoolean",
+      "title": "Get Mouse Button Down",
+      "summary": "Reads the press edge of the selected mouse button.",
+      "example": "In Update, use index 0 to start a local drag with the primary mouse button.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__GetMouseButtonUp__SystemInt32__SystemBoolean",
+      "title": "Get Mouse Button Up",
+      "summary": "Reads the release edge of the selected mouse button.",
+      "example": "In Update, use index 0 to finish a local drag on release.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__GetMouseButton__SystemInt32__SystemBoolean",
+      "title": "Get Mouse Button",
+      "summary": "Reports whether the selected mouse button is held.",
+      "example": "In Update, use index 0 to update a local drag while the primary button is held.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__get_anyKeyDown__SystemBoolean",
+      "title": "Any Key Down",
+      "summary": "The stock getter stayed true for the whole key hold in the tested Windows VRChat client.",
+      "example": "Use Get Key Down or Get Mouse Button Down for a one-frame edge on a specific control. Use the corresponding Udon input event for a remappable action.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__get_anyKey__SystemBoolean",
+      "title": "Any Key",
+      "summary": "Reports whether any local key or mouse button is held.",
+      "example": "In Update, show a local activity indicator while the aggregate signal is true.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__get_imeIsSelected__SystemBoolean",
+      "title": "IME Is Selected",
+      "summary": "Reports whether Unity detects a selected input method editor.",
+      "example": "Use the value to choose a local text-entry hint for the active input method.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineInput.__get_inputString__SystemString",
+      "title": "Input String",
+      "summary": "Reads the ASCII characters Unity received for the current frame.",
+      "example": "While a typing puzzle owns focus, compare the value with the puzzle's expected ASCII token and store the match result.",
+      "sync": "Read this input locally. Synchronize the resulting gameplay state only when other players need it."
+    },
+    {
+      "id": "UnityEngineUIInputField.__get_shouldHideMobileInput__SystemBoolean",
+      "summary": "With Worlds SDK 3.10.6 on Windows, this legacy InputField getter always reports true. On Android, the pinned Unity UI component reads the stored flag.",
+      "example": "Read the flag from your legacy InputField and check the keyboard on the Android client.",
+      "sync": "The setting belongs to the local field and keyboard."
+    },
+    {
+      "id": "UnityEngineUIInputField.__set_shouldHideMobileInput__SystemBoolean__SystemVoid",
+      "summary": "Sets the stored Hide Mobile Input flag on a legacy InputField. With Worlds SDK 3.10.6 on Windows, the getter reports true for either setting.",
+      "example": "Set this flag on your local InputField, then check the keyboard on the Android client.",
+      "sync": "The setting belongs to the local field and keyboard."
+    },
+    {
+      "id": "UnityEngineCamera.__CopyStereoDeviceProjectionMatrixToNonJittered__UnityEngineCameraStereoscopicEye__SystemVoid",
+      "summary": "Copies the VR device projection for the selected eye into the Camera's non-jittered projection matrix.",
+      "example": "Connect the Camera and select Left or Right. Use an active headset to verify the resulting matrix on the local VRChat client.",
+      "sync": "The projection belongs to the local camera and headset."
+    }
+  ]
+}

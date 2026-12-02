@@ -1,0 +1,207 @@
+.xerox-blueprint {
+    background-color: #141a23;
+    color: #dce6f3;
+}
+
+.xerox-blueprint UdonGraph {
+    background-color: #141a23;
+}
+
+.xerox-blueprint GridBackground#bg {
+    background-image: none;
+    --grid-background-color: #141a23;
+    --line-color: #242d3a;
+    --thick-line-color: #334156;
+    --spacing: 19;
+}
+
+.xerox-blueprint #UdonToolbar {
+    background-color: #1e2936;
+    border-bottom-color: #38536b;
+}
+
+.xerox-blueprint #UdonToolbar .graphTab {
+    background-color: #253447;
+    color: #dbe8f7;
+    border-right-color: #3d5067;
+}
+
+.xerox-blueprint #UdonToolbar .graphTab:hover,
+.xerox-blueprint #UdonToolbar .graphTab.selected {
+    background-color: #334e6d;
+    color: #ffffff;
+}
+
+.xerox-blueprint UdonGraphToolbar {
+    background-color: #202936;
+    border-bottom-color: #3b5369;
+}
+
+.xerox-blueprint UdonGraphToolbar Button:hover,
+.xerox-blueprint UdonGraphToolbar Button.selected {
+    background-color: #334c67;
+}
+
+.xerox-blueprint UdonSidebar.graphElement,
+.xerox-blueprint UdonSidebar.graphElement .udonGraphSearch,
+.xerox-blueprint UdonSidebar.graphElement .scrollerPlaceholder {
+    background-color: #202936;
+}
+
+.xerox-blueprint UdonSidebar.graphElement .draggableBorder {
+    background-color: #3d5065;
+}
+
+.xerox-blueprint UdonWelcomeView {
+    background-color: #202936;
+}
+
+.xerox-blueprint .xerox-soft-bubble-shadow {
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: -7px;
+    bottom: -14px;
+    background-image: url("SoftBubble/shadow.png");
+    -unity-slice-left: 29;
+    -unity-slice-right: 29;
+    -unity-slice-top: 29;
+    -unity-slice-bottom: 29;
+}
+
+.xerox-blueprint .UdonNode #node-border {
+    background-color: transparent;
+    background-image: url("SoftBubble/body.png");
+    border-color: #181b20;
+    border-width: 1px;
+    border-radius: 16px;
+    -unity-slice-left: 18;
+    -unity-slice-right: 18;
+    -unity-slice-top: 21;
+    -unity-slice-bottom: 19;
+}
+
+.xerox-blueprint .UdonNode.selected #node-border {
+    border-color: #e8ae63;
+}
+
+.xerox-blueprint .UdonNode #contents {
+    background-color: transparent;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    padding: 2px 3px 4px;
+}
+
+.xerox-blueprint .UdonNode #contents > #top > #input,
+.xerox-blueprint .UdonNode #contents > #top > #output {
+    background-color: rgba(255,255,255,0.035);
+    border-radius: 9px;
+}
+
+.xerox-blueprint .UdonNode PopupField .unity-base-field__input {
+    border-radius: 9px;
+}
+
+.xerox-blueprint .UdonNode #title {
+    height: 44px;
+    background-color: transparent;
+    background-image: url("SoftBubble/call.png");
+    border-radius: 15px;
+    padding: 0 5px;
+    -unity-slice-left: 16;
+    -unity-slice-right: 16;
+    -unity-slice-top: 21;
+    -unity-slice-bottom: 22;
+}
+
+.xerox-blueprint .UdonNode Label#title-label {
+    color: #f4f8ff;
+    -unity-font-style: bold;
+}
+
+.xerox-blueprint .UdonNode #subtitle {
+    color: #dce8f4;
+    margin-top: 4px;
+}
+
+.xerox-blueprint .UdonNode #help-button {
+    background-color: transparent;
+}
+
+.xerox-blueprint .UdonNode #divider.horizontal {
+    border-bottom-width: 0;
+}
+
+.xerox-blueprint .UdonNode.Event #title {
+    background-image: url("SoftBubble/event.png");
+}
+
+.xerox-blueprint .UdonNode.Get #title,
+.xerox-blueprint .UdonNode.Set #title,
+.xerox-blueprint .UdonNode.Variable #title {
+    background-image: url("SoftBubble/variable.png");
+}
+
+.xerox-blueprint .UdonNode.Const #title,
+.xerox-blueprint .UdonNode.Type #title {
+    background-image: url("SoftBubble/constant.png");
+}
+
+.xerox-blueprint .UdonNode.branch #title,
+.xerox-blueprint .UdonNode.block #title {
+    background-image: url("SoftBubble/branch.png");
+}
+
+.xerox-blueprint UdonPort.port {
+    --port-color: #9aacc3;
+}
+
+.xerox-blueprint UdonPort.port #type {
+    color: #dce7f7;
+}
+
+.xerox-blueprint UdonPort.flow {
+    --port-color: #f0f5ff;
+}
+
+.xerox-blueprint UdonPort.typeBoolean.port {
+    --port-color: #ee7e8c;
+}
+
+.xerox-blueprint UdonPort.typeSingle.port,
+.xerox-blueprint UdonPort.typeDouble.port {
+    --port-color: #a8db75;
+}
+
+.xerox-blueprint UdonPort.typeInt.port,
+.xerox-blueprint UdonPort.typeInt32.port {
+    --port-color: #69d5bc;
+}
+
+.xerox-blueprint UdonPort.typeString.port {
+    --port-color: #dc8df5;
+}
+
+.xerox-blueprint UdonPort.typeVector3.port,
+.xerox-blueprint UdonPort.typeVector2.port {
+    --port-color: #efcb7c;
+}
+
+.xerox-blueprint UdonPort.typeGameObject.port,
+.xerox-blueprint UdonPort.typeUdonBehaviour.port,
+.xerox-blueprint UdonPort.typeIUdonEventReceiver.port,
+.xerox-blueprint UdonPort.typeVRCPlayerApi.port {
+    --port-color: #70b7ff;
+}
+
+.xerox-blueprint Edge.edge {
+    --edge-width: 3;
+}
+
+.xerox-blueprint Edge.edge.flow {
+    --edge-width: 4;
+}
+
+.xerox-blueprint Edge.edge.muted {
+    --edge-width: 1;
+}

@@ -1,0 +1,27 @@
+{
+  "name": "com.portalflow.xerox",
+  "version": "0.2.0-preview.72-axis626-help.103",
+  "displayName": "PortalFlow Xerox",
+  "description": "Native Udon behavior contract tools and a reusable Synced Door starter sample.",
+  "unity": "2022.3",
+  "keywords": [
+    "visual-scripting",
+    "udon",
+    "editor"
+  ],
+  "author": {
+    "name": "PortalFlow"
+  },
+  "samples": [
+    {
+      "displayName": "Two-Door Starter Scene",
+      "description": "Two independently wired Synced Door instances and stock Udon Graph callers. Requires the VRChat Worlds SDK.",
+      "path": "Samples~/Two-Door Starter Scene"
+    },
+    {
+      "displayName": "Cooldown Recipe",
+      "description": "Editable stock Udon cooldown with independent state. Requires the VRChat Worlds SDK.",
+      "path": "Samples~/Cooldown Recipe"
+    }
+  ]
+}

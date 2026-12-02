@@ -1,0 +1,24 @@
+﻿{
+  "name": "PortalFlow.Xerox.Finder.Tests",
+  "references": [
+    "PortalFlow.Xerox.Editor",
+    "PortalFlow.Xerox.VRChat.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "XEROX_HAS_WORLDS"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.vrchat.worlds",
+      "expression": "[3.10.4,4.0.0)",
+      "define": "XEROX_HAS_WORLDS"
+    }
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

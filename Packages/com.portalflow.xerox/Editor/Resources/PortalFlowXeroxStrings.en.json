@@ -1,0 +1,420 @@
+{
+    "entries":  [
+                    {
+                        "key":  "title",
+                        "value":  "PortalFlow Xerox"
+                    },
+                    {
+                        "key":  "intro",
+                        "value":  "Inspect a native Udon behavior contract, then continue editing in the official Udon Graph. This preview checks compiled structure only."
+                    },
+                    {
+                        "key":  "target",
+                        "value":  "Udon target"
+                    },
+                    {
+                        "key":  "contract",
+                        "value":  "Contract asset"
+                    },
+                    {
+                        "key":  "createContract",
+                        "value":  "Create contract asset"
+                    },
+                    {
+                        "key":  "newContractTitle",
+                        "value":  "Save Xerox contract"
+                    },
+                    {
+                        "key":  "newContractPrompt",
+                        "value":  "Choose a project location for the editor-only contract metadata."
+                    },
+                    {
+                        "key":  "inspect",
+                        "value":  "Inspect contract"
+                    },
+                    {
+                        "key":  "openNative",
+                        "value":  "Open official Udon Graph"
+                    },
+                    {
+                        "key":  "noBackend",
+                        "value":  "Native Udon inspection requires VRChat Worlds SDK 3.10.4 or a qualified compatible 3.x version. Schema validation remains available without the SDK."
+                    },
+                    {
+                        "key":  "nativeGraphTitle",
+                        "value":  "Udon Graph"
+                    },
+                    {
+                        "key":  "schemaLabel",
+                        "value":  "Descriptor schema version"
+                    },
+                    {
+                        "key":  "idLabel",
+                        "value":  "Contract identifier"
+                    },
+                    {
+                        "key":  "eventLabel",
+                        "value":  "Exported local event"
+                    },
+                    {
+                        "key":  "variablesLabel",
+                        "value":  "Required public variables"
+                    },
+                    {
+                        "key":  "nameLabel",
+                        "value":  "Variable name"
+                    },
+                    {
+                        "key":  "typeLabel",
+                        "value":  "Exact native type"
+                    },
+                    {
+                        "key":  "addVariable",
+                        "value":  "Add variable requirement"
+                    },
+                    {
+                        "key":  "removeVariable",
+                        "value":  "Remove requirement"
+                    },
+                    {
+                        "key":  "resultEmpty",
+                        "value":  "Choose a contract and target, then inspect. Edit the selected contract in the Inspector."
+                    },
+                    {
+                        "key":  "validShape",
+                        "value":  "Contract descriptor schema is valid. Native compatibility was not inspected because the Worlds SDK backend is unavailable."
+                    },
+                    {
+                        "key":  "diag.contractMissing",
+                        "value":  "Choose a contract asset."
+                    },
+                    {
+                        "key":  "diag.schema",
+                        "value":  "Descriptor schema {0} is unsupported. This preview accepts schema 1."
+                    },
+                    {
+                        "key":  "diag.contractId",
+                        "value":  "Enter a nonempty contract identifier. This is metadata and does not prove target semantic identity."
+                    },
+                    {
+                        "key":  "diag.eventName",
+                        "value":  "Enter an exact local event name without leading or trailing spaces."
+                    },
+                    {
+                        "key":  "diag.variablesMissing",
+                        "value":  "The variable requirement list is missing."
+                    },
+                    {
+                        "key":  "diag.variableName",
+                        "value":  "Each variable requirement needs an exact nonempty name."
+                    },
+                    {
+                        "key":  "diag.duplicate",
+                        "value":  "Variable {0} is required more than once."
+                    },
+                    {
+                        "key":  "diag.typeUnsupported",
+                        "value":  "Variable {0} uses unsupported descriptor type {1}."
+                    },
+                    {
+                        "key":  "diag.targetMissing",
+                        "value":  "Choose a native graph asset, UdonBehaviour or GameObject containing an UdonBehaviour."
+                    },
+                    {
+                        "key":  "diag.targetAmbiguous",
+                        "value":  "This GameObject has multiple UdonBehaviours. Drag the desired UdonBehaviour component from the Inspector into Udon target."
+                    },
+                    {
+                        "key":  "diag.sourceUnsupported",
+                        "value":  "The selected object has no native Udon Graph program source."
+                    },
+                    {
+                        "key":  "diag.programMissing",
+                        "value":  "The native graph has no readable compiled program. Open it in Udon Graph, compile there, then inspect again."
+                    },
+                    {
+                        "key":  "diag.eventMissing",
+                        "value":  "Compiled program does not export local event {0}."
+                    },
+                    {
+                        "key":  "diag.variableMissing",
+                        "value":  "Compiled program has no variable {0}."
+                    },
+                    {
+                        "key":  "diag.variablePrivate",
+                        "value":  "Variable {0} is not public in the compiled program."
+                    },
+                    {
+                        "key":  "diag.variableType",
+                        "value":  "Variable {0} requires {1}, but the compiled program uses {2}."
+                    },
+                    {
+                        "key":  "diag.freshness",
+                        "value":  "Compilation freshness is unverified. Compile the current source in the official Udon Graph before relying on this snapshot. Event implementation and semantic compatibility are not checked."
+                    },
+                    {
+                        "key":  "diag.compatible",
+                        "value":  "Compiled event and public variable types match this descriptor."
+                    },
+                    {
+                        "key":  "diag.openFailed",
+                        "value":  "Could not open the native graph: {0}"
+                    },
+                    {
+                        "key":  "diag.programUnreadable",
+                        "value":  "The compiled snapshot could not be read: {0}. Open and compile the graph in the official Udon window."
+                    },
+                    {
+                        "key":  "door.title",
+                        "value":  "Xerox Door Call"
+                    },
+                    {
+                        "key":  "door.instructions",
+                        "value":  "Open the callerâ€™s Udon Graph from its Inspector and select one unconnected Interact node. Pick the doorâ€™s UdonBehaviour and review the stock call before inserting it."
+                    },
+                    {
+                        "key":  "door.caller",
+                        "value":  "Caller"
+                    },
+                    {
+                        "key":  "door.target",
+                        "value":  "Synced Door target"
+                    },
+                    {
+                        "key":  "door.open",
+                        "value":  "Open door"
+                    },
+                    {
+                        "key":  "door.preview",
+                        "value":  "{0}: Interact â†’ Send Custom Event ({2})\r\nTarget: {1}\r\nAdds a separate target variable and getter."
+                    },
+                    {
+                        "key":  "door.convert",
+                        "value":  "Convert to Stock"
+                    },
+                    {
+                        "key":  "door.done",
+                        "value":  "Stock call inserted. Save the graph and scene."
+                    },
+                    {
+                        "key":  "door.sdk",
+                        "value":  "This preview supports Unity 2022.3.22f1 with Worlds SDK 3.10.6."
+                    },
+                    {
+                        "key":  "door.scene",
+                        "value":  "Select distinct caller and door components in the same loaded scene, outside Play Mode."
+                    },
+                    {
+                        "key":  "door.selection",
+                        "value":  "Open the callerâ€™s editable stock graph in Assets and select its Interact node."
+                    },
+                    {
+                        "key":  "door.connected",
+                        "value":  "Select an unconnected Interact node."
+                    },
+                    {
+                        "key":  "door.event",
+                        "value":  "The target graph does not declare the {0} event."
+                    },
+                    {
+                        "key":  "door.sharedGraph",
+                        "value":  "Another caller uses this graph in the scene. Give this caller its own graph asset."
+                    },
+                    {
+                        "key":  "door.duplicate",
+                        "value":  "{0} already has a Xerox call bound to this door. Select a different door."
+                    },
+                    {
+                        "key":  "door.compile",
+                        "value":  "The converted stock graph did not compile with the expected caller symbols."
+                    },
+                    {
+                        "key":  "door.bind",
+                        "value":  "The stock caller could not bind the door component."
+                    },
+                    {
+                        "key":  "door.review",
+                        "value":  "Preview Stock Call"
+                    },
+                    {
+                        "key":  "finder.button",
+                        "value":  "Xerox Find"
+                    },
+                    {
+                        "key":  "finder.title",
+                        "value":  "Xerox Node Finder"
+                    },
+                    {
+                        "key":  "finder.graph",
+                        "value":  "Udon Graph"
+                    },
+                    {
+                        "key":  "finder.selectGraph",
+                        "value":  "Use Xerox Find in the toolbar of the graph you want to edit."
+                    },
+                    {
+                        "key":  "finder.search",
+                        "value":  "Find a node"
+                    },
+                    {
+                        "key":  "finder.anyPin",
+                        "value":  "Any pin"
+                    },
+                    {
+                        "key":  "finder.pinFilter",
+                        "value":  "Compatible with"
+                    },
+                    {
+                        "key":  "finder.noResult",
+                        "value":  "No matching definition in this SDK and pin context."
+                    },
+                    {
+                        "key":  "finder.place",
+                        "value":  "Place Stock Node"
+                    },
+                    {
+                        "key":  "finder.placed",
+                        "value":  "Placed {0} in the Udon Graph."
+                    },
+                    {
+                        "key":  "finder.uneditable",
+                        "value":  "This graph or SDK combination is unavailable for direct editing."
+                    },
+                    {
+                        "key":  "finder.unavailable",
+                        "value":  "This definition requires its native editor context or already exists in the graph."
+                    },
+                    {
+                        "key":  "finder.incompatible",
+                        "value":  "This definition has no compatible pin for the current filter."
+                    },
+                    {
+                        "key":  "finder.nativeSearch",
+                        "value":  "Use Udon\u0027s native search or the Variables sidebar for entries that cannot be placed here."
+                    },
+                    {
+                        "key":  "finder.signatureOnly",
+                        "value":  "SDK signature. Authored guidance is unavailable for this definition."
+                    },
+                    {
+                        "key":  "finder.documentation",
+                        "value":  "VRChat documentation"
+                    },
+                    {
+                        "key":  "finder.sdkMissing",
+                        "value":  "Xerox Node Finder becomes available inside Udon Graph when the VRChat Worlds SDK is installed."
+                    },
+                    {
+                        "key":  "finder.recipePreview",
+                        "value":  "New local variable: {0}\nEntry event: {1}\nReset event: {2}\nStock flow: Custom Event to Branch, Set Variable, and scheduled reset. A separate Custom Event clears the flag."
+                    },
+                    {
+                        "key":  "finder.recipeInvalid",
+                        "value":  "Choose an editable stock Udon Graph, the imported cooldown sample, and a positive duration."
+                    },
+                    {
+                        "key":  "finder.recipeCompile",
+                        "value":  "The stock compiler could not verify the cooldown entry points. {0}"
+                    },
+                    {
+                        "key":  "finder.insertRecipe",
+                        "value":  "Insert Editable Stock Recipe"
+                    },
+                    {
+                        "key":  "finder.recipeInserted",
+                        "value":  "Inserted a stock cooldown. Call {0} to start it."
+                    },
+                    {
+                        "key":  "finder.doorCall",
+                        "value":  "Open Synced Door Wiring"
+                    },
+                    {
+                        "key":  "finder.doorSample",
+                        "value":  "Import Two-Door Starter Scene from PortalFlow Xerox in Package Manager. Place two SyncedDoor instances, then open an unconnected Interact from its scene caller."
+                    },
+                    {
+                        "key":  "finder.recipeSample",
+                        "value":  "Import Cooldown Recipe from PortalFlow Xerox in Package Manager, then select the recipe asset below."
+                    },
+                    {
+                        "key":  "finder.recipeDonor",
+                        "value":  "Cooldown recipe asset"
+                    },
+                    {
+                        "key":  "finder.duration",
+                        "value":  "Cooldown seconds"
+                    },
+                    {
+                        "key":  "finder.doorTitle",
+                        "value":  "Synced Door"
+                    },
+                    {
+                        "key":  "finder.recipeTitle",
+                        "value":  "Editable Cooldown"
+                    },
+                    {
+                        "key":  "finder.behaviors",
+                        "value":  "Reusable Behaviors"
+                    },
+                    {
+                        "key":  "finder.recipes",
+                        "value":  "Editable Recipes"
+                    },
+                    {
+                        "key":  "finder.doorContext",
+                        "value":  "Open the stock graph from its scene UdonBehaviour and select exactly one Interact node."
+                    },
+                    {
+                        "key":  "finder.flowPreview",
+                        "value":  "Copy prefix {0}. Events: {1}. Each output ends in an editable stock Block. LastOutput is -1 when no output runs."
+                    },
+                    {
+                        "key":  "finder.flowCount",
+                        "value":  "Count"
+                    },
+                    {
+                        "key":  "finder.flowInserted",
+                        "value":  "Inserted stock flow. Call {0}Enter and wire the output Block nodes."
+                    },
+                    {
+                        "key":  "finder.compatibility",
+                        "value":  "Compatibility note"
+                    },
+                    {
+                        "key":  "finder.compatibilityUnavailable",
+                        "value":  "This workflow has no equivalent implementation in this preview."
+                    },
+                    {
+                        "key":  "finder.searchExamples",
+                        "value":  "Search Udon directly, or try Bolt SetActive or Blueprint Clamp. Hover over a result for help."
+                    },
+                    {
+                        "key":  "finder.resultStock",
+                        "value":  "Stock Udon"
+                    },
+                    {
+                        "key":  "finder.resultWorkflow",
+                        "value":  "Xerox workflow"
+                    },
+                    {
+                        "key":  "finder.resultGuide",
+                        "value":  "Guide"
+                    },
+                    {
+                        "key":  "finder.resultReference",
+                        "value":  "Reference only"
+                    },
+                    {
+                        "key":  "finder.morePins",
+                        "value":  "See the result details for {0} more pins."
+                    },
+    {"key": "finder.trailPreview", "value": "Set {0}Receiver to your TrailRenderer and {0}Buffer to a preallocated Vector3 array. Call {0}Enter, then read {0}Count and the first Count elements of {0}Positions. Positions is your original Buffer; elements after Count are not results. The recipe inserts editable stock Udon nodes."},
+    {"key": "finder.trailInserted", "value": "Inserted {0}Enter and four public variables. Assign {0}Receiver and a preallocated {0}Buffer before calling Enter; read Count and only that many Positions."},
+    {"key": "finder.trailContract", "value": "The compiled trail recipe is missing its public typed variable: {0}."},
+    {"key": "finder.trailRawReference", "value": "Reference only for Worlds SDK 3.10.6: the native positions output was observed with the wrong runtime type. Search for {0}, which reads Count from the native count output and Positions from your original preallocated Buffer. The native positions output itself is not repaired."},
+{"key": "finder.trailCompile", "value": "The inserted trail recipe did not compile or expose its Enter event. {0}"},
+    {"key": "finder.placeWithReceiver", "value": "Place with Receiver"},
+    {"key": "finder.receiverUnavailable", "value": "The pinned SDK could not create a saved receiver for this stock node."},
+    {"key": "finder.placedWithReceiver", "value": "Placed {0} with stock receiver {1}."}
+]
+}

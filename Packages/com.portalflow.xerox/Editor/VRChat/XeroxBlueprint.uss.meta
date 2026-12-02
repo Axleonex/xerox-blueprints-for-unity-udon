@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: fd285d736b3e4f339322af35ef4bd922
+ScriptedImporter:
+  fileIDToRecycleName:
+    11400000: stylesheet
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 12385, guid: 0000000000000000e000000000000000, type: 0}

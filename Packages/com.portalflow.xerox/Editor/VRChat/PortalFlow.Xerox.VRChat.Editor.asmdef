@@ -1,0 +1,23 @@
+{
+  "name": "PortalFlow.Xerox.VRChat.Editor",
+  "rootNamespace": "PortalFlow.Xerox.VRChat.Editor",
+  "references": [
+    "PortalFlow.Xerox.Editor",
+    "VRC.Udon",
+    "VRC.Udon.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "XEROX_HAS_WORLDS"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.vrchat.worlds",
+      "expression": "[3.10.4,4.0.0)",
+      "define": "XEROX_HAS_WORLDS"
+    }
+  ],
+  "autoReferenced": true
+}

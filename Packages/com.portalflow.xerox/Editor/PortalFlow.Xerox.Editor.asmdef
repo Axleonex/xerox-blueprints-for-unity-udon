@@ -1,0 +1,8 @@
+{
+  "name": "PortalFlow.Xerox.Editor",
+  "rootNamespace": "PortalFlow.Xerox.Editor",
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

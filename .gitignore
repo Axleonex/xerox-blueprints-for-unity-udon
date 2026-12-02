@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+Hosts/**/Library/
+Hosts/**/Logs/
+Hosts/**/Temp/
+Hosts/**/obj/
+Hosts/**/UserSettings/
+Hosts/**/MemoryCaptures/
+Hosts/**/Packages/com.unity.*/
+Hosts/**/Packages/com.vrchat.*/
+Hosts/**/*.csproj
+Hosts/**/*.sln

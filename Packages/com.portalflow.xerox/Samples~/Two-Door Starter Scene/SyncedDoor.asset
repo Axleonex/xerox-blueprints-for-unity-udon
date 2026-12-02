@@ -1,0 +1,937 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f11136daadff0b44ac2278a314682ab, type: 3}
+  m_Name: SyncedDoor
+  m_EditorClassIdentifier: 
+  serializedUdonProgramAsset: {fileID: 0}
+  udonAssembly: ".data_start\r\n\r\n    .export doorId\r\n    .export visual\r\n   
+    .export isOpen\r\n    .sync isOpen, none\r\n    \r\n    __message_0: %SystemObject,
+    null\r\n    __format_0: %SystemString, null\r\n    __arg0_0: %SystemObject, null\r\n   
+    __arg1_0: %SystemObject, null\r\n    __instance_0: %VRCUdonUdonBehaviour, this\r\n   
+    __eventName_0: %SystemString, null\r\n    __message_1: %SystemObject, null\r\n   
+    __format_1: %SystemString, null\r\n    __arg0_1: %SystemObject, null\r\n    __arg1_1:
+    %SystemObject, null\r\n    __instance_1: %VRCUdonUdonBehaviour, this\r\n    __eventName_1:
+    %SystemString, null\r\n    __Boolean_0: %SystemBoolean, null\r\n    __obj_0:
+    %UnityEngineGameObject, this\r\n    __GameObject_0: %UnityEngineGameObject, this\r\n   
+    __instance_2: %VRCUdonUdonBehaviour, this\r\n    __eventName_2: %SystemString,
+    null\r\n    __message_2: %SystemObject, null\r\n    __format_2: %SystemString,
+    null\r\n    __arg0_2: %SystemObject, null\r\n    __instance_3: %VRCUdonUdonBehaviour,
+    this\r\n    __target_0: %VRCUdonCommonInterfacesNetworkEventTarget, null\r\n   
+    __eventName_3: %SystemString, null\r\n    __Boolean_1: %SystemBoolean, null\r\n   
+    __obj_1: %UnityEngineGameObject, this\r\n    __GameObject_1: %UnityEngineGameObject,
+    this\r\n    __Boolean_2: %SystemBoolean, null\r\n    __Boolean_3: %SystemBoolean,
+    null\r\n    __instance_4: %VRCUdonUdonBehaviour, this\r\n    __message_3: %SystemObject,
+    null\r\n    __format_3: %SystemString, null\r\n    __arg0_3: %SystemObject, null\r\n   
+    __arg1_2: %SystemObject, null\r\n    __instance_5: %VRCUdonUdonBehaviour, this\r\n   
+    __eventName_4: %SystemString, null\r\n    __Boolean_4: %SystemBoolean, null\r\n   
+    __obj_2: %UnityEngineGameObject, this\r\n    __GameObject_2: %UnityEngineGameObject,
+    this\r\n    __instance_6: %VRCUdonUdonBehaviour, this\r\n    __eventName_5: %SystemString,
+    null\r\n    __message_4: %SystemObject, null\r\n    __format_4: %SystemString,
+    null\r\n    __arg0_4: %SystemObject, null\r\n    __instance_7: %VRCUdonUdonBehaviour,
+    this\r\n    __target_1: %VRCUdonCommonInterfacesNetworkEventTarget, null\r\n   
+    __eventName_6: %SystemString, null\r\n    __Boolean_5: %SystemBoolean, null\r\n   
+    __obj_3: %UnityEngineGameObject, this\r\n    __GameObject_3: %UnityEngineGameObject,
+    this\r\n    __Boolean_6: %SystemBoolean, null\r\n    __Boolean_7: %SystemBoolean,
+    null\r\n    __instance_8: %VRCUdonUdonBehaviour, this\r\n    __message_5: %SystemObject,
+    null\r\n    __format_5: %SystemString, null\r\n    __arg0_5: %SystemObject, null\r\n   
+    __arg1_3: %SystemObject, null\r\n    __instance_9: %VRCUdonUdonBehaviour, this\r\n   
+    __eventName_7: %SystemString, null\r\n    __Boolean_8: %SystemBoolean, null\r\n   
+    __obj_4: %SystemObject, null\r\n    __Boolean_9: %SystemBoolean, null\r\n   
+    __instance_A: %UnityEngineGameObject, this\r\n    __value_0: %SystemBoolean,
+    null\r\n    __instance_B: %UnityEngineGameObject, this\r\n    __value_1: %SystemBoolean,
+    null\r\n    doorId: %SystemString, null\r\n    visual: %UnityEngineGameObject,
+    this\r\n    isOpen: %SystemBoolean, null\r\n\r\n.data_end\r\n\r\n.code_start\r\n\r\n   
+    .export _start\r\n    \r\n    _start:\r\n    \r\n        PUSH, doorId\r\n       
+    PUSH, __arg0_0\r\n        COPY\r\n        PUSH, __format_0\r\n        PUSH, __arg0_0\r\n       
+    PUSH, isOpen\r\n        PUSH, __message_0\r\n        EXTERN, \"SystemString.__Format__SystemString_SystemObject_SystemObject__SystemString\"\r\n       
+    PUSH, __message_0\r\n        EXTERN, \"UnityEngineDebug.__Log__SystemObject__SystemVoid\"\r\n       
+    PUSH, __instance_0\r\n        PUSH, __eventName_0\r\n        EXTERN, \"VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid\"\r\n       
+    JUMP, 0xFFFFFFFC\r\n    \r\n    .export _onDeserialization\r\n    \r\n    _onDeserialization:\r\n   
+    \r\n        PUSH, doorId\r\n        PUSH, __arg0_1\r\n        COPY\r\n       
+    PUSH, __format_1\r\n        PUSH, __arg0_1\r\n        PUSH, isOpen\r\n       
+    PUSH, __message_1\r\n        EXTERN, \"SystemString.__Format__SystemString_SystemObject_SystemObject__SystemString\"\r\n       
+    PUSH, __message_1\r\n        EXTERN, \"UnityEngineDebug.__Log__SystemObject__SystemVoid\"\r\n       
+    PUSH, __instance_1\r\n        PUSH, __eventName_1\r\n        EXTERN, \"VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid\"\r\n       
+    JUMP, 0xFFFFFFFC\r\n    \r\n    .export RequestOpen\r\n    \r\n    RequestOpen:\r\n   
+    \r\n        PUSH, __GameObject_0\r\n        PUSH, __obj_0\r\n        COPY\r\n       
+    PUSH, __obj_0\r\n        PUSH, __Boolean_0\r\n        EXTERN, \"VRCSDKBaseNetworking.__IsOwner__UnityEngineGameObject__SystemBoolean\"\r\n       
+    PUSH, __Boolean_0\r\n        JUMP_IF_FALSE, 0x00000134\r\n        PUSH, __instance_2\r\n       
+    PUSH, __eventName_2\r\n        EXTERN, \"VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid\"\r\n       
+    JUMP, 0x00000198\r\n        PUSH, doorId\r\n        PUSH, __arg0_2\r\n       
+    COPY\r\n        PUSH, __format_2\r\n        PUSH, __arg0_2\r\n        PUSH, __message_2\r\n       
+    EXTERN, \"SystemString.__Format__SystemString_SystemObject__SystemString\"\r\n       
+    PUSH, __message_2\r\n        EXTERN, \"UnityEngineDebug.__Log__SystemObject__SystemVoid\"\r\n       
+    PUSH, __instance_3\r\n        PUSH, __target_0\r\n        PUSH, __eventName_3\r\n       
+    EXTERN, \"VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomNetworkEvent__VRCUdonCommonInterfacesNetworkEventTarget_SystemString__SystemVoid\"\r\n       
+    JUMP, 0xFFFFFFFC\r\n    \r\n    .export XeroxDoorOwnerOpen\r\n    \r\n    XeroxDoorOwnerOpen:\r\n   
+    \r\n        PUSH, __GameObject_1\r\n        PUSH, __obj_1\r\n        COPY\r\n       
+    PUSH, __obj_1\r\n        PUSH, __Boolean_1\r\n        EXTERN, \"VRCSDKBaseNetworking.__IsOwner__UnityEngineGameObject__SystemBoolean\"\r\n       
+    PUSH, __Boolean_1\r\n        JUMP_IF_FALSE, 0x00000284\r\n        PUSH, isOpen\r\n       
+    JUMP_IF_FALSE, 0x000001F4\r\n        JUMP, 0x0000027C\r\n        PUSH, __Boolean_3\r\n       
+    PUSH, isOpen\r\n        COPY\r\n        PUSH, __instance_4\r\n        EXTERN,
+    \"VRCUdonCommonInterfacesIUdonEventReceiver.__RequestSerialization__SystemVoid\"\r\n       
+    PUSH, doorId\r\n        PUSH, __arg0_3\r\n        COPY\r\n        PUSH, __format_3\r\n       
+    PUSH, __arg0_3\r\n        PUSH, isOpen\r\n        PUSH, __message_3\r\n       
+    EXTERN, \"SystemString.__Format__SystemString_SystemObject_SystemObject__SystemString\"\r\n       
+    PUSH, __message_3\r\n        EXTERN, \"UnityEngineDebug.__Log__SystemObject__SystemVoid\"\r\n       
+    PUSH, __instance_5\r\n        PUSH, __eventName_4\r\n        EXTERN, \"VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid\"\r\n       
+    JUMP, 0x00000284\r\n        JUMP, 0xFFFFFFFC\r\n    \r\n    .export RequestClose\r\n   
+    \r\n    RequestClose:\r\n    \r\n        PUSH, __GameObject_2\r\n        PUSH,
+    __obj_2\r\n        COPY\r\n        PUSH, __obj_2\r\n        PUSH, __Boolean_4\r\n       
+    EXTERN, \"VRCSDKBaseNetworking.__IsOwner__UnityEngineGameObject__SystemBoolean\"\r\n       
+    PUSH, __Boolean_4\r\n        JUMP_IF_FALSE, 0x000002E8\r\n        PUSH, __instance_6\r\n       
+    PUSH, __eventName_5\r\n        EXTERN, \"VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid\"\r\n       
+    JUMP, 0x0000034C\r\n        PUSH, doorId\r\n        PUSH, __arg0_4\r\n       
+    COPY\r\n        PUSH, __format_4\r\n        PUSH, __arg0_4\r\n        PUSH, __message_4\r\n       
+    EXTERN, \"SystemString.__Format__SystemString_SystemObject__SystemString\"\r\n       
+    PUSH, __message_4\r\n        EXTERN, \"UnityEngineDebug.__Log__SystemObject__SystemVoid\"\r\n       
+    PUSH, __instance_7\r\n        PUSH, __target_1\r\n        PUSH, __eventName_6\r\n       
+    EXTERN, \"VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomNetworkEvent__VRCUdonCommonInterfacesNetworkEventTarget_SystemString__SystemVoid\"\r\n       
+    JUMP, 0xFFFFFFFC\r\n    \r\n    .export XeroxDoorOwnerClose\r\n    \r\n    XeroxDoorOwnerClose:\r\n   
+    \r\n        PUSH, __GameObject_3\r\n        PUSH, __obj_3\r\n        COPY\r\n       
+    PUSH, __obj_3\r\n        PUSH, __Boolean_5\r\n        EXTERN, \"VRCSDKBaseNetworking.__IsOwner__UnityEngineGameObject__SystemBoolean\"\r\n       
+    PUSH, __Boolean_5\r\n        JUMP_IF_FALSE, 0x00000438\r\n        PUSH, isOpen\r\n       
+    JUMP_IF_FALSE, 0x00000430\r\n        PUSH, __Boolean_7\r\n        PUSH, isOpen\r\n       
+    COPY\r\n        PUSH, __instance_8\r\n        EXTERN, \"VRCUdonCommonInterfacesIUdonEventReceiver.__RequestSerialization__SystemVoid\"\r\n       
+    PUSH, doorId\r\n        PUSH, __arg0_5\r\n        COPY\r\n        PUSH, __format_5\r\n       
+    PUSH, __arg0_5\r\n        PUSH, isOpen\r\n        PUSH, __message_5\r\n       
+    EXTERN, \"SystemString.__Format__SystemString_SystemObject_SystemObject__SystemString\"\r\n       
+    PUSH, __message_5\r\n        EXTERN, \"UnityEngineDebug.__Log__SystemObject__SystemVoid\"\r\n       
+    PUSH, __instance_9\r\n        PUSH, __eventName_7\r\n        EXTERN, \"VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid\"\r\n       
+    JUMP, 0x00000430\r\n        JUMP, 0x00000438\r\n        JUMP, 0xFFFFFFFC\r\n   
+    \r\n    .export _XeroxDoorRender\r\n    \r\n    _XeroxDoorRender:\r\n    \r\n       
+    PUSH, visual\r\n        PUSH, __obj_4\r\n        COPY\r\n        PUSH, __obj_4\r\n       
+    PUSH, __Boolean_8\r\n        EXTERN, \"VRCSDKBaseUtilities.__IsValid__SystemObject__SystemBoolean\"\r\n       
+    PUSH, __Boolean_8\r\n        JUMP_IF_FALSE, 0x000004F4\r\n        PUSH, isOpen\r\n       
+    JUMP_IF_FALSE, 0x000004C0\r\n        PUSH, visual\r\n        PUSH, __instance_A\r\n       
+    COPY\r\n        PUSH, __instance_A\r\n        PUSH, __value_0\r\n        EXTERN,
+    \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n        JUMP,
+    0x000004EC\r\n        PUSH, visual\r\n        PUSH, __instance_B\r\n        COPY\r\n       
+    PUSH, __instance_B\r\n        PUSH, __value_1\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0x000004F4\r\n        JUMP, 0xFFFFFFFC\r\n    \r\n\r\n.code_end\r\n"
+  assemblyError: 
+  graphData:
+    name: 
+    description: 
+    nodes:
+    - fullName: Variable_SystemString
+      uid: 4e9c7abc-f757-5a8e-baad-bd387376fda4
+      position: {x: -420, y: 0}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|unbound
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|doorId
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Variable_UnityEngineGameObject
+      uid: 303f41f5-0108-52c5-870f-37808e3ca853
+      position: {x: -420, y: 170}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|visual
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Variable_SystemBoolean
+      uid: 457dc795-5e4c-5fc3-bd92-c29f77c1fa37
+      position: {x: -420, y: 340}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|isOpen
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Event_Start
+      uid: 30aaf873-6bab-50b2-b6a6-baacd3555663
+      position: {x: 0, y: 0}
+      nodeUIDs: []
+      flowUIDs:
+      - bbe5799c-a24f-5f1a-9937-708eacdf72b6
+      nodeValues: []
+    - fullName: Get_Variable
+      uid: 5b3796e5-73b0-5e14-9c92-34ee2ffb8987
+      position: {x: 200, y: 180}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|4e9c7abc-f757-5a8e-baad-bd387376fda4
+    - fullName: Get_Variable
+      uid: 772d105a-0353-5774-98c6-79b4e7c2e56e
+      position: {x: 200, y: 270}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|457dc795-5e4c-5fc3-bd92-c29f77c1fa37
+    - fullName: SystemString.__Format__SystemString_SystemObject_SystemObject__SystemString
+      uid: 04f915e0-ec20-5706-97e5-ae39274b24eb
+      position: {x: 470, y: 160}
+      nodeUIDs:
+      - 
+      - 5b3796e5-73b0-5e14-9c92-34ee2ffb8987|0
+      - 772d105a-0353-5774-98c6-79b4e7c2e56e|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XDI01
+          DOOR {0} START open={1}
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: UnityEngineDebug.__Log__SystemObject__SystemVoid
+      uid: bbe5799c-a24f-5f1a-9937-708eacdf72b6
+      position: {x: 760, y: 0}
+      nodeUIDs:
+      - 04f915e0-ec20-5706-97e5-ae39274b24eb|0
+      flowUIDs:
+      - b50c0824-4d61-5c20-b317-233fc889f31d
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid
+      uid: b50c0824-4d61-5c20-b317-233fc889f31d
+      position: {x: 1130, y: 0}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|_XeroxDoorRender
+    - fullName: Event_OnDeserialization
+      uid: b5a794aa-09cc-5027-afe0-838573081a21
+      position: {x: 0, y: 520}
+      nodeUIDs: []
+      flowUIDs:
+      - 536b70f4-1007-5805-b17b-e47b5b6f5148
+      nodeValues: []
+    - fullName: Get_Variable
+      uid: 6d011530-4097-536d-8bb7-2f83a2a85cf5
+      position: {x: 200, y: 700}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|4e9c7abc-f757-5a8e-baad-bd387376fda4
+    - fullName: Get_Variable
+      uid: 61cda7f7-dfe0-5a27-8cd6-ec2d693c6366
+      position: {x: 200, y: 790}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|457dc795-5e4c-5fc3-bd92-c29f77c1fa37
+    - fullName: SystemString.__Format__SystemString_SystemObject_SystemObject__SystemString
+      uid: 96131c45-601d-5e66-8bb6-5ed30ae59d86
+      position: {x: 470, y: 680}
+      nodeUIDs:
+      - 
+      - 6d011530-4097-536d-8bb7-2f83a2a85cf5|0
+      - 61cda7f7-dfe0-5a27-8cd6-ec2d693c6366|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XDI01
+          DOOR {0} DESERIALIZED open={1}
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: UnityEngineDebug.__Log__SystemObject__SystemVoid
+      uid: 536b70f4-1007-5805-b17b-e47b5b6f5148
+      position: {x: 760, y: 520}
+      nodeUIDs:
+      - 96131c45-601d-5e66-8bb6-5ed30ae59d86|0
+      flowUIDs:
+      - 2b519283-d610-500d-b334-037ab3f61ee3
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid
+      uid: 2b519283-d610-500d-b334-037ab3f61ee3
+      position: {x: 1130, y: 520}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|_XeroxDoorRender
+    - fullName: Event_Custom
+      uid: 684452b1-081c-527a-9231-60f3967711ab
+      position: {x: 0, y: 1050}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 38edd475-82f4-5541-9957-0e2eb8386c3a
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|RequestOpen
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: Const_This
+      uid: 866f6cb8-74af-58b7-93ba-f60d7cbac627
+      position: {x: 70, y: 1260}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCSDKBaseNetworking.__IsOwner__UnityEngineGameObject__SystemBoolean
+      uid: e5b88ce5-af6d-5b48-b17e-ad01215dc012
+      position: {x: 370, y: 1260}
+      nodeUIDs:
+      - 866f6cb8-74af-58b7-93ba-f60d7cbac627|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Branch
+      uid: 38edd475-82f4-5541-9957-0e2eb8386c3a
+      position: {x: 390, y: 1050}
+      nodeUIDs:
+      - e5b88ce5-af6d-5b48-b17e-ad01215dc012|0
+      flowUIDs:
+      - 0a35936a-07eb-5c43-a019-60c64d2c2d71
+      - a18bd903-5450-581e-b6ce-0b7b0496d626
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid
+      uid: 0a35936a-07eb-5c43-a019-60c64d2c2d71
+      position: {x: 800, y: 1050}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XeroxDoorOwnerOpen
+    - fullName: Get_Variable
+      uid: 25d44026-b81a-5336-97cc-a062e6c13a81
+      position: {x: 600, y: 1460}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|4e9c7abc-f757-5a8e-baad-bd387376fda4
+    - fullName: SystemString.__Format__SystemString_SystemObject__SystemString
+      uid: 18ea28bd-c891-546d-972e-4e9821f1514d
+      position: {x: 870, y: 1440}
+      nodeUIDs:
+      - 
+      - 25d44026-b81a-5336-97cc-a062e6c13a81|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XDI01
+          DOOR {0} REMOTE REQUEST OPEN
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: UnityEngineDebug.__Log__SystemObject__SystemVoid
+      uid: a18bd903-5450-581e-b6ce-0b7b0496d626
+      position: {x: 1160, y: 1280}
+      nodeUIDs:
+      - 18ea28bd-c891-546d-972e-4e9821f1514d|0
+      flowUIDs:
+      - e8e54307-eae5-5c5e-a73e-11397a914d51
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomNetworkEvent__VRCUdonCommonInterfacesNetworkEventTarget_SystemString__SystemVoid
+      uid: e8e54307-eae5-5c5e-a73e-11397a914d51
+      position: {x: 1560, y: 1280}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: VRC.Udon.Common.Interfaces.NetworkEventTarget, VRC.Udon.Common,
+          Version=1.0.0.0, Culture=neutral, PublicKeyToken=null|Owner
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XeroxDoorOwnerOpen
+    - fullName: Event_Custom
+      uid: 5421422f-cbd4-592b-a909-e61d3c0dfae3
+      position: {x: 0, y: 2500}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 99270ae4-1bf7-5a7f-8688-014aa47bd4e0
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XeroxDoorOwnerOpen
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|5
+    - fullName: Const_This
+      uid: 23af3a27-3fb8-5a25-be6f-f8c3241e25ff
+      position: {x: 70, y: 2690}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCSDKBaseNetworking.__IsOwner__UnityEngineGameObject__SystemBoolean
+      uid: 81e51ff6-36af-5377-955b-543055ea23d6
+      position: {x: 370, y: 2690}
+      nodeUIDs:
+      - 23af3a27-3fb8-5a25-be6f-f8c3241e25ff|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Branch
+      uid: 99270ae4-1bf7-5a7f-8688-014aa47bd4e0
+      position: {x: 390, y: 2500}
+      nodeUIDs:
+      - 81e51ff6-36af-5377-955b-543055ea23d6|0
+      flowUIDs:
+      - 65efa50c-0f1e-5d6d-87d3-58ff39d0c4ba
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Get_Variable
+      uid: bd00fe2f-32c4-5b65-a4ff-5b46ca40b8f2
+      position: {x: 750, y: 2670}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|457dc795-5e4c-5fc3-bd92-c29f77c1fa37
+    - fullName: Branch
+      uid: 65efa50c-0f1e-5d6d-87d3-58ff39d0c4ba
+      position: {x: 800, y: 2500}
+      nodeUIDs:
+      - bd00fe2f-32c4-5b65-a4ff-5b46ca40b8f2|0
+      flowUIDs:
+      - 
+      - d3ac4941-bbfe-57ee-8efb-a0a68cb19616
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Const_SystemBoolean
+      uid: 4bb4ac84-b2a4-5cb2-a51e-27c21adb1ac4
+      position: {x: 1160, y: 2690}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    - fullName: Set_Variable
+      uid: d3ac4941-bbfe-57ee-8efb-a0a68cb19616
+      position: {x: 1200, y: 2500}
+      nodeUIDs:
+      - 
+      - 4bb4ac84-b2a4-5cb2-a51e-27c21adb1ac4|0
+      - 
+      flowUIDs:
+      - ddc61a0c-324e-5331-820d-7bff27f22997
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|457dc795-5e4c-5fc3-bd92-c29f77c1fa37
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: VRCUdonCommonInterfacesIUdonEventReceiver.__RequestSerialization__SystemVoid
+      uid: ddc61a0c-324e-5331-820d-7bff27f22997
+      position: {x: 1560, y: 2500}
+      nodeUIDs:
+      - 
+      flowUIDs:
+      - de1418fd-8314-51e3-b341-bbb7b9fbd85b
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Get_Variable
+      uid: 89b5f5ec-0306-5cdf-8bb5-e9a8597c9e52
+      position: {x: 1370, y: 2680}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|4e9c7abc-f757-5a8e-baad-bd387376fda4
+    - fullName: Get_Variable
+      uid: 3cbe4c69-b29f-5a32-94ce-43df68f0c6aa
+      position: {x: 1370, y: 2770}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|457dc795-5e4c-5fc3-bd92-c29f77c1fa37
+    - fullName: SystemString.__Format__SystemString_SystemObject_SystemObject__SystemString
+      uid: e34ae96d-3572-507d-a0e5-45afd4de5fc3
+      position: {x: 1640, y: 2660}
+      nodeUIDs:
+      - 
+      - 89b5f5ec-0306-5cdf-8bb5-e9a8597c9e52|0
+      - 3cbe4c69-b29f-5a32-94ce-43df68f0c6aa|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XDI01
+          DOOR {0} OWNER WRITE open={1}
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: UnityEngineDebug.__Log__SystemObject__SystemVoid
+      uid: de1418fd-8314-51e3-b341-bbb7b9fbd85b
+      position: {x: 1930, y: 2500}
+      nodeUIDs:
+      - e34ae96d-3572-507d-a0e5-45afd4de5fc3|0
+      flowUIDs:
+      - ac53c22a-b4ce-565f-b9fd-21c43fce7b72
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid
+      uid: ac53c22a-b4ce-565f-b9fd-21c43fce7b72
+      position: {x: 2290, y: 2500}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|_XeroxDoorRender
+    - fullName: Event_Custom
+      uid: 1bc53249-19b5-587c-ad7b-d054a985afef
+      position: {x: 0, y: 1730}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 6eee081a-8a08-5150-857f-2004f2ca921d
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|RequestClose
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: Const_This
+      uid: b2f315a0-35ff-5db6-96c7-a680fe96bb31
+      position: {x: 70, y: 1940}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCSDKBaseNetworking.__IsOwner__UnityEngineGameObject__SystemBoolean
+      uid: fc338fcb-a64a-5e02-b0ed-129519d576f5
+      position: {x: 370, y: 1940}
+      nodeUIDs:
+      - b2f315a0-35ff-5db6-96c7-a680fe96bb31|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Branch
+      uid: 6eee081a-8a08-5150-857f-2004f2ca921d
+      position: {x: 390, y: 1730}
+      nodeUIDs:
+      - fc338fcb-a64a-5e02-b0ed-129519d576f5|0
+      flowUIDs:
+      - ad40e75c-0623-524f-a17a-984046641172
+      - 50129363-bf60-55ad-90e8-406be0295040
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid
+      uid: ad40e75c-0623-524f-a17a-984046641172
+      position: {x: 800, y: 1730}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XeroxDoorOwnerClose
+    - fullName: Get_Variable
+      uid: a2b44a0e-77f1-5e51-9203-9d5102b65e3a
+      position: {x: 600, y: 2140}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|4e9c7abc-f757-5a8e-baad-bd387376fda4
+    - fullName: SystemString.__Format__SystemString_SystemObject__SystemString
+      uid: 5b08e9a6-ce47-5172-84c8-1362dc58445c
+      position: {x: 870, y: 2120}
+      nodeUIDs:
+      - 
+      - a2b44a0e-77f1-5e51-9203-9d5102b65e3a|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XDI01
+          DOOR {0} REMOTE REQUEST CLOSE
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: UnityEngineDebug.__Log__SystemObject__SystemVoid
+      uid: 50129363-bf60-55ad-90e8-406be0295040
+      position: {x: 1160, y: 1960}
+      nodeUIDs:
+      - 5b08e9a6-ce47-5172-84c8-1362dc58445c|0
+      flowUIDs:
+      - 52adf505-c03e-57c6-8d41-392402e64443
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomNetworkEvent__VRCUdonCommonInterfacesNetworkEventTarget_SystemString__SystemVoid
+      uid: 52adf505-c03e-57c6-8d41-392402e64443
+      position: {x: 1560, y: 1960}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: VRC.Udon.Common.Interfaces.NetworkEventTarget, VRC.Udon.Common,
+          Version=1.0.0.0, Culture=neutral, PublicKeyToken=null|Owner
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XeroxDoorOwnerClose
+    - fullName: Event_Custom
+      uid: 3290c2d3-02c7-5882-8603-293ad2372ff9
+      position: {x: 0, y: 3100}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - c17927fb-e738-5730-b110-f6b5eb6bcd2b
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XeroxDoorOwnerClose
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|5
+    - fullName: Const_This
+      uid: bc3a0128-59c9-5306-98d4-f6402cf8e5de
+      position: {x: 70, y: 3290}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCSDKBaseNetworking.__IsOwner__UnityEngineGameObject__SystemBoolean
+      uid: 36eef02b-13ed-5870-8fb3-3687a91168d1
+      position: {x: 370, y: 3290}
+      nodeUIDs:
+      - bc3a0128-59c9-5306-98d4-f6402cf8e5de|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Branch
+      uid: c17927fb-e738-5730-b110-f6b5eb6bcd2b
+      position: {x: 390, y: 3100}
+      nodeUIDs:
+      - 36eef02b-13ed-5870-8fb3-3687a91168d1|0
+      flowUIDs:
+      - 05a127ea-fbbd-5577-ad20-884d4ed2ee4a
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Get_Variable
+      uid: db165b4d-3ec2-5137-b7f0-9625cd613fc2
+      position: {x: 750, y: 3270}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|457dc795-5e4c-5fc3-bd92-c29f77c1fa37
+    - fullName: Branch
+      uid: 05a127ea-fbbd-5577-ad20-884d4ed2ee4a
+      position: {x: 800, y: 3100}
+      nodeUIDs:
+      - db165b4d-3ec2-5137-b7f0-9625cd613fc2|0
+      flowUIDs:
+      - 5f52a940-9c7e-570c-a991-da0342c38685
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Const_SystemBoolean
+      uid: a4e9b790-20b9-5e92-b4db-d0e735b51221
+      position: {x: 1160, y: 3290}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Set_Variable
+      uid: 5f52a940-9c7e-570c-a991-da0342c38685
+      position: {x: 1200, y: 3100}
+      nodeUIDs:
+      - 
+      - a4e9b790-20b9-5e92-b4db-d0e735b51221|0
+      - 
+      flowUIDs:
+      - e9d48973-ace9-50d2-9212-fe6501d68122
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|457dc795-5e4c-5fc3-bd92-c29f77c1fa37
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: VRCUdonCommonInterfacesIUdonEventReceiver.__RequestSerialization__SystemVoid
+      uid: e9d48973-ace9-50d2-9212-fe6501d68122
+      position: {x: 1560, y: 3100}
+      nodeUIDs:
+      - 
+      flowUIDs:
+      - ba76aa8d-0723-561a-8902-56f48208433c
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Get_Variable
+      uid: 39ec3051-96f2-505e-b53d-e384a8fba65c
+      position: {x: 1370, y: 3280}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|4e9c7abc-f757-5a8e-baad-bd387376fda4
+    - fullName: Get_Variable
+      uid: 325c8d8e-bbb7-5033-9e23-bf97ab9c77fa
+      position: {x: 1370, y: 3370}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|457dc795-5e4c-5fc3-bd92-c29f77c1fa37
+    - fullName: SystemString.__Format__SystemString_SystemObject_SystemObject__SystemString
+      uid: 5f346e39-f0aa-5f3d-b2d2-1594e6b268f3
+      position: {x: 1640, y: 3260}
+      nodeUIDs:
+      - 
+      - 39ec3051-96f2-505e-b53d-e384a8fba65c|0
+      - 325c8d8e-bbb7-5033-9e23-bf97ab9c77fa|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XDI01
+          DOOR {0} OWNER WRITE open={1}
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: UnityEngineDebug.__Log__SystemObject__SystemVoid
+      uid: ba76aa8d-0723-561a-8902-56f48208433c
+      position: {x: 1930, y: 3100}
+      nodeUIDs:
+      - 5f346e39-f0aa-5f3d-b2d2-1594e6b268f3|0
+      flowUIDs:
+      - ba9703cb-4993-5f23-91d5-ba495e91a105
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid
+      uid: ba9703cb-4993-5f23-91d5-ba495e91a105
+      position: {x: 2290, y: 3100}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|_XeroxDoorRender
+    - fullName: Event_Custom
+      uid: b6490be0-aefc-55d8-85f8-0bccc401e157
+      position: {x: 0, y: 3750}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 15dd7aa1-2f3d-590d-ba7c-61361edde750
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|_XeroxDoorRender
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: Get_Variable
+      uid: 2a189eff-0ce4-584c-b04d-0cc635b1c065
+      position: {x: 420, y: 3970}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|303f41f5-0108-52c5-870f-37808e3ca853
+    - fullName: VRCSDKBaseUtilities.__IsValid__SystemObject__SystemBoolean
+      uid: 33d9f177-ba93-5438-88de-973759e94053
+      position: {x: 420, y: 4140}
+      nodeUIDs:
+      - 2a189eff-0ce4-584c-b04d-0cc635b1c065|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Branch
+      uid: 15dd7aa1-2f3d-590d-ba7c-61361edde750
+      position: {x: 410, y: 3750}
+      nodeUIDs:
+      - 33d9f177-ba93-5438-88de-973759e94053|0
+      flowUIDs:
+      - 5113ff14-a820-5769-b958-bbbc1543986d
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Get_Variable
+      uid: 78e59f44-045c-542f-89b6-322d14577ee3
+      position: {x: 790, y: 3990}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|457dc795-5e4c-5fc3-bd92-c29f77c1fa37
+    - fullName: Branch
+      uid: 5113ff14-a820-5769-b958-bbbc1543986d
+      position: {x: 810, y: 3750}
+      nodeUIDs:
+      - 78e59f44-045c-542f-89b6-322d14577ee3|0
+      flowUIDs:
+      - 2469f1ca-29b2-5079-a7e5-86f70b2e9da3
+      - 37368c67-7252-53d9-808d-877b1393a8f9
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 2469f1ca-29b2-5079-a7e5-86f70b2e9da3
+      position: {x: 1200, y: 3740}
+      nodeUIDs:
+      - 2a189eff-0ce4-584c-b04d-0cc635b1c065|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 37368c67-7252-53d9-808d-877b1393a8f9
+      position: {x: 1200, y: 3980}
+      nodeUIDs:
+      - 2a189eff-0ce4-584c-b04d-0cc635b1c065|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    updateOrder: 0
+  graphElementData: []
+  version: 1.0.0
+  showAssembly: 0

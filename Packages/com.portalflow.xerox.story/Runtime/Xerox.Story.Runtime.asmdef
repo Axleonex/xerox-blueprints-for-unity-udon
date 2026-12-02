@@ -1,0 +1,12 @@
+{
+  "name": "Xerox.Story.Runtime",
+  "rootNamespace": "PortalFlow.Xerox.Story",
+  "references": [
+    "UdonSharp.Runtime",
+    "VRC.Udon",
+    "VRC.SDKBase",
+    "VRC.SDK3",
+    "UnityEngine.UI"
+  ],
+  "autoReferenced": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "com.portalflow.xerox.story",
+  "displayName": "Xerox Story Pack",
+  "version": "0.1.1",
+  "unity": "2022.3",
+  "description": "Visual story authoring and local Udon playback for Xerox.",
+  "author": {
+    "name": "Axlbot"
+  },
+  "license": "GPL-3.0",
+  "dependencies": {
+    "com.portalflow.xerox": "0.2.0-preview.72-axis626-help.103",
+    "com.unity.ugui": "1.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  },
+  "vpmDependencies": {
+    "com.vrchat.worlds": ">=3.10.6 <4.0.0"
+  }
+}
