@@ -36,6 +36,7 @@ public static class TestNpcDemo
         try
         {
             CheckEnvironment();
+            SeparationCheck.Record(output);
             EditorSceneManager.OpenScene(BuildNpcDemo.ScenePath, OpenSceneMode.Single);
             BuildNpcDemo.ValidateScene();
 

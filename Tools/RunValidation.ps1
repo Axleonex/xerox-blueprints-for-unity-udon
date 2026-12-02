@@ -1,19 +1,32 @@
 param(
     [Parameter(Mandatory)][ValidateSet('Package','Prepare','Reopen','LocalTest','Simulate')][string]$Phase,
+    [Parameter(Mandatory)][string]$ReleasePath,
+    [string]$OutputPath,
+    [string]$HostPath,
+    [string]$StorageAuditPath,
+    [string]$ResourceGuardPath,
     [switch]$LocalBatch
 )
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 $xerox=Split-Path $PSScriptRoot -Parent
-$project=Split-Path $xerox -Parent
-$out='G:/LapArt/output/PortalFlow/verification/PF-XEROX-STORY-20261201'
-$hostPath=Join-Path $out 'Host'
-$source=Join-Path $xerox 'com.portalflow.xerox.story'
-$version='0.1.1'
-$archive=Join-Path $out "com.portalflow.xerox.story-$version.tgz"
+if($Phase -eq 'Package'){
+    & python -B (Join-Path $PSScriptRoot 'BuildPackages.py') --output $ReleasePath
+    exit $LASTEXITCODE
+}
+foreach($value in @($OutputPath,$HostPath,$StorageAuditPath,$ResourceGuardPath)){
+    if([string]::IsNullOrWhiteSpace($value)){throw 'Specify output, host, storage audit, and resource guard paths.'}
+}
+$out=[IO.Path]::GetFullPath($OutputPath)
+$hostPath=[IO.Path]::GetFullPath($HostPath)
+$audit=[IO.Path]::GetFullPath($StorageAuditPath)
 $editor='G:/Tools/Unity/Hub/Editor/2022.3.22f1/Editor/Unity.exe'
-$audit='G:/LapArt/output/PortalFlow/verification/PF-XEROX-NATIVE-UDON-20261110/xdi21-runtime-batches/storage-g-only-audit'
-foreach($path in @($source,$out,$hostPath,$env:TEMP,$env:TMPDIR,$env:UPM_CACHE_ROOT,$env:DOTNET_CLI_HOME,$env:NUGET_PACKAGES,$env:PYTHONPYCACHEPREFIX)){
+$source=Join-Path $xerox 'Packages/com.portalflow.xerox.story'
+$released=Get-Content -LiteralPath (Join-Path $ReleasePath 'PACKAGES.json') -Raw | ConvertFrom-Json
+$story=$released.'com.portalflow.xerox.story'
+$base=$released.'com.portalflow.xerox'
+$archive=Join-Path $ReleasePath $story.archive
+foreach($path in @($source,$out,$hostPath,$audit,$ReleasePath,$ResourceGuardPath,$env:TEMP,$env:TMPDIR,$env:UPM_CACHE_ROOT,$env:DOTNET_CLI_HOME,$env:NUGET_PACKAGES,$env:PYTHONPYCACHEPREFIX)){
     if([string]::IsNullOrWhiteSpace($path) -or [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($path)) -cne 'G:\'){
         throw 'Run through the verified G-only launcher.'
     }
@@ -42,60 +55,11 @@ function RequireIdle {
 }
 
 RequireIdle
-if($Phase -eq 'Package'){
-    $model=Get-Content -LiteralPath "$source/package.json" -Raw | ConvertFrom-Json
-    if($model.name -cne 'com.portalflow.xerox.story' -or $model.version -cne $version){throw 'Unrecognized story package.'}
-    $inputs=Get-ChildItem -LiteralPath $source -Recurse -File | Where-Object {$_.Name -notlike '*.meta'}
-    if($inputs.Count -lt 13){throw 'The story package source is incomplete.'}
-    $stage=Join-Path $out ('package-stage-'+[Guid]::NewGuid().ToString('N'))
-    $stagedPackage=Join-Path $stage 'package'
-    New-Item -ItemType Directory -Path $stagedPackage | Out-Null
-    $digest=[Security.Cryptography.SHA256]::Create()
-    try{
-        function Add-Meta($relative,$destination,$importer){
-            $bytes=$utf8.GetBytes("com.portalflow.xerox.story/$relative")
-            $guid=([BitConverter]::ToString($digest.ComputeHash($bytes))).Replace('-','').ToLowerInvariant().Substring(0,32)
-            $lines=@('fileFormatVersion: 2',"guid: $guid")
-            if($importer -eq 'Folder'){
-                $lines+=@('folderAsset: yes','DefaultImporter:','  externalObjects: {}')
-            } elseif($importer -eq 'MonoImporter'){
-                $lines+=@('MonoImporter:','  externalObjects: {}','  serializedVersion: 2','  defaultReferences: []','  executionOrder: 0','  icon: {instanceID: 0}')
-            } else {
-                $lines+=@(($importer+':'),'  externalObjects: {}')
-            }
-            $lines+=@('  userData:','  assetBundleName:','  assetBundleVariant:')
-            [IO.File]::WriteAllLines("$destination.meta",$lines,$utf8)
-        }
-        $files=[ordered]@{}
-        foreach($folder in @('Editor','Runtime')){
-            $dest=Join-Path $stagedPackage $folder
-            New-Item -ItemType Directory -Path $dest | Out-Null
-            Add-Meta $folder $dest 'Folder'
-        }
-        foreach($item in $inputs | Sort-Object FullName){
-            $relative=$item.FullName.Substring($source.Length+1).Replace('\','/')
-            $dest=Join-Path $stagedPackage $relative
-            Copy-Item -LiteralPath $item.FullName -Destination $dest
-            $files[$relative]=Digest $dest
-            $importer=switch($item.Extension){'.cs'{'MonoImporter'} '.asmdef'{'AssemblyDefinitionImporter'} default{'DefaultImporter'}}
-            Add-Meta $relative $dest $importer
-        }
-        $next=Join-Path $stage 'story-pack.tgz'
-        & 'C:/Windows/System32/tar.exe' -czf $next -C $stage package
-        if($LASTEXITCODE -ne 0){throw 'Story pack archive failed.'}
-        if(Test-Path -LiteralPath $archive){
-            $prior=Digest $archive
-            $backup=Join-Path $out "com.portalflow.xerox.story-$version.$prior.tgz"
-            if(!(Test-Path -LiteralPath $backup)){Copy-Item -LiteralPath $archive -Destination $backup}
-            [IO.File]::Replace($next,$archive,(Join-Path $stage 'previous.tgz'))
-        }else{[IO.File]::Move($next,$archive)}
-        Receipt 'PACKAGE.json' @{path=$archive;sha256=(Digest $archive);files=$files;status='PACKAGED_ON_G'}
-        Write-Output "PACKAGED $(Digest $archive)"
-    } finally {$digest.Dispose()}
-    exit 0
+if ((Digest $archive) -cne $story.sha256 -or (Digest (Join-Path $ReleasePath $base.archive)) -cne $base.sha256) {
+    throw 'Release archive checksums differ from the release manifest.'
 }
-
-if (!(Test-Path -LiteralPath $archive)) {throw 'Build the local package archive first.'}
+if (!(Test-Path -LiteralPath (Join-Path $hostPath 'Assets/Editor'))) {throw 'Prepare a disposable Unity host first.'}
+if (!(Test-Path -LiteralPath $out)) {New-Item -ItemType Directory -Path $out | Out-Null}
 $playerSettings=Join-Path $hostPath 'ProjectSettings/ProjectSettings.asset'
 if (Test-Path -LiteralPath $playerSettings) {
     $oldSettings=[IO.File]::ReadAllText($playerSettings)
@@ -107,7 +71,7 @@ if (Test-Path -LiteralPath $playerSettings) {
     }
 }
 Copy-Item -LiteralPath "$PSScriptRoot/StoryPackValidation.cs" -Destination "$hostPath/Assets/Editor/StoryPackValidation.cs" -Force
-$legacy="$project/Hosts/VNUdonHost/Assets/PortalFlowVNQualification/OperatedSample.graph.asset"
+$legacy=Join-Path $xerox "Fixtures/LegacyStory/OperatedSample.graph.asset"
 Copy-Item -LiteralPath $legacy -Destination (Join-Path $out 'OperatedSample.graph.asset') -Force
 $driver=@'
 using UdonSharp;
@@ -173,8 +137,11 @@ public class StoryProofDriver : UdonSharpBehaviour
 }
 '@
 [IO.File]::WriteAllText("$hostPath/Assets/StoryProofDriver.cs",$driver,$utf8)
-$env:XEROX_STORY_VALIDATION_OUTPUT=$out.Replace('/','\')
-. 'G:/LapArt/output/PortalFlow/verification/PF-XEROX-NATIVE-UDON-20261110/xdi21-runtime-batches/qualification-lanes/ResourceGuard.ps1'
+$env:XEROX_STORY_VALIDATION_OUTPUT=$out
+$env:XEROX_STORY_VALIDATION_HOST=$hostPath
+$env:XEROX_STORY_VERSION=$story.version
+$env:XEROX_BASE_VERSION=$base.version
+. $ResourceGuardPath
 $lease=Enter-QualificationHostLease -HostPath $hostPath -BudgetGB 4
 $proc=$null
 $started=[DateTime]::UtcNow

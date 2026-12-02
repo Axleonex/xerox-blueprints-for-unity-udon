@@ -1,0 +1,1019 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f11136daadff0b44ac2278a314682ab, type: 3}
+  m_Name: Bex_Blueprints
+  m_EditorClassIdentifier: 
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 978b0a9ab830b5e40bf19fbe8f607d94, type: 2}
+  udonAssembly: ".data_start\r\n\r\n    .export dialoguePanel\r\n    .export dialogueText\r\n   
+    .export topicButtons\r\n    .export continueButton\r\n    \r\n    __instance_0:
+    %UnityEngineUIText, null\r\n    __value_0: %SystemString, null\r\n    __tempValue_0:
+    %SystemInt32, null\r\n    __instance_1: %UnityEngineGameObject, this\r\n    __value_1:
+    %SystemBoolean, null\r\n    __instance_2: %UnityEngineGameObject, this\r\n   
+    __value_2: %SystemBoolean, null\r\n    __instance_3: %UnityEngineGameObject,
+    this\r\n    __value_3: %SystemBoolean, null\r\n    __instance_4: %UnityEngineUIText,
+    null\r\n    __value_4: %SystemString, null\r\n    __tempValue_1: %SystemInt32,
+    null\r\n    __instance_5: %UnityEngineGameObject, this\r\n    __value_5: %SystemBoolean,
+    null\r\n    __instance_6: %UnityEngineGameObject, this\r\n    __value_6: %SystemBoolean,
+    null\r\n    __instance_7: %UnityEngineGameObject, this\r\n    __value_7: %SystemBoolean,
+    null\r\n    __instance_8: %UnityEngineGameObject, this\r\n    __value_8: %SystemBoolean,
+    null\r\n    __instance_9: %UnityEngineUIText, null\r\n    __value_9: %SystemString,
+    null\r\n    __tempValue_2: %SystemInt32, null\r\n    __instance_A: %UnityEngineGameObject,
+    this\r\n    __value_A: %SystemBoolean, null\r\n    __instance_B: %UnityEngineGameObject,
+    this\r\n    __value_B: %SystemBoolean, null\r\n    __instance_C: %UnityEngineUIText,
+    null\r\n    __value_C: %SystemString, null\r\n    __tempValue_3: %SystemInt32,
+    null\r\n    __instance_D: %UnityEngineGameObject, this\r\n    __value_D: %SystemBoolean,
+    null\r\n    __instance_E: %UnityEngineGameObject, this\r\n    __value_E: %SystemBoolean,
+    null\r\n    __Boolean_0: %SystemBoolean, null\r\n    __Int32_0: %SystemInt32,
+    null\r\n    __Int32_1: %SystemInt32, null\r\n    __instance_F: %UnityEngineUIText,
+    null\r\n    __value_F: %SystemString, null\r\n    __tempValue_4: %SystemInt32,
+    null\r\n    __instance_10: %UnityEngineGameObject, this\r\n    __value_10: %SystemBoolean,
+    null\r\n    __Boolean_1: %SystemBoolean, null\r\n    __Int32_2: %SystemInt32,
+    null\r\n    __Int32_3: %SystemInt32, null\r\n    __instance_11: %UnityEngineUIText,
+    null\r\n    __value_11: %SystemString, null\r\n    __tempValue_5: %SystemInt32,
+    null\r\n    __instance_12: %UnityEngineGameObject, this\r\n    __value_12: %SystemBoolean,
+    null\r\n    __Boolean_2: %SystemBoolean, null\r\n    __Int32_4: %SystemInt32,
+    null\r\n    __Int32_5: %SystemInt32, null\r\n    __instance_13: %UnityEngineUIText,
+    null\r\n    __value_13: %SystemString, null\r\n    __tempValue_6: %SystemInt32,
+    null\r\n    __instance_14: %UnityEngineGameObject, this\r\n    __value_14: %SystemBoolean,
+    null\r\n    __Boolean_3: %SystemBoolean, null\r\n    __Int32_6: %SystemInt32,
+    null\r\n    __Int32_7: %SystemInt32, null\r\n    __instance_15: %UnityEngineUIText,
+    null\r\n    __value_15: %SystemString, null\r\n    __tempValue_7: %SystemInt32,
+    null\r\n    __instance_16: %UnityEngineGameObject, this\r\n    __value_16: %SystemBoolean,
+    null\r\n    __Boolean_4: %SystemBoolean, null\r\n    __Int32_8: %SystemInt32,
+    null\r\n    __Int32_9: %SystemInt32, null\r\n    __instance_17: %UnityEngineUIText,
+    null\r\n    __value_17: %SystemString, null\r\n    __tempValue_8: %SystemInt32,
+    null\r\n    __instance_18: %UnityEngineGameObject, this\r\n    __value_18: %SystemBoolean,
+    null\r\n    __Boolean_5: %SystemBoolean, null\r\n    __Int32_A: %SystemInt32,
+    null\r\n    __Int32_B: %SystemInt32, null\r\n    __instance_19: %UnityEngineUIText,
+    null\r\n    __value_19: %SystemString, null\r\n    __tempValue_9: %SystemInt32,
+    null\r\n    __instance_1A: %UnityEngineGameObject, this\r\n    __value_1A: %SystemBoolean,
+    null\r\n    dialoguePanel: %UnityEngineGameObject, this\r\n    dialogueText:
+    %UnityEngineUIText, null\r\n    topicButtons: %UnityEngineGameObject, this\r\n   
+    continueButton: %UnityEngineGameObject, this\r\n    nextDialoguePage: %SystemInt32,
+    null\r\n\r\n.data_end\r\n\r\n.code_start\r\n\r\n    .export _interact\r\n   
+    \r\n    _interact:\r\n    \r\n        PUSH, dialogueText\r\n        PUSH, __instance_0\r\n       
+    COPY\r\n        PUSH, __instance_0\r\n        PUSH, __value_0\r\n        EXTERN,
+    \"UnityEngineUIText.__set_text__SystemString__SystemVoid\"\r\n        PUSH, __tempValue_0\r\n       
+    PUSH, nextDialoguePage\r\n        COPY\r\n        PUSH, continueButton\r\n       
+    PUSH, __instance_1\r\n        COPY\r\n        PUSH, __instance_1\r\n        PUSH,
+    __value_1\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    PUSH, topicButtons\r\n        PUSH, __instance_2\r\n        COPY\r\n        PUSH,
+    __instance_2\r\n        PUSH, __value_2\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    PUSH, dialoguePanel\r\n        PUSH, __instance_3\r\n        COPY\r\n       
+    PUSH, __instance_3\r\n        PUSH, __value_3\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0xFFFFFFFC\r\n    \r\n    .export OpenDialogue\r\n    \r\n    OpenDialogue:\r\n   
+    \r\n        PUSH, dialogueText\r\n        PUSH, __instance_4\r\n        COPY\r\n       
+    PUSH, __instance_4\r\n        PUSH, __value_4\r\n        EXTERN, \"UnityEngineUIText.__set_text__SystemString__SystemVoid\"\r\n       
+    PUSH, __tempValue_1\r\n        PUSH, nextDialoguePage\r\n        COPY\r\n       
+    PUSH, continueButton\r\n        PUSH, __instance_5\r\n        COPY\r\n       
+    PUSH, __instance_5\r\n        PUSH, __value_5\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    PUSH, topicButtons\r\n        PUSH, __instance_6\r\n        COPY\r\n        PUSH,
+    __instance_6\r\n        PUSH, __value_6\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    PUSH, dialoguePanel\r\n        PUSH, __instance_7\r\n        COPY\r\n       
+    PUSH, __instance_7\r\n        PUSH, __value_7\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0xFFFFFFFC\r\n    \r\n    .export CloseDialogue\r\n    \r\n    CloseDialogue:\r\n   
+    \r\n        PUSH, dialoguePanel\r\n        PUSH, __instance_8\r\n        COPY\r\n       
+    PUSH, __instance_8\r\n        PUSH, __value_8\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0xFFFFFFFC\r\n    \r\n    .export AskFriends\r\n    \r\n    AskFriends:\r\n   
+    \r\n        PUSH, dialogueText\r\n        PUSH, __instance_9\r\n        COPY\r\n       
+    PUSH, __instance_9\r\n        PUSH, __value_9\r\n        EXTERN, \"UnityEngineUIText.__set_text__SystemString__SystemVoid\"\r\n       
+    PUSH, __tempValue_2\r\n        PUSH, nextDialoguePage\r\n        COPY\r\n       
+    PUSH, continueButton\r\n        PUSH, __instance_A\r\n        COPY\r\n       
+    PUSH, __instance_A\r\n        PUSH, __value_A\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    PUSH, topicButtons\r\n        PUSH, __instance_B\r\n        COPY\r\n        PUSH,
+    __instance_B\r\n        PUSH, __value_B\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0xFFFFFFFC\r\n    \r\n    .export AskKinds\r\n    \r\n    AskKinds:\r\n   
+    \r\n        PUSH, dialogueText\r\n        PUSH, __instance_C\r\n        COPY\r\n       
+    PUSH, __instance_C\r\n        PUSH, __value_C\r\n        EXTERN, \"UnityEngineUIText.__set_text__SystemString__SystemVoid\"\r\n       
+    PUSH, __tempValue_3\r\n        PUSH, nextDialoguePage\r\n        COPY\r\n       
+    PUSH, continueButton\r\n        PUSH, __instance_D\r\n        COPY\r\n       
+    PUSH, __instance_D\r\n        PUSH, __value_D\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    PUSH, topicButtons\r\n        PUSH, __instance_E\r\n        COPY\r\n        PUSH,
+    __instance_E\r\n        PUSH, __value_E\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0xFFFFFFFC\r\n    \r\n    .export ContinueDialogue\r\n    \r\n    ContinueDialogue:\r\n   
+    \r\n        PUSH, nextDialoguePage\r\n        PUSH, __Int32_1\r\n        PUSH,
+    __Boolean_0\r\n        EXTERN, \"SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean\"\r\n       
+    PUSH, __Boolean_0\r\n        JUMP_IF_FALSE, 0x000003B0\r\n        PUSH, dialogueText\r\n       
+    PUSH, __instance_F\r\n        COPY\r\n        PUSH, __instance_F\r\n        PUSH,
+    __value_F\r\n        EXTERN, \"UnityEngineUIText.__set_text__SystemString__SystemVoid\"\r\n       
+    PUSH, __tempValue_4\r\n        PUSH, nextDialoguePage\r\n        COPY\r\n       
+    PUSH, continueButton\r\n        PUSH, __instance_10\r\n        COPY\r\n       
+    PUSH, __instance_10\r\n        PUSH, __value_10\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0x000006E4\r\n        PUSH, nextDialoguePage\r\n        PUSH, __Int32_3\r\n       
+    PUSH, __Boolean_1\r\n        EXTERN, \"SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean\"\r\n       
+    PUSH, __Boolean_1\r\n        JUMP_IF_FALSE, 0x00000454\r\n        PUSH, dialogueText\r\n       
+    PUSH, __instance_11\r\n        COPY\r\n        PUSH, __instance_11\r\n       
+    PUSH, __value_11\r\n        EXTERN, \"UnityEngineUIText.__set_text__SystemString__SystemVoid\"\r\n       
+    PUSH, __tempValue_5\r\n        PUSH, nextDialoguePage\r\n        COPY\r\n       
+    PUSH, continueButton\r\n        PUSH, __instance_12\r\n        COPY\r\n       
+    PUSH, __instance_12\r\n        PUSH, __value_12\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0x000006E4\r\n        PUSH, nextDialoguePage\r\n        PUSH, __Int32_5\r\n       
+    PUSH, __Boolean_2\r\n        EXTERN, \"SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean\"\r\n       
+    PUSH, __Boolean_2\r\n        JUMP_IF_FALSE, 0x000004F8\r\n        PUSH, dialogueText\r\n       
+    PUSH, __instance_13\r\n        COPY\r\n        PUSH, __instance_13\r\n       
+    PUSH, __value_13\r\n        EXTERN, \"UnityEngineUIText.__set_text__SystemString__SystemVoid\"\r\n       
+    PUSH, __tempValue_6\r\n        PUSH, nextDialoguePage\r\n        COPY\r\n       
+    PUSH, continueButton\r\n        PUSH, __instance_14\r\n        COPY\r\n       
+    PUSH, __instance_14\r\n        PUSH, __value_14\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0x000006E4\r\n        PUSH, nextDialoguePage\r\n        PUSH, __Int32_7\r\n       
+    PUSH, __Boolean_3\r\n        EXTERN, \"SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean\"\r\n       
+    PUSH, __Boolean_3\r\n        JUMP_IF_FALSE, 0x0000059C\r\n        PUSH, dialogueText\r\n       
+    PUSH, __instance_15\r\n        COPY\r\n        PUSH, __instance_15\r\n       
+    PUSH, __value_15\r\n        EXTERN, \"UnityEngineUIText.__set_text__SystemString__SystemVoid\"\r\n       
+    PUSH, __tempValue_7\r\n        PUSH, nextDialoguePage\r\n        COPY\r\n       
+    PUSH, continueButton\r\n        PUSH, __instance_16\r\n        COPY\r\n       
+    PUSH, __instance_16\r\n        PUSH, __value_16\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0x000006E4\r\n        PUSH, nextDialoguePage\r\n        PUSH, __Int32_9\r\n       
+    PUSH, __Boolean_4\r\n        EXTERN, \"SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean\"\r\n       
+    PUSH, __Boolean_4\r\n        JUMP_IF_FALSE, 0x00000640\r\n        PUSH, dialogueText\r\n       
+    PUSH, __instance_17\r\n        COPY\r\n        PUSH, __instance_17\r\n       
+    PUSH, __value_17\r\n        EXTERN, \"UnityEngineUIText.__set_text__SystemString__SystemVoid\"\r\n       
+    PUSH, __tempValue_8\r\n        PUSH, nextDialoguePage\r\n        COPY\r\n       
+    PUSH, continueButton\r\n        PUSH, __instance_18\r\n        COPY\r\n       
+    PUSH, __instance_18\r\n        PUSH, __value_18\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0x000006E4\r\n        PUSH, nextDialoguePage\r\n        PUSH, __Int32_B\r\n       
+    PUSH, __Boolean_5\r\n        EXTERN, \"SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean\"\r\n       
+    PUSH, __Boolean_5\r\n        JUMP_IF_FALSE, 0x000006E4\r\n        PUSH, dialogueText\r\n       
+    PUSH, __instance_19\r\n        COPY\r\n        PUSH, __instance_19\r\n       
+    PUSH, __value_19\r\n        EXTERN, \"UnityEngineUIText.__set_text__SystemString__SystemVoid\"\r\n       
+    PUSH, __tempValue_9\r\n        PUSH, nextDialoguePage\r\n        COPY\r\n       
+    PUSH, continueButton\r\n        PUSH, __instance_1A\r\n        COPY\r\n       
+    PUSH, __instance_1A\r\n        PUSH, __value_1A\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0x000006E4\r\n        JUMP, 0xFFFFFFFC\r\n    \r\n\r\n.code_end\r\n"
+  assemblyError: 
+  graphData:
+    name: 
+    description: 
+    nodes:
+    - fullName: Variable_UnityEngineGameObject
+      uid: c766eb07-aa28-4bdb-9cc6-7d313cf5e1e9
+      position: {x: 0, y: 170}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|dialoguePanel
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Get_Variable
+      uid: b018fd59-1069-476f-b4c5-16673d84f209
+      position: {x: 190, y: 170}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|c766eb07-aa28-4bdb-9cc6-7d313cf5e1e9
+    - fullName: Variable_UnityEngineUIText
+      uid: 1e4891cc-cbb2-4747-a8ed-aa9e40eadb36
+      position: {x: 0, y: 600}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|dialogueText
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Get_Variable
+      uid: 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c
+      position: {x: 190, y: 600}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|1e4891cc-cbb2-4747-a8ed-aa9e40eadb36
+    - fullName: Variable_UnityEngineGameObject
+      uid: a02ba705-4415-455a-9e05-3438b7fc8c28
+      position: {x: 0, y: 840}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|topicButtons
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Get_Variable
+      uid: 3cde217b-596b-4c52-a511-ca910c63058f
+      position: {x: 195, y: 840}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|a02ba705-4415-455a-9e05-3438b7fc8c28
+    - fullName: Variable_UnityEngineGameObject
+      uid: 9926392e-f512-446b-a2e4-ba82aa463d57
+      position: {x: 0, y: 1130}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|continueButton
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Get_Variable
+      uid: 54bf27a7-6418-4122-99be-7adae15eac3e
+      position: {x: 195, y: 1130}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|9926392e-f512-446b-a2e4-ba82aa463d57
+    - fullName: Variable_SystemInt32
+      uid: f277ca46-babc-4c14-b813-88dded36d292
+      position: {x: 0, y: 1240}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|nextDialoguePage
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Get_Variable
+      uid: 0076f9f6-1ce6-4d51-90d2-78fa01672ce9
+      position: {x: 260, y: 1375}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|f277ca46-babc-4c14-b813-88dded36d292
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 46f489e9-d8ed-4c2b-8bd8-9956d9356d5e
+      position: {x: 1610, y: 30}
+      nodeUIDs:
+      - b018fd59-1069-476f-b4c5-16673d84f209|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: e90a8ef5-df95-4d6f-831c-e9a8b78dea2c
+      position: {x: 1320, y: 30}
+      nodeUIDs:
+      - 3cde217b-596b-4c52-a511-ca910c63058f|0
+      - 
+      flowUIDs:
+      - 46f489e9-d8ed-4c2b-8bd8-9956d9356d5e
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 575b1877-780f-42fc-ade9-581b8b68fcbb
+      position: {x: 950, y: 30}
+      nodeUIDs:
+      - 54bf27a7-6418-4122-99be-7adae15eac3e|0
+      - 
+      flowUIDs:
+      - e90a8ef5-df95-4d6f-831c-e9a8b78dea2c
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Set_Variable
+      uid: 0e16057d-16e2-4b86-9fd8-23a867185e9f
+      position: {x: 655, y: 30}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      flowUIDs:
+      - 575b1877-780f-42fc-ade9-581b8b68fcbb
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|f277ca46-babc-4c14-b813-88dded36d292
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
+      uid: 1cc554bc-c77d-488c-a211-136a5396ae18
+      position: {x: 355, y: 30}
+      nodeUIDs:
+      - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
+      - 
+      flowUIDs:
+      - 0e16057d-16e2-4b86-9fd8-23a867185e9f
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|I
+          leave sticky notes for my friends. Want to hear how I use them, or which
+          kinds I keep?
+    - fullName: Event_Interact
+      uid: c63b530c-892d-4e10-9852-a47324ba855c
+      position: {x: 30, y: 30}
+      nodeUIDs: []
+      flowUIDs:
+      - 1cc554bc-c77d-488c-a211-136a5396ae18
+      nodeValues: []
+    - fullName: Event_Custom
+      uid: 01760aa6-e9f4-4432-970f-56c88b2b957b
+      position: {x: 30, y: 240}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 1cc554bc-c77d-488c-a211-136a5396ae18
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|OpenDialogue
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 0c5cc5de-4620-4604-b240-9f03b8cd58fb
+      position: {x: 590, y: 440}
+      nodeUIDs:
+      - b018fd59-1069-476f-b4c5-16673d84f209|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Event_Custom
+      uid: a4ad5594-061d-4c20-b761-0b841c61cd90
+      position: {x: 30, y: 440}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 0c5cc5de-4620-4604-b240-9f03b8cd58fb
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|CloseDialogue
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: a53bb57f-7b0e-4fdd-b7ff-d8f3c84d8239
+      position: {x: 1360, y: 740}
+      nodeUIDs:
+      - 3cde217b-596b-4c52-a511-ca910c63058f|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 424bf8d2-24f7-4259-bbbb-ba426b1bb522
+      position: {x: 1030, y: 740}
+      nodeUIDs:
+      - 54bf27a7-6418-4122-99be-7adae15eac3e|0
+      - 
+      flowUIDs:
+      - a53bb57f-7b0e-4fdd-b7ff-d8f3c84d8239
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    - fullName: Set_Variable
+      uid: de608d69-9bf8-4665-b494-962b5d0a2ab9
+      position: {x: 735, y: 740}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      flowUIDs:
+      - 424bf8d2-24f7-4259-bbbb-ba426b1bb522
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|f277ca46-babc-4c14-b813-88dded36d292
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|2
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
+      uid: fc091966-50ba-4bfd-9e94-038cf6a0f5ff
+      position: {x: 435, y: 740}
+      nodeUIDs:
+      - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
+      - 
+      flowUIDs:
+      - de608d69-9bf8-4665-b494-962b5d0a2ab9
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|For
+          a friend on a rough day, I leave something tiny. The last one just said,
+          "There's tea in the cupboard."
+    - fullName: Event_Custom
+      uid: 6d8a7057-fc3c-4a07-a4cf-d4c1b25c50a1
+      position: {x: 30, y: 740}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - fc091966-50ba-4bfd-9e94-038cf6a0f5ff
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|AskFriends
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 0a014688-d8c9-489f-b9f7-2555a36e426c
+      position: {x: 1360, y: 1070}
+      nodeUIDs:
+      - 3cde217b-596b-4c52-a511-ca910c63058f|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: e440dc41-fe72-464f-ac2c-8dfb484d525e
+      position: {x: 1030, y: 1070}
+      nodeUIDs:
+      - 54bf27a7-6418-4122-99be-7adae15eac3e|0
+      - 
+      flowUIDs:
+      - 0a014688-d8c9-489f-b9f7-2555a36e426c
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    - fullName: Set_Variable
+      uid: 17d1b7b0-ce7e-4a66-abaa-b126d10ca774
+      position: {x: 735, y: 1070}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      flowUIDs:
+      - e440dc41-fe72-464f-ac2c-8dfb484d525e
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|f277ca46-babc-4c14-b813-88dded36d292
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|6
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
+      uid: e42d0b90-ff82-48d6-ae62-269f4354d016
+      position: {x: 435, y: 1070}
+      nodeUIDs:
+      - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
+      - 
+      flowUIDs:
+      - 17d1b7b0-ce7e-4a66-abaa-b126d10ca774
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Yellow
+          squares are for little reminders. They're the first thing I see when I
+          open my notebook.
+    - fullName: Event_Custom
+      uid: 81574b6b-998a-4ccf-90aa-d105aad9e4ab
+      position: {x: 30, y: 1070}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - e42d0b90-ff82-48d6-ae62-269f4354d016
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|AskKinds
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean
+      uid: 49fca1af-7536-4195-a3a1-926068e4f38a
+      position: {x: 340, y: 2957}
+      nodeUIDs:
+      - 0076f9f6-1ce6-4d51-90d2-78fa01672ce9|0
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|8
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: e4e6b08f-bd26-474f-b02b-c2b4e87fe716
+      position: {x: 1445, y: 2895}
+      nodeUIDs:
+      - 54bf27a7-6418-4122-99be-7adae15eac3e|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Set_Variable
+      uid: 05966f9f-9d3e-4d7b-92e9-9c4a73578ea8
+      position: {x: 1150, y: 2895}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      flowUIDs:
+      - e4e6b08f-bd26-474f-b02b-c2b4e87fe716
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|f277ca46-babc-4c14-b813-88dded36d292
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
+      uid: e562a151-5b3a-427c-8d12-0b906f81a4ba
+      position: {x: 850, y: 2895}
+      nodeUIDs:
+      - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
+      - 
+      flowUIDs:
+      - 05966f9f-9d3e-4d7b-92e9-9c4a73578ea8
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|I
+          keep a few clear notes for maps. I can mark where to meet without covering
+          up the street names.
+    - fullName: Branch
+      uid: 158b6c88-1a15-4e44-a5f4-47c0ad9bff42
+      position: {x: 640, y: 2895}
+      nodeUIDs:
+      - 49fca1af-7536-4195-a3a1-926068e4f38a|0
+      flowUIDs:
+      - e562a151-5b3a-427c-8d12-0b906f81a4ba
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean
+      uid: 49ac4008-b446-47ea-8080-c04efbec8053
+      position: {x: 340, y: 2762}
+      nodeUIDs:
+      - 0076f9f6-1ce6-4d51-90d2-78fa01672ce9|0
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|7
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: bfda6e1c-46a2-4fa2-b187-35039b34265c
+      position: {x: 1445, y: 2700}
+      nodeUIDs:
+      - 54bf27a7-6418-4122-99be-7adae15eac3e|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    - fullName: Set_Variable
+      uid: a8223b5b-102c-4d96-9882-f61e81ff498f
+      position: {x: 1150, y: 2700}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      flowUIDs:
+      - bfda6e1c-46a2-4fa2-b187-35039b34265c
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|f277ca46-babc-4c14-b813-88dded36d292
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|8
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
+      uid: c2b2ed2a-fc37-4411-bf94-5564b8d6f55e
+      position: {x: 850, y: 2700}
+      nodeUIDs:
+      - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
+      - 
+      flowUIDs:
+      - a8223b5b-102c-4d96-9882-f61e81ff498f
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|The
+          pink ones are for surprises. A heart-shaped one goes under a mug when I
+          make someone tea.
+    - fullName: Branch
+      uid: de038a49-3fca-4048-a4ec-e98a5e8673ce
+      position: {x: 640, y: 2700}
+      nodeUIDs:
+      - 49ac4008-b446-47ea-8080-c04efbec8053|0
+      flowUIDs:
+      - c2b2ed2a-fc37-4411-bf94-5564b8d6f55e
+      - 158b6c88-1a15-4e44-a5f4-47c0ad9bff42
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean
+      uid: f41c190d-ce6d-411e-a48e-b3319807e909
+      position: {x: 340, y: 2567}
+      nodeUIDs:
+      - 0076f9f6-1ce6-4d51-90d2-78fa01672ce9|0
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|6
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 6cb0eec4-9ef6-4f71-84dc-328524485037
+      position: {x: 1445, y: 2505}
+      nodeUIDs:
+      - 54bf27a7-6418-4122-99be-7adae15eac3e|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    - fullName: Set_Variable
+      uid: 2cd4c8a6-a1ef-460f-9376-60c4d46e47a1
+      position: {x: 1150, y: 2505}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      flowUIDs:
+      - 6cb0eec4-9ef6-4f71-84dc-328524485037
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|f277ca46-babc-4c14-b813-88dded36d292
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|7
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
+      uid: 3f66f285-1d31-4a45-8114-9d1ccdc5d20a
+      position: {x: 850, y: 2505}
+      nodeUIDs:
+      - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
+      - 
+      flowUIDs:
+      - 2cd4c8a6-a1ef-460f-9376-60c4d46e47a1
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|I
+          use skinny blue tabs for recipes. One sticks out of the cookie page so
+          far it looks like a bookmark.
+    - fullName: Branch
+      uid: 72aab8f7-a2b0-4e20-af2e-c247d355865e
+      position: {x: 640, y: 2505}
+      nodeUIDs:
+      - f41c190d-ce6d-411e-a48e-b3319807e909|0
+      flowUIDs:
+      - 3f66f285-1d31-4a45-8114-9d1ccdc5d20a
+      - de038a49-3fca-4048-a4ec-e98a5e8673ce
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean
+      uid: 6e757a28-0c68-44d4-afba-f02bdf8dec21
+      position: {x: 340, y: 2177}
+      nodeUIDs:
+      - 0076f9f6-1ce6-4d51-90d2-78fa01672ce9|0
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|4
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: dd32316a-185f-4123-87a1-bd7cd59f2e5e
+      position: {x: 1445, y: 2115}
+      nodeUIDs:
+      - 54bf27a7-6418-4122-99be-7adae15eac3e|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Set_Variable
+      uid: 9617a0aa-207a-492d-ab8c-cf8d2c306a8e
+      position: {x: 1150, y: 2115}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      flowUIDs:
+      - dd32316a-185f-4123-87a1-bd7cd59f2e5e
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|f277ca46-babc-4c14-b813-88dded36d292
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
+      uid: 23b8125e-53e5-4f87-ade2-b420f77fbd1f
+      position: {x: 850, y: 2115}
+      nodeUIDs:
+      - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
+      - 
+      flowUIDs:
+      - 9617a0aa-207a-492d-ab8c-cf8d2c306a8e
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|If
+          they write back, I save their note in the drawer with my spare colors.
+    - fullName: Branch
+      uid: e6236c98-b5a3-4c44-8055-741370fc9f4e
+      position: {x: 640, y: 2115}
+      nodeUIDs:
+      - 6e757a28-0c68-44d4-afba-f02bdf8dec21|0
+      flowUIDs:
+      - 23b8125e-53e5-4f87-ade2-b420f77fbd1f
+      - 72aab8f7-a2b0-4e20-af2e-c247d355865e
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean
+      uid: dbc2e5cd-781d-4783-aac5-7f15321fafc7
+      position: {x: 340, y: 1982}
+      nodeUIDs:
+      - 0076f9f6-1ce6-4d51-90d2-78fa01672ce9|0
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|3
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 6e56f42a-2407-42ea-9c13-7e7f414f820d
+      position: {x: 1445, y: 1920}
+      nodeUIDs:
+      - 54bf27a7-6418-4122-99be-7adae15eac3e|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    - fullName: Set_Variable
+      uid: 1aac734a-851a-4fad-b56c-3a45878283c0
+      position: {x: 1150, y: 1920}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      flowUIDs:
+      - 6e56f42a-2407-42ea-9c13-7e7f414f820d
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|f277ca46-babc-4c14-b813-88dded36d292
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|4
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
+      uid: e8e7bbce-274b-4b5a-a7cb-324beb576a22
+      position: {x: 850, y: 1920}
+      nodeUIDs:
+      - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
+      - 
+      flowUIDs:
+      - 1aac734a-851a-4fad-b56c-3a45878283c0
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Sometimes
+          I write a joke and stick it under a mug. They find it halfway through their
+          tea.
+    - fullName: Branch
+      uid: add43554-b55a-4793-ada3-29a4987a63b0
+      position: {x: 640, y: 1920}
+      nodeUIDs:
+      - dbc2e5cd-781d-4783-aac5-7f15321fafc7|0
+      flowUIDs:
+      - e8e7bbce-274b-4b5a-a7cb-324beb576a22
+      - e6236c98-b5a3-4c44-8055-741370fc9f4e
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean
+      uid: b13bc99b-2aa1-4ce9-adc3-d032d4c305b0
+      position: {x: 340, y: 1787}
+      nodeUIDs:
+      - 0076f9f6-1ce6-4d51-90d2-78fa01672ce9|0
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|2
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 14d4834c-3a94-4bc6-9bcd-e39ae6043bcc
+      position: {x: 1445, y: 1725}
+      nodeUIDs:
+      - 54bf27a7-6418-4122-99be-7adae15eac3e|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    - fullName: Set_Variable
+      uid: a2f01997-d6b2-4b05-a9d8-8e1e756ca827
+      position: {x: 1150, y: 1725}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      flowUIDs:
+      - 14d4834c-3a94-4bc6-9bcd-e39ae6043bcc
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|f277ca46-babc-4c14-b813-88dded36d292
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|3
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
+      uid: 854aa918-1854-4474-9c10-db3f89135f9c
+      position: {x: 850, y: 1725}
+      nodeUIDs:
+      - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
+      - 
+      flowUIDs:
+      - a2f01997-d6b2-4b05-a9d8-8e1e756ca827
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|I
+          found one in my own pocket once. It said, "You remembered everyone else.
+          Eat lunch."
+    - fullName: Branch
+      uid: 7e1a96c3-dfcc-4620-8f23-3737b6895cec
+      position: {x: 640, y: 1725}
+      nodeUIDs:
+      - b13bc99b-2aa1-4ce9-adc3-d032d4c305b0|0
+      flowUIDs:
+      - 854aa918-1854-4474-9c10-db3f89135f9c
+      - add43554-b55a-4793-ada3-29a4987a63b0
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Event_Custom
+      uid: 1b1e2481-68ad-4a05-b81a-9daef204ee38
+      position: {x: 30, y: 1725}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 7e1a96c3-dfcc-4620-8f23-3737b6895cec
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|ContinueDialogue
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    updateOrder: 0
+  graphElementData: []
+  version: 1.0.0
+  showAssembly: 0

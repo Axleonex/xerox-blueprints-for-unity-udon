@@ -141,8 +141,8 @@ public static class StoryPackValidation
         Need(Application.unityVersion == "2022.3.22f1", "Unity version differs.");
         var items = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages();
         Need(items.Any(p => p.name == "com.vrchat.worlds" && p.version == "3.10.6") &&
-            items.Any(p => p.name == "com.portalflow.xerox.story" && p.version == "0.1.1") &&
-            items.Any(p => p.name == "com.portalflow.xerox" && p.version == "0.2.0-preview.72-axis626-help.103"),
+            items.Any(p => p.name == "com.portalflow.xerox.story" && p.version == Environment.GetEnvironmentVariable("XEROX_STORY_VERSION")) &&
+            items.Any(p => p.name == "com.portalflow.xerox" && p.version == Environment.GetEnvironmentVariable("XEROX_BASE_VERSION")),
             "The package versions differ from the planned proof.");
         Need(items.Where(p => p.name.StartsWith("com.portalflow.", StringComparison.Ordinal))
             .All(p => p.name == "com.portalflow.xerox" || p.name == "com.portalflow.xerox.story"),
@@ -361,7 +361,7 @@ public static class StoryPackValidation
             VerifyPackages();
             Need(Directory.Exists(output) && Path.GetPathRoot(output) == @"G:\" &&
                 EditorUserBuildSettings.activeBuildTarget == BuildTarget.StandaloneWindows64, "Expected Windows local testing and G.");
-            Need(Path.GetFullPath(Path.Combine(output, "Host")).Equals(Path.GetFullPath(Path.Combine(Application.dataPath, "..")),
+            Need(Path.GetFullPath(Environment.GetEnvironmentVariable("XEROX_STORY_VALIDATION_HOST")).Equals(Path.GetFullPath(Path.Combine(Application.dataPath, "..")),
                 StringComparison.OrdinalIgnoreCase), "Only the dedicated story validation project is authorized.");
             if (!UpdateLayers.AreLayersSetup()) UpdateLayers.SetupEditorLayers();
             if (!UpdateLayers.IsCollisionLayerMatrixSetup()) UpdateLayers.SetupCollisionLayerMatrix();

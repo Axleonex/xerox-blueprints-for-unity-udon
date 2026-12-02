@@ -1,4 +1,4 @@
-# PortalFlow Xerox
+# Xerox
 
 This preview includes an editor window for inspecting native Udon contracts and an optional Two-Door Starter Scene. The sample uses stock Udon Graph programs and a reusable Synced Door prefab.
 

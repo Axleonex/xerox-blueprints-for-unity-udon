@@ -1,0 +1,1141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 489a770598fa17a83b625bb5f7ccb3ad, type: 3}
+  m_Name: Lock_HybridStory
+  m_EditorClassIdentifier: 
+  StoryId: 3bc26a2bce37477ba9f4d598949974c7
+  Entry: sol-start
+  Nodes:
+  - Id: sol-start
+    Scene: main
+    Op: 0
+    Next: sol-intro
+    Target: 
+    Else: 
+    Text: 
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 0, y: 40}
+    Choices: []
+  - Id: sol-intro
+    Scene: main
+    Op: 6
+    Next: lock-pen
+    Target: 
+    Else: 
+    Text: I steal pens. My favorites are the clicky ones people set down in the middle
+      of a sentence.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 215, y: 40}
+    Choices: []
+  - Id: lock-pen
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: Pick something to change. I'd write it down, but Bex is watching my hands.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 465, y: 40}
+    Choices: []
+  - Id: sol-end
+    Scene: main
+    Op: 17
+    Next: 
+    Target: 
+    Else: 
+    Text: 
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 970, y: 1710}
+    Choices: []
+  - Id: sol-choice
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: What should I change?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 705, y: 40}
+    Choices:
+    - Label: Particles
+      Target: particles-menu
+      Condition: 
+    - Label: Beacon light
+      Target: beacon-menu
+      Condition: 
+    - Label: Room light
+      Target: room-menu
+      Condition: 
+    - Label: Shader glow
+      Target: glow-menu
+      Condition: 
+    - Label: Sun / moon props
+      Target: props-menu
+      Condition: 
+    - Label: Finish
+      Target: sol-end
+      Condition: 
+  - Id: particles-menu
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: How should the sparks look?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 970, y: -780}
+    Choices:
+    - Label: Burst size
+      Target: count-menu
+      Condition: 
+    - Label: Burst height
+      Target: height-menu
+      Condition: 
+    - Label: Play burst
+      Target: FireBurst
+      Condition: 
+    - Label: Back
+      Target: sol-choice
+      Condition: 
+  - Id: count-menu
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: How many sparks per burst?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1230, y: -1040}
+    Choices:
+    - Label: Small burst (8)
+      Target: BurstSmall
+      Condition: 
+    - Label: Large burst (40)
+      Target: BurstLarge
+      Condition: 
+    - Label: Back
+      Target: particles-menu
+      Condition: 
+  - Id: height-menu
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: How high should they start?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1230, y: -730}
+    Choices:
+    - Label: Low burst
+      Target: BurstLow
+      Condition: 
+    - Label: High burst
+      Target: BurstHigh
+      Condition: 
+    - Label: Back
+      Target: particles-menu
+      Condition: 
+  - Id: beacon-menu
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: What about the beacon light?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 970, y: -190}
+    Choices:
+    - Label: Brightness
+      Target: beacon-brightness
+      Condition: 
+    - Label: Reach
+      Target: beacon-reach
+      Condition: 
+    - Label: Back
+      Target: sol-choice
+      Condition: 
+  - Id: beacon-brightness
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: Dim or bright?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1230, y: -450}
+    Choices:
+    - Label: Dim beacon
+      Target: BeaconDim
+      Condition: 
+    - Label: Bright beacon
+      Target: BeaconBright
+      Condition: 
+    - Label: Back
+      Target: beacon-menu
+      Condition: 
+  - Id: beacon-reach
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: How far should the beacon reach?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1230, y: -145}
+    Choices:
+    - Label: Short reach
+      Target: BeaconNear
+      Condition: 
+    - Label: Long reach
+      Target: BeaconFar
+      Condition: 
+    - Label: Back
+      Target: beacon-menu
+      Condition: 
+  - Id: room-menu
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: What about the overhead light?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 970, y: 500}
+    Choices:
+    - Label: Brightness
+      Target: room-brightness
+      Condition: 
+    - Label: Warmth
+      Target: room-warmth
+      Condition: 
+    - Label: Back
+      Target: sol-choice
+      Condition: 
+  - Id: room-brightness
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: Dim or bright?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1230, y: 150}
+    Choices:
+    - Label: Dim room
+      Target: RoomDim
+      Condition: 
+    - Label: Bright room
+      Target: RoomBright
+      Condition: 
+    - Label: Back
+      Target: room-menu
+      Condition: 
+  - Id: room-warmth
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: Cool or warm?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1230, y: 450}
+    Choices:
+    - Label: Cool light
+      Target: RoomCool
+      Condition: 
+    - Label: Warm light
+      Target: RoomWarm
+      Condition: 
+    - Label: Back
+      Target: room-menu
+      Condition: 
+  - Id: glow-menu
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: Should the station trim glow?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 970, y: 1050}
+    Choices:
+    - Label: Glow on
+      Target: GlowOn
+      Condition: 
+    - Label: Glow off
+      Target: GlowOff
+      Condition: 
+    - Label: Back
+      Target: sol-choice
+      Condition: 
+  - Id: props-menu
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: Which prop should I light?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 970, y: 1390}
+    Choices:
+    - Label: Sun beacon
+      Target: MarkSun
+      Condition: 
+    - Label: Moon beacon
+      Target: MarkMoon
+      Condition: 
+    - Label: Back
+      Target: sol-choice
+      Condition: 
+  - Id: BurstSmall
+    Scene: main
+    Op: 18
+    Next: BurstSmall-reply
+    Target: 
+    Else: 
+    Text: BurstSmall
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: -1050}
+    Choices: []
+  - Id: BurstSmall-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: Eight sparks. Some of us are trying to be discreet.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: -1050}
+    Choices: []
+  - Id: BurstLarge
+    Scene: main
+    Op: 18
+    Next: BurstLarge-reply
+    Target: 
+    Else: 
+    Text: BurstLarge
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: -915}
+    Choices: []
+  - Id: BurstLarge-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: Forty sparks. Nobody will be looking at the pen.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: -915}
+    Choices: []
+  - Id: BurstLow
+    Scene: main
+    Op: 18
+    Next: BurstLow-reply
+    Target: 
+    Else: 
+    Text: BurstLow
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: -780}
+    Choices: []
+  - Id: BurstLow-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: I'll keep the sparks down by the floor.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: -780}
+    Choices: []
+  - Id: BurstHigh
+    Scene: main
+    Op: 18
+    Next: BurstHigh-reply
+    Target: 
+    Else: 
+    Text: BurstHigh
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: -645}
+    Choices: []
+  - Id: BurstHigh-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: I'll send the sparks above the desk.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: -645}
+    Choices: []
+  - Id: BeaconDim
+    Scene: main
+    Op: 18
+    Next: BeaconDim-reply
+    Target: 
+    Else: 
+    Text: BeaconDim
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: -510}
+    Choices: []
+  - Id: BeaconDim-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: Beacon down. I can still hear a clicky pen from here.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: -510}
+    Choices: []
+  - Id: BeaconBright
+    Scene: main
+    Op: 18
+    Next: BeaconBright-reply
+    Target: 
+    Else: 
+    Text: BeaconBright
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: -375}
+    Choices: []
+  - Id: BeaconBright-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: Beacon up. Bex can see exactly which pen I'm holding.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: -375}
+    Choices: []
+  - Id: BeaconNear
+    Scene: main
+    Op: 18
+    Next: BeaconNear-reply
+    Target: 
+    Else: 
+    Text: BeaconNear
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: -240}
+    Choices: []
+  - Id: BeaconNear-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: That light only needs to cover this corner.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: -240}
+    Choices: []
+  - Id: BeaconFar
+    Scene: main
+    Op: 18
+    Next: BeaconFar-reply
+    Target: 
+    Else: 
+    Text: BeaconFar
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: -105}
+    Choices: []
+  - Id: BeaconFar-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: Now the light reaches across the floor. There goes my shortcut.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: -105}
+    Choices: []
+  - Id: RoomDim
+    Scene: main
+    Op: 18
+    Next: RoomDim-reply
+    Target: 
+    Else: 
+    Text: RoomDim
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: 30}
+    Choices: []
+  - Id: RoomDim-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: Lights down. Time to put the pen back.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: 30}
+    Choices: []
+  - Id: RoomBright
+    Scene: main
+    Op: 18
+    Next: RoomBright-reply
+    Target: 
+    Else: 
+    Text: RoomBright
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: 165}
+    Choices: []
+  - Id: RoomBright-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: Lights up. Fine, you can see whose pen it is.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: 165}
+    Choices: []
+  - Id: RoomCool
+    Scene: main
+    Op: 18
+    Next: RoomCool-reply
+    Target: 
+    Else: 
+    Text: RoomCool
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: 300}
+    Choices: []
+  - Id: RoomCool-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: My blue pen finally looks the part.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: 300}
+    Choices: []
+  - Id: RoomWarm
+    Scene: main
+    Op: 18
+    Next: RoomWarm-reply
+    Target: 
+    Else: 
+    Text: RoomWarm
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: 435}
+    Choices: []
+  - Id: RoomWarm-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: This borrowed pen looks almost respectable.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: 435}
+    Choices: []
+  - Id: FireBurst
+    Scene: main
+    Op: 18
+    Next: FireBurst-reply
+    Target: 
+    Else: 
+    Text: FireBurst
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: 610}
+    Choices: []
+  - Id: FireBurst-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: There go the sparks. This is the part where you look away from my pockets.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: 610}
+    Choices: []
+  - Id: GlowOn
+    Scene: main
+    Op: 18
+    Next: GlowOn-reply
+    Target: 
+    Else: 
+    Text: GlowOn
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: 945}
+    Choices: []
+  - Id: GlowOn-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: The trim's glowing. Now everyone can see the pen I borrowed.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: 945}
+    Choices: []
+  - Id: GlowOff
+    Scene: main
+    Op: 18
+    Next: GlowOff-reply
+    Target: 
+    Else: 
+    Text: GlowOff
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: 1090}
+    Choices: []
+  - Id: GlowOff-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: The glow's off. The pen is back on the desk. Probably.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: 1090}
+    Choices: []
+  - Id: MarkSun
+    Scene: main
+    Op: 18
+    Next: MarkSun-reply
+    Target: 
+    Else: 
+    Text: MarkSun
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: 1390}
+    Choices: []
+  - Id: MarkSun-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: Sun's on. Fine, I'll put her pen back where she can see it.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: 1390}
+    Choices: []
+  - Id: MarkMoon
+    Scene: main
+    Op: 18
+    Next: MarkMoon-reply
+    Target: 
+    Else: 
+    Text: MarkMoon
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1510, y: 1535}
+    Choices: []
+  - Id: MarkMoon-reply
+    Scene: main
+    Op: 6
+    Next: sol-choice
+    Target: 
+    Else: 
+    Text: Moon's on. Now's a good time to slip the pen back onto her desk.
+    Speaker: Lock
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1770, y: 1535}
+    Choices: []
+  Variables: []
+  PersistentCheckpoints: 0
+  AutoStart: 0

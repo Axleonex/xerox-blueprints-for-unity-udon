@@ -1,0 +1,428 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 489a770598fa17a83b625bb5f7ccb3ad, type: 3}
+  m_Name: Tero_StoryPack
+  m_EditorClassIdentifier: 
+  StoryId: 76b9589dbf33465f87c03cdf187d0761
+  Entry: mira-start
+  Nodes:
+  - Id: mira-start
+    Scene: main
+    Op: 0
+    Next: mira-intro
+    Target: 
+    Else: 
+    Text: 
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 0, y: 30}
+    Choices: []
+  - Id: mira-intro
+    Scene: main
+    Op: 6
+    Next: tero-shelf
+    Target: 
+    Else: 
+    Text: I collect candles. When I come home from a trip, I bring back something
+      that smells like the place.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 210, y: 30}
+    Choices: []
+  - Id: tero-shelf
+    Scene: main
+    Op: 6
+    Next: mira-choice
+    Target: 
+    Else: 
+    Text: My two favorites are a birthday candle and a blue one from a rainy weekend.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 440, y: 30}
+    Choices: []
+  - Id: mira-choice
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: Which candle do you want to hear about?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 680, y: 30}
+    Choices:
+    - Label: The birthday candle
+      Target: tero-set-birthday
+      Condition: 
+    - Label: The blue candle
+      Target: tero-set-blue
+      Condition: 
+  - Id: mira-river
+    Scene: main
+    Op: 6
+    Next: tero-birthday-2
+    Target: 
+    Else: 
+    Text: My sister stuck it in a pancake and sang before I was fully awake. It's
+      still got syrup on the bottom.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 950, y: -85}
+    Choices: []
+  - Id: mira-lantern
+    Scene: main
+    Op: 6
+    Next: tero-blue-2
+    Target: 
+    Else: 
+    Text: It smells like cedar. I light it when it rains, and for a second I'm back
+      in that cabin.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 950, y: 180}
+    Choices: []
+  - Id: tero-follow-up
+    Scene: main
+    Op: 7
+    Next: 
+    Target: 
+    Else: 
+    Text: What else would you like to know?
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1900, y: 30}
+    Choices:
+    - Label: Where do you keep it?
+      Target: tero-remember-candle
+      Condition: 
+    - Label: Ask about the other candle
+      Target: mira-choice
+      Condition: 
+    - Label: Say goodbye
+      Target: mira-end
+      Condition: 
+  - Id: tero-remember-candle
+    Scene: main
+    Op: 8
+    Next: tero-birthday-shelf
+    Target: 
+    Else: tero-blue-shelf
+    Text: 
+    Speaker: 
+    Condition: askedAboutBirthday
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 2220, y: 30}
+    Choices: []
+  - Id: tero-birthday-shelf
+    Scene: main
+    Op: 6
+    Next: tero-follow-up
+    Target: 
+    Else: 
+    Text: The birthday candle stays by the stove. I can smell pancakes without lighting
+      it.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 2510, y: -85}
+    Choices: []
+  - Id: tero-blue-shelf
+    Scene: main
+    Op: 6
+    Next: tero-follow-up
+    Target: 
+    Else: 
+    Text: The blue one sits on my windowsill. On a rainy day it feels right at home.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 2510, y: 180}
+    Choices: []
+  - Id: tero-set-birthday
+    Scene: main
+    Op: 9
+    Next: mira-river
+    Target: 
+    Else: 
+    Text: true
+    Speaker: 
+    Condition: 
+    Variable: askedAboutBirthday
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 850, y: -230}
+    Choices: []
+  - Id: tero-set-blue
+    Scene: main
+    Op: 9
+    Next: mira-lantern
+    Target: 
+    Else: 
+    Text: false
+    Speaker: 
+    Condition: 
+    Variable: askedAboutBirthday
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 850, y: 336}
+    Choices: []
+  - Id: tero-birthday-2
+    Scene: main
+    Op: 6
+    Next: tero-birthday-3
+    Target: 
+    Else: 
+    Text: The next year she put a candle in a whole stack of pancakes. She said a
+      cake would be showing off.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1180, y: -85}
+    Choices: []
+  - Id: tero-birthday-3
+    Scene: main
+    Op: 6
+    Next: tero-birthday-4
+    Target: 
+    Else: 
+    Text: I bought a candle that smelled like maple after that. It got about half
+      the story right.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1410, y: -85}
+    Choices: []
+  - Id: tero-birthday-4
+    Scene: main
+    Op: 6
+    Next: tero-follow-up
+    Target: 
+    Else: 
+    Text: Now the little candle sits by the stove. Seeing it there is enough to make
+      me laugh.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1640, y: -85}
+    Choices: []
+  - Id: tero-blue-2
+    Scene: main
+    Op: 6
+    Next: tero-blue-3
+    Target: 
+    Else: 
+    Text: I bought it on the walk back to the cabin. The shopkeeper wrapped it in
+      last week's weather report.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1180, y: 180}
+    Choices: []
+  - Id: tero-blue-3
+    Scene: main
+    Op: 6
+    Next: tero-blue-4
+    Target: 
+    Else: 
+    Text: There was a spot by the window where you could hear the rain hit the lake.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1410, y: 180}
+    Choices: []
+  - Id: tero-blue-4
+    Scene: main
+    Op: 6
+    Next: tero-follow-up
+    Target: 
+    Else: 
+    Text: I've been looking for another one ever since. I keep bringing home the
+      wrong little blue candles.
+    Speaker: Tero
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 1640, y: 180}
+    Choices: []
+  - Id: mira-end
+    Scene: main
+    Op: 17
+    Next: 
+    Target: 
+    Else: 
+    Text: 
+    Speaker: 
+    Condition: 
+    Variable: 
+    Character: 
+    Operation: set
+    Sprite: {fileID: 0}
+    Audio: {fileID: 0}
+    Number: 0
+    Volume: 1
+    Flag: 0
+    Slot: 1
+    Position: {x: 2220, y: 345}
+    Choices: []
+  Variables:
+  - Name: askedAboutBirthday
+    Scene: 
+    Default: false
+    Type: 0
+  PersistentCheckpoints: 0
+  AutoStart: 0

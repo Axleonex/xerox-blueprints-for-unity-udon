@@ -1,7 +1,7 @@
 {
   "name": "com.portalflow.xerox",
-  "version": "0.2.0-preview.72-axis626-help.103",
-  "displayName": "PortalFlow Xerox",
+  "version": "0.2.0-preview.73-standalone",
+  "displayName": "Xerox",
   "description": "Native Udon behavior contract tools and a reusable Synced Door starter sample.",
   "unity": "2022.3",
   "keywords": [
