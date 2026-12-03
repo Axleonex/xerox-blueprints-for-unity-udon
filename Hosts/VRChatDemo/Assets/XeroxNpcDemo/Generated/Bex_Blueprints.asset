@@ -275,7 +275,7 @@ MonoBehaviour:
         stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
     - fullName: Get_Variable
       uid: 54bf27a7-6418-4122-99be-7adae15eac3e
-      position: {x: 195, y: 1130}
+      position: {x: 100, y: 1230}
       nodeUIDs:
       - 
       flowUIDs: []
@@ -375,7 +375,7 @@ MonoBehaviour:
           PublicKeyToken=b77a5c561934e089|False
     - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
       uid: 1cc554bc-c77d-488c-a211-136a5396ae18
-      position: {x: 355, y: 30}
+      position: {x: 390.70755, y: 55.127506}
       nodeUIDs:
       - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
       - 
@@ -386,8 +386,8 @@ MonoBehaviour:
         stringValue: 
       - unityObjectValue: {fileID: 0}
         stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|I
-          leave sticky notes for my friends. Want to hear how I use them, or which
-          kinds I keep?
+          leave sticky notes for my friends. Its like creating a treasure map without
+          the treasure.
     - fullName: Event_Interact
       uid: c63b530c-892d-4e10-9852-a47324ba855c
       position: {x: 30, y: 30}
@@ -482,7 +482,7 @@ MonoBehaviour:
           PublicKeyToken=b77a5c561934e089|False
     - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
       uid: fc091966-50ba-4bfd-9e94-038cf6a0f5ff
-      position: {x: 435, y: 740}
+      position: {x: 416.26086, y: 711.0348}
       nodeUIDs:
       - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
       - 
@@ -497,7 +497,7 @@ MonoBehaviour:
           "There's tea in the cupboard."
     - fullName: Event_Custom
       uid: 6d8a7057-fc3c-4a07-a4cf-d4c1b25c50a1
-      position: {x: 30, y: 740}
+      position: {x: -77, y: 738}
       nodeUIDs:
       - 
       - 
@@ -555,7 +555,7 @@ MonoBehaviour:
           PublicKeyToken=b77a5c561934e089|False
     - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
       uid: e42d0b90-ff82-48d6-ae62-269f4354d016
-      position: {x: 435, y: 1070}
+      position: {x: 342.70007, y: 1016.1501}
       nodeUIDs:
       - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
       - 
@@ -565,9 +565,9 @@ MonoBehaviour:
       - unityObjectValue: {fileID: 0}
         stringValue: 
       - unityObjectValue: {fileID: 0}
-        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Yellow
-          squares are for little reminders. They're the first thing I see when I
-          open my notebook.
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Why
+          I hide sticky notes, its all the thrill of discovery without the satisfaction
+          of treasure!
     - fullName: Event_Custom
       uid: 81574b6b-998a-4ccf-90aa-d105aad9e4ab
       position: {x: 30, y: 1070}
@@ -637,8 +637,8 @@ MonoBehaviour:
         stringValue: 
       - unityObjectValue: {fileID: 0}
         stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|I
-          keep a few clear notes for maps. I can mark where to meet without covering
-          up the street names.
+          keep a few clear notes for maps. I've drawn dnd maps on them, and people
+          read them like cryptic messages.
     - fullName: Branch
       uid: 158b6c88-1a15-4e44-a5f4-47c0ad9bff42
       position: {x: 640, y: 2895}
@@ -707,8 +707,8 @@ MonoBehaviour:
         stringValue: 
       - unityObjectValue: {fileID: 0}
         stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|The
-          pink ones are for surprises. A heart-shaped one goes under a mug when I
-          make someone tea.
+          pink ones are for surprises. A heart-shaped one goes under a mug if they're
+          having a bad day.
     - fullName: Branch
       uid: de038a49-3fca-4048-a4ec-e98a5e8673ce
       position: {x: 640, y: 2700}
@@ -777,8 +777,7 @@ MonoBehaviour:
         stringValue: 
       - unityObjectValue: {fileID: 0}
         stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|I
-          use skinny blue tabs for recipes. One sticks out of the cookie page so
-          far it looks like a bookmark.
+          use red sticky notes to give people bad news. Such as "your shoes are untied."
     - fullName: Branch
       uid: 72aab8f7-a2b0-4e20-af2e-c247d355865e
       position: {x: 640, y: 2505}
@@ -846,8 +845,9 @@ MonoBehaviour:
       - unityObjectValue: {fileID: 0}
         stringValue: 
       - unityObjectValue: {fileID: 0}
-        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|If
-          they write back, I save their note in the drawer with my spare colors.
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|My
+          coworkers say I litter a lot, but paper is biodegradable, which means its
+          good for the earth.
     - fullName: Branch
       uid: e6236c98-b5a3-4c44-8055-741370fc9f4e
       position: {x: 640, y: 2115}
@@ -905,7 +905,7 @@ MonoBehaviour:
           PublicKeyToken=b77a5c561934e089|False
     - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
       uid: e8e7bbce-274b-4b5a-a7cb-324beb576a22
-      position: {x: 850, y: 1920}
+      position: {x: 865.6523, y: 1926.9565}
       nodeUIDs:
       - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
       - 
@@ -975,7 +975,7 @@ MonoBehaviour:
           PublicKeyToken=b77a5c561934e089|False
     - fullName: UnityEngineUIText.__set_text__SystemString__SystemVoid
       uid: 854aa918-1854-4474-9c10-db3f89135f9c
-      position: {x: 850, y: 1725}
+      position: {x: 843.3876, y: 1719.71}
       nodeUIDs:
       - 6d7fe6f4-7a34-4af4-a087-f36b78df7c8c|0
       - 
@@ -985,12 +985,11 @@ MonoBehaviour:
       - unityObjectValue: {fileID: 0}
         stringValue: 
       - unityObjectValue: {fileID: 0}
-        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|I
-          found one in my own pocket once. It said, "You remembered everyone else.
-          Eat lunch."
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Sometimes
+          I'm so good at hiding notes, that I can't find them either.
     - fullName: Branch
       uid: 7e1a96c3-dfcc-4620-8f23-3737b6895cec
-      position: {x: 640, y: 1725}
+      position: {x: 557.84, y: 1697.13}
       nodeUIDs:
       - b13bc99b-2aa1-4ce9-adc3-d032d4c305b0|0
       flowUIDs:

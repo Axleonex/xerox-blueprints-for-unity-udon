@@ -2,6 +2,8 @@
   "name": "Xerox.Story.Editor",
   "rootNamespace": "PortalFlow.Xerox.Story.Editor",
   "references": [
+    "PortalFlow.Xerox.Editor",
+    "PortalFlow.Xerox.VRChat.Editor",
     "Xerox.Story.Runtime",
     "UdonSharp.Runtime",
     "UdonSharp.Editor",

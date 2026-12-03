@@ -24,7 +24,9 @@ public static class BuildNpcDemo
 {
     public const string Root = "Assets/XeroxNpcDemo";
     public const string Content = Root + "/Generated";
+    public const string WorkflowScreenshots = Root + "/WorkflowScreenshots";
     public const string ScenePath = Content + "/ThreeWaysToTalk.unity";
+    public const string WorkflowPagesGraph = Content + "/WorkflowPages.asset";
     public const string BexGraph = Content + "/Bex_Blueprints.asset";
     public const string LockGraph = Content + "/Lock_Hybrid.asset";
     public const string ParticleGraph = Content + "/ParticleControls.asset";
@@ -32,11 +34,14 @@ public static class BuildNpcDemo
     public const string RoomLightGraph = Content + "/RoomLightControls.asset";
     public const string ShaderGlowGraph = Content + "/ShaderGlowControls.asset";
     public const string ReactionGraph = Content + "/RoomReactions.asset";
+    public const string StandardJumpGraph = Content + "/StandardJump.asset";
     public const string EffectsRoot = "Effects controls";
     private const float StationSpacing = 3.9f;
     private const string XeroxIntroduction = "Xerox introduction";
     private const string XeroxUdonIntroduction = "Xerox is a free Unity tool that brings Blueprint-style workflows to the VRChat Udon SDK. Connect player actions to lights, particles, and other world effects.";
     private const string XeroxGitHubGuide = "GitHub guide  https://github.com/Axleonex/xerox";
+    private const string IntroductionTryIt = "Talk to Bex, Tero, and Lock to try three ways to build dialogue. Try the wall controls to see how Lock reacts.";
+    private const string EffectsInstruction = "Try these controls to change the room and see how Lock reacts.";
 
     private static readonly Color Indigo = new Color(.36f, .43f, .88f);
     private static readonly Color Teal = new Color(.11f, .63f, .57f);
@@ -64,7 +69,7 @@ public static class BuildNpcDemo
 
             var bex = Station("Bex", "XEROX BLUEPRINTS", "A dialogue box built in Udon", "h", -StationSpacing, Teal);
             var tero = Station("Tero", "STORY PACK", "Branching conversation", "a", 0f, Indigo);
-            var lockStation = Station("Lock", "HYBRID", "Story choices change the room", "p", StationSpacing, Amber);
+            var lockStation = Station("Lock", "HYBRID", "A conversation and room reactions", "p", StationSpacing, Amber);
 
             var teroStory = MakeTero();
             var teroPlayer = PlaceStory(teroStory, tero.transform, Indigo);
@@ -87,10 +92,6 @@ public static class BuildNpcDemo
             AddEffects(lockStation.transform);
             AddRoomReactions(tero.transform, bex.transform, lockStation.transform);
             var lockBehaviour = BuildHybrid(lockStation, lockBacking, sun, moon, GameObject.Find(EffectsRoot).transform);
-            UdonSharpEditorUtility.CopyUdonToProxy(lockPlayer);
-            lockPlayer.SignalTarget = lockBehaviour;
-            EditorUtility.SetDirty(lockPlayer);
-            UdonSharpEditorUtility.CopyProxyToUdon(lockPlayer);
             CreateTalkButton(lockStation.transform, Amber, lockBehaviour, "OpenDialogue");
             ExplainComparison(tero.transform, bex.transform, lockStation.transform);
 
@@ -118,6 +119,7 @@ public static class BuildNpcDemo
         var description = descriptorObject.AddComponent<VRCSceneDescriptor>();
         var pipeline = descriptorObject.GetComponent<PipelineManager>() ?? descriptorObject.AddComponent<PipelineManager>();
         Require(string.IsNullOrEmpty(pipeline.blueprintId), "A new local world must have a blank blueprint ID.");
+        AddStandardJump(descriptorObject);
 
         var spawn = new GameObject("Spawn").transform;
         spawn.position = new Vector3(0, .15f, -4.3f);
@@ -138,6 +140,18 @@ public static class BuildNpcDemo
         key.intensity = .92f;
         key.color = new Color(1f, .95f, .87f);
         key.transform.rotation = Quaternion.Euler(44, -24, 0);
+    }
+
+    public static void AddStandardJump(GameObject world)
+    {
+        var graph = new StockGraph();
+        var player = graph.Add("VRCSDKBaseNetworking.__get_LocalPlayer__VRCSDKBaseVRCPlayerApi", 30, 180,
+            Array.Empty<string>(), Array.Empty<string>());
+        var jump = graph.Add("VRCSDKBaseVRCPlayerApi.__SetJumpImpulse__SystemSingle__SystemVoid", 345, 30,
+            new[] {Wire(player), ""}, new[] {""}, Value<VRC.SDKBase.VRCPlayerApi>(null), Value(3f));
+        graph.Add("Event_Start", 30, 30, Array.Empty<string>(), new[] {jump.uid});
+        var behaviour = graph.Save(StandardJumpGraph, world, "");
+        behaviour.SyncMethod = VRC.SDKBase.Networking.SyncType.None;
     }
 
     private static GameObject Station(string title, string badge, string description, string model, float x, Color tint)
@@ -251,20 +265,20 @@ public static class BuildNpcDemo
         return extra;
     }
 
-    private static readonly (string Event, string Reply, string Slider, float Value)[] LockPresets =
+    private static readonly (string Event, string Slider, float Value)[] LockPresets =
     {
-        ("BurstSmall", "Eight sparks. Some of us are trying to be discreet.", "Particles/Particles per burst", 8f),
-        ("BurstLarge", "Forty sparks. Nobody will be looking at the pen.", "Particles/Particles per burst", 40f),
-        ("BurstLow", "I'll keep the sparks down by the floor.", "Particles/Burst height", .55f),
-        ("BurstHigh", "I'll send the sparks above the desk.", "Particles/Burst height", 1.45f),
-        ("BeaconDim", "Beacon down. I can still hear a clicky pen from here.", "Beacon light/Beacon brightness", .65f),
-        ("BeaconBright", "Beacon up. Bex can see exactly which pen I'm holding.", "Beacon light/Beacon brightness", 3.5f),
-        ("BeaconNear", "That light only needs to cover this corner.", "Beacon light/Beacon reach", 1.5f),
-        ("BeaconFar", "Now the light reaches across the floor. There goes my shortcut.", "Beacon light/Beacon reach", 4.5f),
-        ("RoomDim", "Lights down. Time to put the pen back.", "Whole room/Room brightness", .35f),
-        ("RoomBright", "Lights up. Fine, you can see whose pen it is.", "Whole room/Room brightness", 1.3f),
-        ("RoomCool", "My blue pen finally looks the part.", "Whole room/Room warmth", .15f),
-        ("RoomWarm", "This borrowed pen looks almost respectable.", "Whole room/Room warmth", .85f)
+        ("BurstSmall", "Particles/Particles per burst", 8f),
+        ("BurstLarge", "Particles/Particles per burst", 40f),
+        ("BurstLow", "Particles/Burst height", .55f),
+        ("BurstHigh", "Particles/Burst height", 1.45f),
+        ("BeaconDim", "Beacon light/Beacon brightness", .65f),
+        ("BeaconBright", "Beacon light/Beacon brightness", 3.5f),
+        ("BeaconNear", "Beacon light/Beacon reach", 1.5f),
+        ("BeaconFar", "Beacon light/Beacon reach", 4.5f),
+        ("RoomDim", "Whole room/Room brightness", .35f),
+        ("RoomBright", "Whole room/Room brightness", 1.3f),
+        ("RoomCool", "Whole room/Room warmth", .15f),
+        ("RoomWarm", "Whole room/Room warmth", .85f)
     };
 
     private static StoryAsset MakeLock()
@@ -272,44 +286,22 @@ public static class BuildNpcDemo
         const string menu = "sol-choice";
         var start = Node("sol-start", StoryOp.Start, 0, 40);
         var intro = DemoLine("sol-intro", "Lock", "I steal pens. My favorites are the clicky ones people set down in the middle of a sentence.", "lock-pen", 215, 40);
-        var pen = DemoLine("lock-pen", "Lock", "Pick something to change. I'd write it down, but Bex is watching my hands.", menu, 465, 40);
+        var pen = DemoLine("lock-pen", "Lock", "There was one with a duck on the clip. I returned it, but I still think about that duck.", menu, 465, 40);
         start.Next = intro.Id;
-        var nodes = new List<StoryNode> {start, intro, pen, Node("sol-end", StoryOp.End, 970, 1710)};
-        AddDemoMenu(nodes, menu, "What should I change?", 705, 40, ("Particles", "particles-menu"),
-            ("Beacon light", "beacon-menu"), ("Room light", "room-menu"), ("Shader glow", "glow-menu"),
-            ("Sun / moon props", "props-menu"), ("Finish", "sol-end"));
-        AddDemoMenu(nodes, "particles-menu", "How should the sparks look?", 970, -780, ("Burst size", "count-menu"),
-            ("Burst height", "height-menu"), ("Play burst", "FireBurst"), ("Back", menu));
-        AddDemoMenu(nodes, "count-menu", "How many sparks per burst?", 1230, -1040, ("Small burst (8)", "BurstSmall"),
-            ("Large burst (40)", "BurstLarge"), ("Back", "particles-menu"));
-        AddDemoMenu(nodes, "height-menu", "How high should they start?", 1230, -730, ("Low burst", "BurstLow"),
-            ("High burst", "BurstHigh"), ("Back", "particles-menu"));
-        AddDemoMenu(nodes, "beacon-menu", "What about the beacon light?", 970, -190, ("Brightness", "beacon-brightness"),
-            ("Reach", "beacon-reach"), ("Back", menu));
-        AddDemoMenu(nodes, "beacon-brightness", "Dim or bright?", 1230, -450, ("Dim beacon", "BeaconDim"),
-            ("Bright beacon", "BeaconBright"), ("Back", "beacon-menu"));
-        AddDemoMenu(nodes, "beacon-reach", "How far should the beacon reach?", 1230, -145, ("Short reach", "BeaconNear"),
-            ("Long reach", "BeaconFar"), ("Back", "beacon-menu"));
-        AddDemoMenu(nodes, "room-menu", "What about the overhead light?", 970, 500, ("Brightness", "room-brightness"),
-            ("Warmth", "room-warmth"), ("Back", menu));
-        AddDemoMenu(nodes, "room-brightness", "Dim or bright?", 1230, 150, ("Dim room", "RoomDim"),
-            ("Bright room", "RoomBright"), ("Back", "room-menu"));
-        AddDemoMenu(nodes, "room-warmth", "Cool or warm?", 1230, 450, ("Cool light", "RoomCool"),
-            ("Warm light", "RoomWarm"), ("Back", "room-menu"));
-        AddDemoMenu(nodes, "glow-menu", "Should the station trim glow?", 970, 1050, ("Glow on", "GlowOn"),
-            ("Glow off", "GlowOff"), ("Back", menu));
-        AddDemoMenu(nodes, "props-menu", "Which prop should I light?", 970, 1390, ("Sun beacon", "MarkSun"),
-            ("Moon beacon", "MarkMoon"), ("Back", menu));
-        for (int i = 0; i < LockPresets.Length; i++)
+        var nodes = new List<StoryNode>
         {
-            var preset = LockPresets[i];
-            AddLockAction(nodes, preset.Event, preset.Reply, menu, -1050 + 135 * i);
-        }
-        AddLockAction(nodes, "FireBurst", "There go the sparks. This is the part where you look away from my pockets.", menu, 610);
-        AddLockAction(nodes, "GlowOn", "The trim's glowing. Now everyone can see the pen I borrowed.", menu, 945);
-        AddLockAction(nodes, "GlowOff", "The glow's off. The pen is back on the desk. Probably.", menu, 1090);
-        AddLockAction(nodes, "MarkSun", "Sun's on. Fine, I'll put her pen back where she can see it.", menu, 1390);
-        AddLockAction(nodes, "MarkMoon", "Moon's on. Now's a good time to slip the pen back onto her desk.", menu, 1535);
+            start, intro, pen,
+            DemoLine("lock-favorites", "Lock", "Clicky ones. A cap just gives me one more thing to lose.", "lock-favorites-2", 970, -220),
+            DemoLine("lock-favorites-2", "Lock", "Blue ink if I have a choice. The purple ones usually belong to somebody who counts them.", menu, 1230, -220),
+            DemoLine("lock-returns", "Lock", "If it has a name on it, I put it back before lunch.", "lock-returns-2", 970, 40),
+            DemoLine("lock-returns-2", "Lock", "If it doesn't, I still put it back. I just give it a slightly longer tour.", menu, 1230, 40),
+            DemoLine("lock-writing", "Lock", "Lists, mostly. The first item is always 'find a pen.'", "lock-writing-2", 970, 300),
+            DemoLine("lock-writing-2", "Lock", "The second is 'return the last one.' I like to leave myself room for improvement.", menu, 1230, 300),
+            Node("sol-end", StoryOp.End, 970, 560)
+        };
+        AddDemoMenu(nodes, menu, "What do you want to know?", 705, 40,
+            ("Which pens do you like?", "lock-favorites"), ("Do you give them back?", "lock-returns"),
+            ("What do you write?", "lock-writing"), ("Goodbye", "sol-end"));
         return SaveStory("Lock_HybridStory", nodes.ToArray());
     }
 
@@ -327,14 +319,6 @@ public static class BuildNpcDemo
         var menu = Node(id, StoryOp.Choice, x, y, prompt);
         foreach (var (label, target) in choices) menu.Choices.Add(new StoryChoice {Label = label, Target = target});
         nodes.Add(menu);
-    }
-
-    private static void AddLockAction(List<StoryNode> nodes, string signal, string reply, string back, int y)
-    {
-        var action = Node(signal, StoryOp.Signal, 1510, y, signal);
-        action.Next = signal + "-reply";
-        nodes.Add(action);
-        nodes.Add(DemoLine(action.Next, "Lock", reply, back, 1770, y));
     }
 
     private static StoryNode Node(string id, StoryOp op, float x, float y, string text = "") =>
@@ -366,7 +350,7 @@ public static class BuildNpcDemo
     {
         var prefab = StoryPrefabBaker.Bake(story, Content + "/" + story.name + ".prefab");
         var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, station);
-        // The scene owns the styled UI and Lock's cross-object signal target.
+        // The scene owns the styled dialogue UI.
         PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.OutermostRoot, InteractionMode.AutomatedAction);
         instance.name = "Story Player";
         instance.transform.localPosition = new Vector3(.70f, 1.18f, -.32f);
@@ -550,7 +534,7 @@ public static class BuildNpcDemo
         var panel = canvas.transform;
         Panel(panel, "Backdrop", Vector2.zero, size, Ink);
         TextAt(panel, "Title", "EFFECTS CONTROLS", new Vector2(0, 320), new Vector2(1390, 94), 75, TextAnchor.MiddleLeft, Paper, true);
-        TextAt(panel, "Instruction", "Adjust the effects near Lock or change the light across the room.", new Vector2(0, 237),
+        TextAt(panel, "Instruction", EffectsInstruction, new Vector2(0, 237),
             new Vector2(1390, 55), 39, TextAnchor.MiddleLeft, Muted);
 
         var particleCard = EffectCard(panel, "Particles", -481, Amber);
@@ -805,6 +789,7 @@ public static class BuildNpcDemo
                 TextAnchor.MiddleLeft, Teal, true);
         else
             guide.GetComponent<Text>().text = XeroxGitHubGuide;
+        card.Find("Try it description").GetComponent<Text>().text = IntroductionTryIt;
         return card;
     }
 
@@ -828,8 +813,7 @@ public static class BuildNpcDemo
             new Vector2(0, -84), new Vector2(1072, 126), 35, TextAnchor.UpperLeft, Paper);
         TextAt(card, "Try it heading", "Try it here", new Vector2(0, -190), new Vector2(1072, 48), 35,
             TextAnchor.MiddleLeft, Paper, true);
-        TextAt(card, "Try it description",
-            "Talk to Bex for stock Udon dialogue, Tero for Story Pack, and Lock to change the room with dialogue choices.",
+        TextAt(card, "Try it description", IntroductionTryIt,
             new Vector2(0, -266), new Vector2(1072, 92), 33, TextAnchor.UpperLeft, Muted);
         return card;
     }
@@ -1239,7 +1223,9 @@ public static class BuildNpcDemo
         var teroStory = AssetDatabase.LoadAssetAtPath<StoryAsset>(Content + "/Tero_StoryPack.asset");
         var lockStory = AssetDatabase.LoadAssetAtPath<StoryAsset>(Content + "/Lock_HybridStory.asset");
         Require(tero.transform.Find("Story Player").GetComponent<StoryPlayer>() != null &&
-            tero.GetComponentsInChildren<UdonBehaviour>(true).All(udon => !(udon.programSource is UdonGraphProgramAsset)) &&
+            tero.GetComponentsInChildren<UdonBehaviour>(true).All(udon => !(udon.programSource is UdonGraphProgramAsset) ||
+                udon.transform.IsChildOf(tero.transform.Find("Station title")) &&
+                AssetDatabase.GetAssetPath(udon.programSource) == WorkflowPagesGraph) &&
             teroStory.Nodes.All(node => node.Op != StoryOp.Signal), "Tero should only use Story Pack nodes.");
         var teroPlayer = tero.GetComponentInChildren<StoryPlayer>(true);
         Require(tero.transform.Find("Station title/Plate/Speaker").GetComponent<Text>().text == "Tero" &&
@@ -1251,13 +1237,11 @@ public static class BuildNpcDemo
             bexGraph.graphData.nodes.Any(node => node.fullName == "Branch"), "Bex should only use stock Udon Graph.");
         var lockPlayer = lockStation.GetComponentInChildren<StoryPlayer>(true);
         var lockGraph = lockStation.GetComponent<UdonBehaviour>();
-        Require(lockPlayer.SignalTarget == lockGraph &&
-            lockStory.Nodes.Count(node => node.Op == StoryOp.Signal) == LockPresets.Length + 5,
-            "Lock needs every room action wired to the stock graph.");
-        var lockEvents = ((UdonGraphProgramAsset)lockGraph.programSource).graphData.nodes
-            .Where(node => node.fullName == "Event_Custom").Select(node => (string)node.nodeValues[0].Deserialize()).ToHashSet();
-        Require(lockStory.Nodes.Where(node => node.Op == StoryOp.Signal).All(node => lockEvents.Contains(node.Text)),
-            "A Lock story signal has no stock Udon event.");
+        Require(lockPlayer.SignalTarget == null && lockStory.Nodes.All(node => node.Op != StoryOp.Signal),
+            "Lock's dialogue must stay independent of the room controls.");
+        Require(((UdonGraphProgramAsset)lockGraph.programSource).graphData.nodes.Any(node =>
+            node.fullName == "Event_Custom" && (string)node.nodeValues[0].Deserialize() == "OpenDialogue"),
+            "Lock needs the stock Talk event to open his Story Pack dialogue.");
         Require(tero.transform.Find("Room reaction") == null && bex.transform.Find("Room reaction") == null &&
             bex.transform.Find("Desk lamp") == null && lockStation.transform.Find("Room reaction/Card/Caption") != null,
             "Tero and Bex must stay dialogue-only. Lock must receive the room captions.");
@@ -1486,8 +1470,8 @@ public static class BuildNpcDemo
             foreach (string name in new[] {"Bex", "Tero", "Lock"})
             {
                 var plate = GameObject.Find(name).transform.Find("Station title/Plate");
-                var heading = plate.Find("About").GetComponent<Text>();
-                var details = plate.Find("Workflow explanation").GetComponent<Text>();
+                var heading = plate.Find("Page 1/Heading").GetComponent<Text>();
+                var details = plate.Find("Page 1/Explanation").GetComponent<Text>();
                 Require(details.gameObject.activeInHierarchy && !details.raycastTarget &&
                     heading.preferredWidth <= heading.rectTransform.rect.width &&
                     details.preferredHeight <= details.rectTransform.rect.height,
@@ -1588,39 +1572,267 @@ public static class BuildNpcDemo
         bex.position = new Vector3(-StationSpacing, bex.position.y, bex.position.z);
         tero.position = new Vector3(0f, tero.position.y, tero.position.z);
         ConfigureXeroxIntroduction();
-        SetWorkflowPlacard(tero, "Easier to revise branching dialogue",
-            "One follow-up remembers your candle choice. Edit the question and both replies in the story graph. Story Pack shows the choices.");
-        SetWorkflowPlacard(bex, "Direct control over a small dialogue UI",
-            "Stock Udon shows how each button picks a page and when Continue appears. Edit button behavior and page flow in one graph.");
-        SetWorkflowPlacard(lockStation, "Reuse world controls from dialogue",
-            "Story choices call the same Udon effects as the wall panel. Edit the conversation or tune the effects in the graph that owns them.");
-        ((RectTransform)lockStation.Find("Room reaction")).anchoredPosition3D = new Vector3(0, 3.44f, .55f);
+        ConfigureWorkflowScreenshots(tero, bex, lockStation);
         GameObject.Find(EffectsRoot).transform.Find("Panel/Instruction").GetComponent<Text>().text =
-            "Lock offers presets. Use these sliders for finer control.";
+            EffectsInstruction;
     }
 
-    private static void SetWorkflowPlacard(Transform station, string benefit, string explanation)
+    private static void ConfigureWorkflowScreenshots(Transform tero, Transform bex, Transform lockStation)
+    {
+        SetWorkflowPlacard(bex, Teal,
+            ("Talk to Bex", "Press Talk, pick a sticky-note topic, then press Continue. Bex shows how a button can open a dialogue box and change the words you see.",
+                "Bex-Dialogue-View", new RectInt(164, 525, 380, 240)),
+            ("A box does one job", "Udon tells the world what to do. Xerox styles this graph. Each box is a node. Follow the white wire from the player action to the box that changes the text.",
+                "Bex-Native-Udon", new RectInt(390, 93, 895, 276)),
+            ("How Continue knows what to show", "Bex remembers a page number. When you press Continue, it checks the number, shows the matching line, then updates the number for the next click.",
+                "Bex-Continue-Graph", new RectInt(256, 255, 1157, 426)));
+        SetWorkflowPlacard(tero, Indigo,
+            ("Pick a candle", "Each button leads to a different candle story. Later, ask Tero where he keeps it. See how the reply changes when you pick the other candle.",
+                "Tero-Choice-View", new RectInt(860, 460, 637, 285)),
+            ("Write a line, then offer a choice", "Story Pack gives writers a Dialogue box for each line and a Choice box for the buttons. Draw a wire from each option to the next line players should read.",
+                "Tero-Build-Graph", new RectInt(23, 335, 741, 223)),
+            ("Let one question have two answers", "The story remembers which candle you picked. The same follow-up can lead to either reply. The box that picks a path based on that answer is called Branch.",
+                "Tero-Story-Pack", new RectInt(449, 263, 654, 323)));
+        ConfigureLockWorkflowScreenshots(lockStation);
+    }
+
+    private static void ConfigureLockWorkflowScreenshots(Transform lockStation)
+    {
+        SetWorkflowPlacard(lockStation, Amber,
+            ("Talk about pens", "Press Talk, then Continue to reach the choices. Pick a topic and Story Pack shows Lock's reply before returning to the menu.",
+                "Lock-Menu-View", new RectInt(105, 157, 1590, 458)),
+            ("Tell Lock what changed", "The wall controls send a named message when something changes. This Udon graph sets the words in Lock's reaction and shows them above him.",
+                "Lock-World-Udon", new RectInt(386, 285, 908, 291)),
+            ("Try a room reaction while you talk", "Press Play burst on the wall. Lock's comment appears above him. You can continue the same conversation when you're ready.",
+                "Lock-Sparks-View", new RectInt(1239, 178, 370, 71)));
+
+        ((RectTransform)lockStation.Find("Room reaction")).anchoredPosition3D = new Vector3(0, 4.13f, .55f);
+    }
+
+    private static void SetWorkflowPlacard(Transform station, Color tint,
+        params (string Heading, string Explanation, string Screenshot, RectInt Crop)[] content)
     {
         var sign = (RectTransform)station.Find("Station title");
-        sign.anchoredPosition3D = new Vector3(0, 2.52f, .55f);
-        sign.sizeDelta = new Vector2(840, 340);
+        sign.anchoredPosition3D = new Vector3(0, 2.85f, .55f);
+        sign.sizeDelta = new Vector2(900, 520);
         var plate = (RectTransform)sign.Find("Plate");
-        Layout(plate, 0, 0, 840, 340);
-        Layout((RectTransform)plate.Find("Accent"), -416, 0, 8, 340);
-        StyleLabel(plate.Find("Mode").GetComponent<Text>(), 12, 127, 744, 37, 25);
-        StyleLabel(plate.Find("Speaker").GetComponent<Text>(), 12, 81, 744, 61, 54);
-        var heading = plate.Find("About").GetComponent<Text>();
-        StyleLabel(heading, 12, 12, 744, 42, 33);
-        heading.text = benefit;
-        heading.color = Paper;
-        heading.fontStyle = FontStyle.Bold;
+        Layout(plate, 0, 0, 900, 520);
+        Layout((RectTransform)plate.Find("Accent"), -446, 0, 8, 520);
+        StyleLabel(plate.Find("Mode").GetComponent<Text>(), 12, 224, 800, 30, 24);
+        StyleLabel(plate.Find("Speaker").GetComponent<Text>(), 12, 179, 800, 58, 48);
+        foreach (string old in new[] {"About", "Workflow explanation", "Graph screenshot", "Page 1", "Page 2", "Page 3"})
+        {
+            var child = plate.Find(old);
+            if (child != null) UnityEngine.Object.DestroyImmediate(child.gameObject);
+        }
+        var oldTabs = sign.Find("Page tabs");
+        if (oldTabs != null) UnityEngine.Object.DestroyImmediate(oldTabs.gameObject);
 
-        var existing = plate.Find("Workflow explanation");
-        var details = existing == null
-            ? TextAt(plate, "Workflow explanation", explanation, new Vector2(12, -83), new Vector2(744, 120), 29,
-                TextAnchor.UpperLeft, Muted)
-            : existing.GetComponent<Text>();
-        details.text = explanation;
+        var pages = new GameObject[content.Length];
+        for (int index = 0; index < content.Length; index++)
+        {
+            var data = content[index];
+            var page = new GameObject($"Page {index + 1}", typeof(RectTransform));
+            Place((RectTransform)page.transform, plate, Vector2.zero, plate.sizeDelta);
+            TextAt(page.transform, "Page number", $"{index + 1} of {content.Length}", new Vector2(352, 224),
+                new Vector2(120, 30), 24, TextAnchor.MiddleRight, Muted);
+            TextAt(page.transform, "Heading", data.Heading, new Vector2(12, 132),
+                new Vector2(800, 36), 30, TextAnchor.MiddleLeft, Paper, true);
+            PlaceWorkflowScreenshot(page.transform, data.Screenshot, data.Crop);
+            TextAt(page.transform, "Explanation", data.Explanation, new Vector2(12, -154),
+                new Vector2(800, 92), 26, TextAnchor.UpperLeft, Muted);
+            page.SetActive(index == 0);
+            pages[index] = page;
+        }
+
+        var tabs = CanvasAt("Page tabs", sign, new Vector3(12, -226, -.9f), new Vector2(800, 50), 1f, true);
+        var receiver = AttachWorkflowPages(tabs.gameObject, pages);
+        string[] labels = {"Try it", "Behind the scenes", "One step further"};
+        for (int index = 0; index < labels.Length; index++)
+        {
+            var button = ButtonAt(tabs.transform, labels[index], new Vector2((index - 1) * 269, 0),
+                new Vector2(260, 48), tint, 24);
+            Bind(button, receiver, $"ShowPage{index + 1}");
+        }
+    }
+
+    private static void PlaceWorkflowScreenshot(Transform parent, string name, RectInt crop)
+    {
+        var texture = AssetDatabase.LoadAssetAtPath<Texture2D>($"{WorkflowScreenshots}/{name}.png");
+        Require(texture != null && crop.xMax <= texture.width && crop.yMax <= texture.height,
+            $"Missing or undersized walkthrough screenshot {name}.");
+        var graphic = new GameObject("Screenshot", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+        graphic.texture = texture;
+        graphic.raycastTarget = false;
+        graphic.uvRect = new Rect((float)crop.x / texture.width, (float)(texture.height - crop.yMax) / texture.height,
+            (float)crop.width / texture.width, (float)crop.height / texture.height);
+        float scale = Mathf.Min(800f / crop.width, 210f / crop.height);
+        float width = crop.width * scale;
+        Place(graphic.rectTransform, parent, new Vector2(-388 + width / 2, 5), new Vector2(width, crop.height * scale));
+    }
+
+    private static UdonBehaviour AttachWorkflowPages(GameObject target, GameObject[] pages)
+    {
+        var source = AssetDatabase.LoadAssetAtPath<UdonGraphProgramAsset>(WorkflowPagesGraph);
+        UdonBehaviour receiver;
+        if (source == null)
+        {
+            var graph = new StockGraph();
+            var wires = pages.Select((page, index) =>
+                graph.Variable("UnityEngineGameObject", $"page{index + 1}", page, 220, 320 + 135 * index)).ToArray();
+            for (int selected = 0; selected < pages.Length; selected++)
+            {
+                int y = 90 * selected;
+                var show = graph.SetActive(wires[selected], true, 1040, y);
+                foreach (int hidden in Enumerable.Range(0, pages.Length).Where(index => index != selected).Reverse())
+                    show = graph.SetActive(wires[hidden], false, 460 + hidden * 190, y, show);
+                graph.Event($"ShowPage{selected + 1}", show, 30, y);
+            }
+            receiver = graph.Save(WorkflowPagesGraph, target, "");
+        }
+        else
+        {
+            receiver = target.AddComponent<UdonBehaviour>();
+            receiver.programSource = source;
+            for (int index = 0; index < pages.Length; index++)
+                Require(receiver.publicVariables.TryAddVariable(new UdonVariable<GameObject>($"page{index + 1}", pages[index])),
+                    "Could not bind a walkthrough page.");
+            receiver.AssignProgramAndVariables(source.SerializedProgramAsset, receiver.publicVariables);
+        }
+        receiver.SyncMethod = VRC.SDKBase.Networking.SyncType.None;
+        EditorUtility.SetDirty(receiver);
+        return receiver;
+    }
+
+    public static void UpdateLockConversation()
+    {
+        var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        var station = GameObject.Find("Lock").transform;
+        var story = MakeLock();
+        RefreshSceneStory(station, story);
+        ConfigureXeroxIntroduction();
+        GameObject.Find(EffectsRoot).transform.Find("Panel/Instruction").GetComponent<Text>().text = EffectsInstruction;
+        Require(EditorSceneManager.SaveScene(scene), "Could not save Lock's conversation.");
+        AssetDatabase.SaveAssets();
+
+        var player = station.Find("Story Player").GetComponent<StoryPlayer>();
+        var choice = story.Nodes.Single(node => node.Op == StoryOp.Choice);
+        player.DialogueScroll.gameObject.SetActive(false);
+        player.DialogueScroll.verticalScrollbar.gameObject.SetActive(false);
+        player.SpeakerText.text = "";
+        player.StatusText.text = "";
+        player.AdvanceButton.gameObject.SetActive(false);
+        player.ChoicePromptText.text = choice.Text;
+        player.ChoicePromptText.gameObject.SetActive(true);
+        for (int i = 0; i < player.ChoiceButtons.Length; i++)
+        {
+            bool visible = i < choice.Choices.Count;
+            player.ChoiceButtons[i].gameObject.SetActive(visible);
+            if (visible) player.ChoiceTexts[i].text = choice.Choices[i].Label;
+        }
+
+        string path = WorkflowScreenshots + "/Lock-Menu-View.png";
+        var canvas = player.GetComponentInChildren<Canvas>(true).transform;
+        var camera = new GameObject("Temporary dialogue camera").AddComponent<Camera>();
+        try
+        {
+            camera.transform.SetPositionAndRotation(canvas.position - canvas.forward * 1.5f, canvas.rotation);
+            camera.orthographic = true;
+            camera.orthographicSize = .50f;
+            camera.aspect = 1800f / 1012f;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Ink;
+            Capture(camera, path);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(camera.gameObject);
+            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        }
+        AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+    }
+
+    public static void SaveWorkflowScreenshots(string output, bool lockOnly = false)
+    {
+        Require(Directory.Exists(output) && Path.GetPathRoot(output) == @"G:\", "Expected a physical G output directory.");
+        var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        ValidateScene();
+        var lockStation = GameObject.Find("Lock").transform;
+        if (lockOnly) ConfigureLockWorkflowScreenshots(lockStation);
+        else ConfigureWorkflowScreenshots(GameObject.Find("Tero").transform, GameObject.Find("Bex").transform, lockStation);
+        Require(EditorSceneManager.SaveScene(scene), "Could not save the three screenshot placards.");
+        EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        ValidateScene();
+        Canvas.ForceUpdateCanvases();
+
+        var camera = new GameObject("Temporary station preview camera").AddComponent<Camera>();
+        camera.orthographic = true;
+        camera.orthographicSize = 1.11f;
+        camera.aspect = 1800f / 1012f;
+        camera.clearFlags = CameraClearFlags.SolidColor;
+        camera.backgroundColor = Ink;
+        try
+        {
+            foreach (string name in new[] {"Bex", "Tero", "Lock"})
+            {
+                var sign = (RectTransform)GameObject.Find(name).transform.Find("Station title");
+                var plate = sign.Find("Plate");
+                var pages = Enumerable.Range(1, 3).Select(index => plate.Find($"Page {index}").gameObject).ToArray();
+                var tabs = sign.Find("Page tabs");
+                var receiver = tabs.GetComponent<UdonBehaviour>();
+                var speaker = plate.Find("Speaker").GetComponent<Text>();
+                Require(pages[0].activeSelf && !pages[1].activeSelf && !pages[2].activeSelf &&
+                    receiver.SyncMethod == VRC.SDKBase.Networking.SyncType.None &&
+                    speaker.preferredHeight <= speaker.rectTransform.rect.height &&
+                    tabs.GetComponent<VRCUiShape>() != null && sign.GetComponent<GraphicRaycaster>() == null,
+                    $"{name}'s first page or local page controls did not survive reopening.");
+                var program = ((UdonGraphProgramAsset)receiver.programSource).SerializedProgramAsset.RetrieveProgram();
+                var buttons = tabs.GetComponentsInChildren<Button>();
+                camera.transform.position = sign.position - sign.forward * 3.2f;
+                camera.transform.LookAt(sign.position);
+                for (int index = 0; index < pages.Length; index++)
+                {
+                    var sceneButton = buttons[index];
+                    string eventName = $"ShowPage{index + 1}";
+                    var argument = new SerializedObject(sceneButton)
+                        .FindProperty("m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument");
+                    Require(buttons.Length == pages.Length && sceneButton.onClick.GetPersistentTarget(0) == receiver &&
+                        sceneButton.onClick.GetPersistentMethodName(0) == nameof(UdonBehaviour.SendCustomEvent) &&
+                        argument?.stringValue == eventName && program.EntryPoints.HasExportedSymbol(eventName),
+                        $"{name}'s page {index + 1} button is missing its compiled event.");
+
+                    pages[index].SetActive(true);
+                    var graph = pages[index].transform.Find("Screenshot").GetComponent<RawImage>();
+                    var heading = pages[index].transform.Find("Heading").GetComponent<Text>();
+                    var explanation = pages[index].transform.Find("Explanation").GetComponent<Text>();
+                    Canvas.ForceUpdateCanvases();
+                    Require(graph.texture != null && graph.gameObject.activeInHierarchy && !graph.raycastTarget &&
+                        heading.preferredWidth <= heading.rectTransform.rect.width &&
+                        explanation.preferredHeight <= explanation.rectTransform.rect.height,
+                        $"Screenshot or explanation does not fit {name}'s saved page {index + 1}.");
+                    Capture(camera, Path.Combine(output, $"{name}-page-{index + 1}.png"));
+                    pages[index].SetActive(false);
+                }
+                pages[0].SetActive(true);
+            }
+            var lockSign = (RectTransform)GameObject.Find("Lock").transform.Find("Station title");
+            var reaction = (RectTransform)GameObject.Find("Lock").transform.Find("Room reaction");
+            var signCorners = new Vector3[4];
+            var reactionCorners = new Vector3[4];
+            lockSign.GetWorldCorners(signCorners);
+            reaction.GetWorldCorners(reactionCorners);
+            Require(reactionCorners[0].y > signCorners[1].y && reactionCorners[1].y < 4.5f,
+                "Lock's reaction caption must fit above his screenshot placard.");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(camera.gameObject);
+        }
+
+        Preview(output, GameObject.Find("Tero").GetComponentInChildren<StoryPlayer>(true),
+            GameObject.Find("Lock").GetComponentInChildren<StoryPlayer>(true),
+            GameObject.Find("Bex").transform.Find("Bex dialogue").gameObject);
+        File.Copy(ScenePath, Path.Combine(output, "ThreeWaysToTalk.unity"));
     }
 
     private static void RefreshSceneStory(Transform station, StoryAsset story)
@@ -1629,6 +1841,7 @@ public static class BuildNpcDemo
         var player = station.Find("Story Player").GetComponent<StoryPlayer>();
         UdonSharpEditorUtility.CopyUdonToProxy(player);
         WriteStoryProgram(player, StoryCompiler.Compile(story));
+        if (story.name == "Lock_HybridStory") player.SignalTarget = null;
         EditorUtility.SetDirty(player);
         UdonSharpEditorUtility.CopyProxyToUdon(player);
     }

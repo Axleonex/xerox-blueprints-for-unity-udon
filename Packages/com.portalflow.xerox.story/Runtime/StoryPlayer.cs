@@ -40,6 +40,7 @@ namespace PortalFlow.Xerox.Story
         public string CompletionEvent = "";
         [HideInInspector] public string LastSignal = "";
         [HideInInspector] public bool StartRequested;
+        [HideInInspector] public string GraphEntry = "";
         private bool dispatchingSignal;
         public string ErrorText = "The story could not continue. Please restart it.";
         public string EndText = "The end.", ReadyText = "Ready.", WaitingText = "Restoring your story data...";
@@ -97,6 +98,40 @@ namespace PortalFlow.Xerox.Story
         public void Restart()
         {
             if (dispatchingSignal || (Persistence != null && !Persistence.Restored)) return;
+            ResetAt(StartPc);
+        }
+
+        // Native Udon graphs set this entry address and send this local event.
+        public void EnterGraphNode()
+        {
+            string address = GraphEntry;
+            GraphEntry = "";
+            if (dispatchingSignal || Ids == null || string.IsNullOrEmpty(address) ||
+                (Persistence != null && !Persistence.Restored)) return;
+
+            string prefix = StoryId + "/";
+            if (!address.StartsWith(prefix)) return;
+            string nodeId = address.Substring(prefix.Length);
+            for (int target = 0; target < Ids.Length; target++)
+            {
+                if (Ids[target] != nodeId) continue;
+                if (!initialized || Phase == 0 || Phase >= 5)
+                    ResetAt(target);
+                else
+                {
+                    Generation++;
+                    stepsWithoutInput = 0;
+                    EnterTarget(target);
+                    Pc = target;
+                    Phase = 1;
+                    Run();
+                }
+                return;
+            }
+        }
+
+        private void ResetAt(int target)
+        {
             StartRequested = false;
             LastSignal = "";
             Initialize(); Generation++; Depth = 0; stepsWithoutInput = 0; ErrorCode = "";
@@ -105,7 +140,7 @@ namespace PortalFlow.Xerox.Story
             for (int i = 0; i < 3; i++) { CharacterKeys[i] = ""; CharacterExpressions[i] = ""; }
             if (Music != null) Music.Stop(); if (Sound != null) Sound.Stop();
             if (DialogueText != null) DialogueText.text = ""; if (SpeakerText != null) SpeakerText.text = "";
-            ApplyPresentation(); Pc = StartPc; Phase = 1; if (StatusText != null) StatusText.text = ReadyText;
+            ApplyPresentation(); Pc = target; Phase = 1; if (StatusText != null) StatusText.text = ReadyText;
             Run();
         }
 

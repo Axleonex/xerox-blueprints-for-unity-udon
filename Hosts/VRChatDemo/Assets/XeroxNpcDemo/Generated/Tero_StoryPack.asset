@@ -54,7 +54,7 @@ MonoBehaviour:
     Volume: 1
     Flag: 0
     Slot: 1
-    Position: {x: 210, y: 30}
+    Position: {x: 222, y: 32}
     Choices: []
   - Id: tero-shelf
     Scene: main
@@ -62,7 +62,8 @@ MonoBehaviour:
     Next: mira-choice
     Target: 
     Else: 
-    Text: My two favorites are a birthday candle and a blue one from a rainy weekend.
+    Text: My two favorites are a birthday candle and a red candles from long nights
+      writing.
     Speaker: Tero
     Condition: 
     Variable: 
@@ -99,7 +100,7 @@ MonoBehaviour:
     - Label: The birthday candle
       Target: tero-set-birthday
       Condition: 
-    - Label: The blue candle
+    - Label: The red candle
       Target: tero-set-blue
       Condition: 
   - Id: mira-river
@@ -108,8 +109,7 @@ MonoBehaviour:
     Next: tero-birthday-2
     Target: 
     Else: 
-    Text: My sister stuck it in a pancake and sang before I was fully awake. It's
-      still got syrup on the bottom.
+    Text: Long rainy nights are the best time to light a candle.
     Speaker: Tero
     Condition: 
     Variable: 
@@ -129,8 +129,7 @@ MonoBehaviour:
     Next: tero-blue-2
     Target: 
     Else: 
-    Text: It smells like cedar. I light it when it rains, and for a second I'm back
-      in that cabin.
+    Text: I always get treated with delicious stake on my birthday.
     Speaker: Tero
     Condition: 
     Variable: 
@@ -162,7 +161,7 @@ MonoBehaviour:
     Volume: 1
     Flag: 0
     Slot: 1
-    Position: {x: 1900, y: 30}
+    Position: {x: 1944, y: 8}
     Choices:
     - Label: Where do you keep it?
       Target: tero-remember-candle
@@ -280,8 +279,7 @@ MonoBehaviour:
     Next: tero-birthday-3
     Target: 
     Else: 
-    Text: The next year she put a candle in a whole stack of pancakes. She said a
-      cake would be showing off.
+    Text: 'And when it rains, the atmosphere is therapeutic. '
     Speaker: Tero
     Condition: 
     Variable: 
@@ -301,8 +299,7 @@ MonoBehaviour:
     Next: tero-birthday-4
     Target: 
     Else: 
-    Text: I bought a candle that smelled like maple after that. It got about half
-      the story right.
+    Text: I work on my web novels anytime I get the chance to be alone.
     Speaker: Tero
     Condition: 
     Variable: 
@@ -322,8 +319,8 @@ MonoBehaviour:
     Next: tero-follow-up
     Target: 
     Else: 
-    Text: Now the little candle sits by the stove. Seeing it there is enough to make
-      me laugh.
+    Text: Lighting a candle is how I know its time to focus. It really helps me get
+      in the zone.
     Speaker: Tero
     Condition: 
     Variable: 
@@ -343,8 +340,7 @@ MonoBehaviour:
     Next: tero-blue-3
     Target: 
     Else: 
-    Text: I bought it on the walk back to the cabin. The shopkeeper wrapped it in
-      last week's weather report.
+    Text: I like when they have decorative wrappings on them, like a present!
     Speaker: Tero
     Condition: 
     Variable: 
@@ -364,7 +360,7 @@ MonoBehaviour:
     Next: tero-blue-4
     Target: 
     Else: 
-    Text: There was a spot by the window where you could hear the rain hit the lake.
+    Text: One time I had a candle that was wrapped in dolphin drawings.
     Speaker: Tero
     Condition: 
     Variable: 
@@ -384,8 +380,7 @@ MonoBehaviour:
     Next: tero-follow-up
     Target: 
     Else: 
-    Text: I've been looking for another one ever since. I keep bringing home the
-      wrong little blue candles.
+    Text: I forget my birthday often, but the candles I can use are always memorable!
     Speaker: Tero
     Condition: 
     Variable: 

@@ -18,6 +18,8 @@ namespace PortalFlow.Xerox.VRChat.Editor
         private const string ButtonName = "xerox-node-finder";
         private const string DoorId = "xerox.behavior.syncedDoor";
         private const string CooldownId = "xerox.recipe.cooldown";
+        private static readonly Dictionary<string, (XeroxNodeEntry Entry, Action<UdonGraph, UdonGraphProgramAsset> Draw)>
+            PackageWorkflows = new(StringComparer.Ordinal);
         private static double nextScan;
         private static UdonGraphWindow lastToolbarWindow;
         private UdonGraphWindow origin;
@@ -40,6 +42,11 @@ namespace PortalFlow.Xerox.VRChat.Editor
         private int flowCount = 3;
 
         static XeroxNodeFinderWindow() => EditorApplication.update += AddGraphButton;
+
+        public static void RegisterPackageWorkflow(XeroxNodeEntry entry, Action<UdonGraph, UdonGraphProgramAsset> draw)
+        {
+            PackageWorkflows[entry.Id] = (entry, draw);
+        }
 
         private static void AddGraphButton()
         {
@@ -143,6 +150,11 @@ namespace PortalFlow.Xerox.VRChat.Editor
             selected = Mathf.Clamp(selected, 0, results.Count - 1);
             var result = results[selected];
             DrawHelp(result);
+            if (PackageWorkflows.TryGetValue(result.Id, out var workflow))
+            {
+                workflow.Draw(graph, graphAsset);
+                return;
+            }
             if (result.Library?.IsReference == true) return;
             if (XeroxTrailBufferRecipes.TryKind(result.Id, out var trail))
             {
@@ -252,7 +264,8 @@ namespace PortalFlow.Xerox.VRChat.Editor
                         entry.id.StartsWith(XeroxFlowRecipes.IdPrefix, StringComparison.Ordinal)
                         ? "finder.recipes" : "finder.compatibility"),
                     Array.Empty<XeroxNodePin>(), entry, false, matches.TryGetValue(entry.id, out var match) ? match : null));
-            return new XeroxNodeSearch(stock.Entries.Concat(workflows).Concat(library), XeroxNodeSearch.LoadLibraryReferences);
+            return new XeroxNodeSearch(stock.Entries.Concat(workflows).Concat(library)
+                .Concat(PackageWorkflows.Values.Select(workflow => workflow.Entry)), XeroxNodeSearch.LoadLibraryReferences);
         }
 
         private static XeroxNodeEntry Workflow(string id, string title, string category,

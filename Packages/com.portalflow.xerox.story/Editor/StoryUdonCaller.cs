@@ -150,7 +150,7 @@ namespace PortalFlow.Xerox.Story.Editor
         private static bool HasCallerExports(IUdonProgram program) => program != null &&
             program.SymbolTable.HasExportedSymbol(Receiver) && program.EntryPoints.HasExportedSymbol("_interact");
 
-        private static UdonNodeData Add(UdonGraphData graph, string name, Vector2 position, string[] dataWires,
+        internal static UdonNodeData Add(UdonGraphData graph, string name, Vector2 position, string[] dataWires,
             string[] flowWires, SerializableObjectContainer[] values)
         {
             var node = new UdonNodeData(graph, name)
@@ -167,6 +167,6 @@ namespace PortalFlow.Xerox.Story.Editor
             return node;
         }
 
-        private static SerializableObjectContainer Value<T>(T value) => SerializableObjectContainer.Serialize(value, typeof(T));
+        internal static SerializableObjectContainer Value<T>(T value) => SerializableObjectContainer.Serialize(value, typeof(T));
     }
 }

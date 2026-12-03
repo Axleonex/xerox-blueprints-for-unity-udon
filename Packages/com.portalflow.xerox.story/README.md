@@ -12,6 +12,15 @@ Author a branching story in Unity and connect it to normal Udon events. The pack
 
 Keep the generated player and UI bindings on a prefab you rebake. Use the prefab instance to set scene receiver references. Each viewer has local story state. When checkpointing is enabled, instances of the same story need distinct persistence **Slot** values if their progress should be separate.
 
+## Enter a story node from Udon Graph
+
+1. Open your graph in the official **Udon Graph**. In **Xerox Find**, search for **Story Pack Dialogue**, **Story Pack Choice**, **Story Pack Branch**, or another Story Pack node type.
+2. Choose a Story asset and the node you want to enter. Click **Insert Story Node**.
+3. Connect an event such as **Interact** to the inserted **Is Valid** node. On the caller's Udon Behaviour, assign the new **Xerox Story … Player** variable to the matching baked Story Player's Udon Behaviour.
+4. Save your graph and scene. The inserted stock nodes send a local entry request to the player. The story then follows its authored wires. A Choice shows its buttons, and a Branch evaluates the story's variables.
+
+Write dialogue, choice labels, and branch conditions in the Story asset. Reapply the baked story data to the target player after editing. Entries point to stable node IDs, so editing text or moving the node leaves existing Udon callers connected.
+
 ## Move an existing graph
 
 Open the Xerox legacy story import command. Choose the entry and any linked legacy graphs. Legacy assets can also be supplied as GraphJson exported to JSON. Keep referenced Unity media in the project with its original IDs. The importer validates the compiled story before saving a new asset and reports source features it cannot preserve.

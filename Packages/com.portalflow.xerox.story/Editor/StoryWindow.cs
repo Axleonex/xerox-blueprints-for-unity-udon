@@ -21,6 +21,7 @@ namespace PortalFlow.Xerox.Story.Editor
         [SerializeField] private string selectedNodeId;
         private StoryGraphView graph;
         private IMGUIContainer inspector;
+        private GUIStyle wrappedTextArea;
         private StoryOp newNodeOp = StoryOp.Dialogue;
         private Vector2 inspectorScroll;
         private bool showVariables;
@@ -59,29 +60,44 @@ namespace PortalFlow.Xerox.Story.Editor
 
         public void CreateGUI()
         {
+            const float dividerWidth = 8;
             rootVisualElement.Clear();
             rootVisualElement.Add(new IMGUIContainer(DrawToolbar));
 
-            var workspace = new VisualElement();
-            workspace.style.flexDirection = FlexDirection.Row;
+            var workspace = new TwoPaneSplitView(1, 320, TwoPaneSplitViewOrientation.Horizontal)
+            {
+                viewDataKey = "xerox-story-workspace"
+            };
             workspace.style.flexGrow = 1;
             workspace.style.minHeight = 0;
-            rootVisualElement.Add(workspace);
 
             graph = new StoryGraphView(this);
-            graph.style.flexGrow = 1;
-            graph.style.minWidth = 260;
             workspace.Add(graph);
 
+            var detailsPane = new VisualElement();
+            detailsPane.style.minHeight = 0;
+            detailsPane.style.paddingLeft = 8 + dividerWidth;
+            detailsPane.style.paddingRight = 8;
+            detailsPane.style.paddingTop = 8;
             inspector = new IMGUIContainer(DrawInspector);
-            inspector.style.width = 320;
-            inspector.style.flexShrink = 0;
-            inspector.style.borderLeftWidth = 1;
-            inspector.style.borderLeftColor = new Color(0.42f, 0.46f, 0.51f);
-            inspector.style.paddingLeft = 8;
-            inspector.style.paddingRight = 8;
-            inspector.style.paddingTop = 8;
-            workspace.Add(inspector);
+            inspector.style.flexGrow = 1;
+            inspector.style.minHeight = 0;
+            detailsPane.Add(inspector);
+            workspace.Add(detailsPane);
+
+            var divider = workspace.Q("unity-dragline-anchor");
+            divider.style.width = dividerWidth;
+            divider.tooltip = "Drag to resize node details";
+            divider.style.backgroundColor = new Color(0.42f, 0.46f, 0.51f);
+            workspace.Q("unity-dragline").style.opacity = 0;
+
+            // Unity lets docked tabs become narrower than their floating minimum size.
+            workspace.RegisterCallback<GeometryChangedEvent>(change =>
+            {
+                graph.style.minWidth = Mathf.Min(260, change.newRect.width * 0.32f);
+                detailsPane.style.minWidth = Mathf.Min(220, change.newRect.width * 0.60f);
+            });
+            rootVisualElement.Add(workspace);
 
             ReconcileBlueprintTheme();
             workspace.schedule.Execute(ReconcileBlueprintTheme).Every(250);
@@ -326,9 +342,7 @@ namespace PortalFlow.Xerox.Story.Editor
                 var option = node.Choices[i];
                 using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
                 {
-                    var label = EditorGUILayout.DelayedTextField("Option", option.Label ?? string.Empty);
-                    if (SetField(option.Label, label, value => option.Label = value))
-                        RebuildGraph();
+                    EditMultiline("Option", option.Label, value => option.Label = value);
                     EditText("Condition", option.Condition, value => option.Condition = value);
                     if (GUILayout.Button("Remove Option"))
                     {
@@ -367,9 +381,16 @@ namespace PortalFlow.Xerox.Story.Editor
 
         private void EditMultiline(string label, string current, Action<string> apply)
         {
+            wrappedTextArea ??= new GUIStyle(EditorStyles.textArea)
+            {
+                wordWrap = true,
+                stretchWidth = true
+            };
+
             var previous = current ?? string.Empty;
             EditorGUILayout.LabelField(label);
-            SetField(previous, EditorGUILayout.TextArea(previous, GUILayout.MinHeight(74)), apply);
+            // Measure the height at the inspector width, even for text with a very long word.
+            SetField(previous, EditorGUILayout.TextArea(previous, wrappedTextArea, GUILayout.MinWidth(1)), apply);
         }
 
         private bool SetField<T>(T current, T value, Action<T> apply)
@@ -712,8 +733,7 @@ namespace PortalFlow.Xerox.Story.Editor
                         for (int i = 0; i < data.Choices.Count; i++)
                         {
                             var choice = data.Choices[i];
-                            string label = string.IsNullOrWhiteSpace(choice.Label) ? "Option " + (i + 1) : choice.Label;
-                            AddOutput(label, () => choice.Target, target => choice.Target = target);
+                            AddOutput(ChoicePortName(i), () => choice.Target, target => choice.Target = target);
                         }
                         break;
                     case StoryOp.Branch:
@@ -783,6 +803,22 @@ namespace PortalFlow.Xerox.Story.Editor
                 detail = detail?.Trim();
                 summary.text = detail?.Length > 65 ? detail.Substring(0, 62) + "..." : detail;
                 summary.style.display = string.IsNullOrWhiteSpace(detail) ? DisplayStyle.None : DisplayStyle.Flex;
+
+                if (Data.Op == StoryOp.Choice)
+                {
+                    for (int i = 0; i < Mathf.Min(Outputs.Count, Data.Choices.Count); i++)
+                    {
+                        string label = ChoicePortName(i);
+                        Outputs[i].portName = label.Replace('\r', ' ').Replace('\n', ' ');
+                        Outputs[i].tooltip = label;
+                    }
+                }
+            }
+
+            private string ChoicePortName(int index)
+            {
+                string label = Data.Choices[index].Label;
+                return string.IsNullOrWhiteSpace(label) ? "Option " + (index + 1) : label;
             }
 
             public override void OnSelected()
@@ -803,6 +839,13 @@ namespace PortalFlow.Xerox.Story.Editor
                     typeof(StoryLink));
                 port.portName = label;
                 port.userData = new StoryLink(read, write);
+                if (Data.Op == StoryOp.Choice && port.Q<Label>("type") is Label caption)
+                {
+                    caption.style.maxWidth = 140;
+                    caption.style.whiteSpace = WhiteSpace.NoWrap;
+                    caption.style.overflow = Overflow.Hidden;
+                    caption.style.textOverflow = TextOverflow.Ellipsis;
+                }
                 Outputs.Add(port);
                 outputContainer.Add(port);
             }
