@@ -6,7 +6,7 @@ Xerox is a free Unity tool that brings Blueprint-inspired workflows to VRChat’
 
 1. Clone or download Xerox and open a VRChat **Worlds** project. This version was checked with **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**.
 2. In Unity, open **Window → Package Manager → + → Add package from disk**. Select the [Xerox package.json](Packages/com.portalflow.xerox/package.json). Add the [Story Pack package.json](Packages/com.portalflow.xerox.story/package.json) for dialogue, then the [Xerox MCP package.json](Packages/com.portalflow.xerox.mcp/package.json) if you want to connect an AI assistant. MCP requires both packages.
-3. Pick your first task in the **[Xerox Creator Manual](docs/USER-MANUAL.md)**. [Wire a Do Once interaction](docs/USER-MANUAL.md#build-your-first-udon-interaction), [build a talking NPC](docs/USER-MANUAL.md#build-a-talking-npc), or [connect an MCP client](docs/USER-MANUAL.md#configure-a-client).
+3. Pick your first task in the **[Xerox Manual](docs/XEROX-MANUAL.md)**. [Wire a Do Once interaction](docs/XEROX-MANUAL.md#build-your-first-udon-interaction), [build a talking NPC](docs/XEROX-MANUAL.md#build-a-talking-npc), or [connect an MCP client](docs/XEROX-MANUAL.md#configure-a-client).
 
 ## Build with Blueprint-style tools in Udon
 
@@ -44,8 +44,8 @@ With **Xerox MCP 0.2.0**, you can ask an assistant, “Find Tero’s story, prev
 
 1. Open a Worlds project with Xerox, Story Pack, and Xerox MCP installed. This bridge version requires the Unity project to be stored on **G:**.
 2. In Unity, choose **Tools → Xerox → MCP → Start Read Only** to inspect the project, or **Start With Editing** to allow changes.
-3. Configure your MCP client using the [copy-and-paste Codex setup](docs/USER-MANUAL.md#configure-a-client) or the stdio command below. Set the working directory to this checkout and point the project argument at the Worlds project you opened.
-4. Ask the assistant to call `xerox_status` with no arguments. Check the reported SDK and bridge mode. [Verify and try your first read](docs/USER-MANUAL.md#verify-the-connection)
+3. Configure your MCP client using the [copy-and-paste Codex setup](docs/XEROX-MANUAL.md#configure-a-client) or the stdio command below. Set the working directory to this checkout and point the project argument at the Worlds project you opened.
+4. Ask the assistant to call `xerox_status` with no arguments. Check the reported SDK and bridge mode. [Verify and try your first read](docs/XEROX-MANUAL.md#verify-the-connection)
 
 ~~~powershell
 python -B Tools/XeroxMcpServer.py --project Hosts/VRChatDemo

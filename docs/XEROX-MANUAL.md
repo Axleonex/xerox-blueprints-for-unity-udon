@@ -1,4 +1,4 @@
-# Xerox Creator Manual
+# Xerox Manual
 
 Xerox adds Blueprint-style graph tools to VRChat’s official Udon Graph. The optional Story Pack adds a visual editor for dialogue and choices. The optional MCP bridge connects an AI assistant to a local Unity editor.
 
