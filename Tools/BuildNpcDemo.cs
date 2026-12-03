@@ -35,6 +35,8 @@ public static class BuildNpcDemo
     public const string EffectsRoot = "Effects controls";
     private const float StationSpacing = 3.9f;
     private const string XeroxIntroduction = "Xerox introduction";
+    private const string XeroxUdonIntroduction = "Xerox is a free Unity tool that brings Blueprint-style workflows to the VRChat Udon SDK. Connect player actions to lights, particles, and other world effects.";
+    private const string XeroxGitHubGuide = "GitHub guide  https://github.com/Axleonex/xerox";
 
     private static readonly Color Indigo = new Color(.36f, .43f, .88f);
     private static readonly Color Teal = new Color(.11f, .63f, .57f);
@@ -795,8 +797,19 @@ public static class BuildNpcDemo
             if (banner != null) UnityEngine.Object.DestroyImmediate(banner);
         }
         var existing = GameObject.Find(XeroxIntroduction);
-        if (existing != null) return (RectTransform)existing.transform;
+        var card = existing == null ? CreateXeroxIntroduction() : (RectTransform)existing.transform;
+        card.Find("Udon description").GetComponent<Text>().text = XeroxUdonIntroduction;
+        var guide = card.Find("GitHub guide");
+        if (guide == null)
+            TextAt(card, "GitHub guide", XeroxGitHubGuide, new Vector2(0, -350), new Vector2(1072, 56), 34,
+                TextAnchor.MiddleLeft, Teal, true);
+        else
+            guide.GetComponent<Text>().text = XeroxGitHubGuide;
+        return card;
+    }
 
+    private static RectTransform CreateXeroxIntroduction()
+    {
         var size = new Vector2(1200, 780);
         var card = (RectTransform)CanvasAt(XeroxIntroduction, null, new Vector3(-6.70f, 1.58f, -2.05f), size, .0028f).transform;
         card.rotation = Quaternion.Euler(0f, -90f, 0f);
@@ -806,8 +819,7 @@ public static class BuildNpcDemo
             TextAnchor.MiddleLeft, Paper, true);
         TextAt(card, "Udon heading", "Blueprint-style nodes for Udon", new Vector2(0, 214), new Vector2(1072, 56), 40,
             TextAnchor.MiddleLeft, Teal, true);
-        TextAt(card, "Udon description",
-            "Xerox brings a Blueprint-style workflow to the VRChat Udon SDK. Use visual nodes in Udon Graph to connect player actions to lights, particles, and other world effects.",
+        TextAt(card, "Udon description", XeroxUdonIntroduction,
             new Vector2(0, 117), new Vector2(1072, 126), 35, TextAnchor.UpperLeft, Paper);
         TextAt(card, "Story Pack heading", "Ren'Py-inspired visual novel nodes", new Vector2(0, 13), new Vector2(1072, 56), 40,
             TextAnchor.MiddleLeft, Teal, true);
@@ -1523,8 +1535,18 @@ public static class BuildNpcDemo
                 "The introduction should face the room from the left wall.");
             Require(GameObject.Find("Room title") == null && GameObject.Find("Header band") == null,
                 "The old title banner is still in the saved scene.");
-            Require(labels.Length == 7 && labels.All(label => !label.raycastTarget &&
+            Require(labels.Length == 8 && labels.All(label => !label.raycastTarget &&
                 label.preferredHeight <= label.rectTransform.rect.height), "The explanation text does not fit its saved panel.");
+            Require(card.Find("Udon description").GetComponent<Text>().text == XeroxUdonIntroduction,
+                "The free Udon tool explanation is missing.");
+            var guide = card.Find("GitHub guide").GetComponent<Text>();
+            Require(guide.text == XeroxGitHubGuide && guide.preferredWidth <= guide.rectTransform.rect.width,
+                "The GitHub address should fit on a single line.");
+            var tryIt = (RectTransform)card.Find("Try it description");
+            var footerBottom = guide.rectTransform.anchoredPosition.y + guide.rectTransform.rect.yMin;
+            var footerTop = guide.rectTransform.anchoredPosition.y + guide.rectTransform.rect.yMax;
+            Require(footerBottom >= card.rect.yMin && footerTop <= tryIt.anchoredPosition.y + tryIt.rect.yMin,
+                "The GitHub guide overlaps the introduction or extends beyond the card.");
             var savedCopy = labels.Select(label => label.text).ToArray();
             CaptureIntroductionPanel(card, output);
             WriteSavedOutputs(output);
