@@ -14,13 +14,34 @@ Open a graph in the official Udon Graph editor and choose **Xerox Find** in the 
 
 Start with a reusable recipe such as **Do Once**, **Gate**, or **Cooldown**, then edit and wire the native Udon nodes it inserts. **Synced Door** turns a stock `Interact` event into a caller for a configured door. Enable the optional **Blueprint Inspired** theme for rounded, shaded nodes, and turn on title icons if you prefer them. [Udon Graph tools and installation](Packages/com.portalflow.xerox/README.md)
 
+**Bex uses native Udon nodes in Xerox’s Blueprint Inspired theme.** Follow **Interact** at the top. It sets the opening text, resets the page variable, and uses **SetActive** to show the dialogue panel and its topic buttons. **Xerox Find** stays available in the graph toolbar.
+
+![Bex’s official Udon Graph with Blueprint Inspired styling, showing Interact wired to Set text, a page variable, and SetActive nodes](docs/images/xerox/bex-native-udon.png)
+
 ## Build a talking NPC
 
 1. Open **Window → Xerox → Story Pack**. Create a story and add dialogue, player choices, and branches.
 2. Validate the story, bake a dialogue prefab, and place it beside your NPC model in the scene.
 3. Select the prefab instance and choose **GameObject → Xerox → Create Story Interact Caller**, or connect your existing NPC’s Udon event to start the story.
 
-Use a **Signal** node when a dialogue choice should trigger a door, light, or other world action. Use regular Udon alongside Story Pack when the NPC needs to respond to something happening in the room. [Story Pack walkthrough](Packages/com.portalflow.xerox.story/README.md)
+**Tero’s candle conversation uses Story Pack.** Edit lines and option labels in the graph’s side panel and wire each named choice to a reply. The built-in **Choice** node handles the dialogue buttons. A single **Branch** reads which candle the player picked, so one follow-up question can lead to either reply. [Story Pack walkthrough](Packages/com.portalflow.xerox.story/README.md)
+
+![Tero’s Story Pack graph with a shared follow-up Choice connected to a Branch that chooses between the stove and windowsill replies](docs/images/xerox/tero-story-pack.png)
+
+## Combine dialogue with world interactions
+
+**Lock’s Story Pack conversation controls lights, particles, and shader glow.** Choosing **Particles → Play burst** runs a Story Pack **Signal** called `FireBurst`. The stock Udon graph receives it and uses **SendCustomEvent** to call `PlayBurst` on the particle controller. It reuses the same effect as the room’s manual controls. Story Pack handles the choices and replies while Udon handles the scene objects and effects.
+
+![Lock’s Blueprint-styled Udon Graph receives FireBurst, calls PlayBurst on the particle controller, and uses other events to set effect sliders](docs/images/xerox/lock-world-udon.png)
+
+<details>
+<summary>See Lock’s Story Pack graph and dialogue menu</summary>
+
+![Lock’s Story Pack graph showing Choice nodes that lead to room-control Signals and Dialogue replies](docs/images/xerox/lock-story-graph.png)
+
+![Unity scene preview showing Lock’s dialogue options for particles, beacon light, room light, shader glow, and sun or moon props](docs/images/xerox/lock-world-menu.png)
+
+</details>
 
 ## Try the Three Ways to Talk demo
 
