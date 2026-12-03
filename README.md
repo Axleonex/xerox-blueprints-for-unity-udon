@@ -1,6 +1,12 @@
 # Xerox
 
-Xerox brings Blueprint-inspired workflows to VRChat’s official Udon Graph in Unity. Use it to wire world interactions with native Udon nodes, build talking NPCs with branching dialogue, or connect an AI assistant to your Unity project through MCP.
+Xerox is a free Unity tool that brings Blueprint-inspired workflows to VRChat’s official Udon Graph. Use it to wire world interactions with native Udon nodes, build talking NPCs with branching dialogue, or connect an AI assistant to your Unity project through MCP.
+
+## Start here
+
+1. Clone or download Xerox and open a VRChat **Worlds** project. This version was checked with **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**.
+2. In Unity, open **Window → Package Manager → + → Add package from disk**. Select the [Xerox package.json](Packages/com.portalflow.xerox/package.json). Add the [Story Pack package.json](Packages/com.portalflow.xerox.story/package.json) for dialogue, then the [Xerox MCP package.json](Packages/com.portalflow.xerox.mcp/package.json) if you want to connect an AI assistant. MCP requires both packages.
+3. Pick your first task in the **[Xerox Creator Manual](docs/USER-MANUAL.md)**. [Wire a Do Once interaction](docs/USER-MANUAL.md#build-your-first-udon-interaction), [build a talking NPC](docs/USER-MANUAL.md#build-a-talking-npc), or [connect an MCP client](docs/USER-MANUAL.md#configure-a-client).
 
 ## Build with Blueprint-style tools in Udon
 
@@ -38,7 +44,8 @@ With **Xerox MCP 0.2.0**, you can ask an assistant, “Find Tero’s story, prev
 
 1. Open a Worlds project with Xerox, Story Pack, and Xerox MCP installed. This bridge version requires the Unity project to be stored on **G:**.
 2. In Unity, choose **Tools → Xerox → MCP → Start Read Only** to inspect the project, or **Start With Editing** to allow changes.
-3. Configure your MCP client to run the command below over stdio, using this checkout as its working directory. Replace the project argument if you are connecting to a different Worlds project on G:.
+3. Configure your MCP client using the [copy-and-paste Codex setup](docs/USER-MANUAL.md#configure-a-client) or the stdio command below. Set the working directory to this checkout and point the project argument at the Worlds project you opened.
+4. Ask the assistant to call `xerox_status` with no arguments. Check the reported SDK and bridge mode. [Verify and try your first read](docs/USER-MANUAL.md#verify-the-connection)
 
 ~~~powershell
 python -B Tools/XeroxMcpServer.py --project Hosts/VRChatDemo
@@ -55,13 +62,7 @@ python -B Tools/XeroxMcpServer.py --project Hosts/VRChatDemo
 
 </details>
 
-## Install in your own world
-
-From the Unity Package Manager in a compatible Worlds project, choose **Add package from disk** and select the `package.json` for each package you need, in this order. [Install from a local folder](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-local.html)
-
-1. [Xerox](Packages/com.portalflow.xerox/package.json) for native Udon tooling.
-2. [Story Pack](Packages/com.portalflow.xerox.story/package.json) for branching dialogue.
-3. [Xerox MCP](Packages/com.portalflow.xerox.mcp/package.json) for AI-assisted editing. This package requires both packages above.
+## Build package archives
 
 To build installable archives, run the [package builder](Tools/BuildPackages.py) from the checkout with `--output` pointing to an empty directory on G:. Add `--include-mcp` to include the MCP package and Python server. Use Unity’s tarball installer to load the archives. [Install from a tarball](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-tarball.html)
 
