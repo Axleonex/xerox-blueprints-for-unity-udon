@@ -18,6 +18,10 @@ Start with a reusable recipe such as **Do Once**, **Gate**, or **Cooldown**, the
 
 ![Bex’s official Udon Graph with Blueprint Inspired styling, showing Interact wired to Set text, a page variable, and SetActive nodes](docs/images/xerox/bex-native-udon.png)
 
+## Build particle effects from scratch
+
+[Xerox Particles](skills/xerox-particles/SKILL.md) is a standalone agent skill and creator guide for building effects from stock Unity components and wiring them with native Udon in Xerox. Start with an impact burst, a falling stream, or a timed strike. Copy the complete skill folder into your agent harness's skills directory, or open the guide and follow it directly in Unity.
+
 ## Build a talking NPC
 
 1. Open **Window → Xerox → Story Pack**. Create a story and add dialogue, player choices, and branches.
