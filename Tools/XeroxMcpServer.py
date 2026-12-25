@@ -181,22 +181,23 @@ def check(value, spec, field, definitions):
 class UnityBridge:
     def __init__(self, project, timeout):
         self.project = project.resolve(strict=True)
-        if self.project.drive.upper() != "G:" or not (self.project / "ProjectSettings/ProjectVersion.txt").is_file():
-            raise BridgeError("Select a physical Unity project on G:.")
+        if not (self.project / "ProjectSettings" / "ProjectVersion.txt").is_file():
+            raise BridgeError("Select a Unity project directory containing ProjectSettings/ProjectVersion.txt.")
         self.root = self.project / "Library" / "XeroxMcp"
         self.timeout = timeout
 
     def call(self, name, args):
         endpoint = self.root / "endpoint.json"
         try:
-            if endpoint.resolve() != endpoint or time.time() - endpoint.stat().st_mtime > 20:
+            resolved_root = self.root.resolve(strict=True)
+            if self.root.is_symlink() or endpoint.is_symlink() or endpoint.resolve(strict=True) != resolved_root / "endpoint.json" or time.time() - endpoint.stat().st_mtime > 20:
                 raise OSError("Missing editor heartbeat")
             config = json.loads(endpoint.read_text(encoding="utf-8-sig"))
             if config.get("schema") != 1 or not re.fullmatch(r"[a-f0-9]{32}", config.get("session", "")):
                 raise BridgeError("Unity editor bridge protocol does not match.")
             folder = self.root / config["session"]
-            if folder.resolve(strict=True) != folder:
-                raise BridgeError("Unity editor mailbox must be on physical G: storage.")
+            if folder.is_symlink() or folder.resolve(strict=True) != resolved_root / config["session"]:
+                raise BridgeError("Unity editor mailbox must be a local physical directory inside the project.")
         except (OSError, ValueError, TypeError) as cause:
             raise BridgeError("Open this Unity project and start Tools > Xerox > MCP.") from cause
 
@@ -252,7 +253,7 @@ class Server:
             requested = params.get("protocolVersion")
             self.version = requested if requested in PROTOCOLS else PROTOCOLS[0]
             return {"protocolVersion": self.version, "capabilities": {"tools": {}, "prompts": {}},
-                    "serverInfo": {"name": "xerox", "version": "0.2.0"}}, None
+                    "serverInfo": {"name": "xerox", "version": "0.3.0"}}, None
         if method == "ping":
             return {}, None
         if method not in ("tools/list", "tools/call", "prompts/list", "prompts/get"):

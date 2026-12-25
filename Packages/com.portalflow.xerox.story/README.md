@@ -1,6 +1,6 @@
 # Xerox Story Pack
 
-Author a branching story in Unity and connect it to normal Udon events. The pack installs alongside Xerox and the VRChat Worlds SDK. The reference environment is Unity 2022.3.22f1, Worlds 3.10.6, and Xerox help.103.
+Author a branching story in Unity and connect it to normal Udon events. The pack installs alongside Xerox and the VRChat Worlds SDK. The reference environment is Unity 2022.3.22f1, Worlds 3.10.6, and Xerox 0.3.0.
 
 ## Create and play a story
 
@@ -25,6 +25,6 @@ Write dialogue, choice labels, and branch conditions in the Story asset. Reapply
 
 Open the Xerox legacy story import command. Choose the entry and any linked legacy graphs. Legacy assets can also be supplied as GraphJson exported to JSON. Keep referenced Unity media in the project with its original IDs. The importer validates the compiled story before saving a new asset and reports source features it cannot preserve.
 
-## Source
+## License
 
-The local story interpreter, checkpoint logic and prefab UI are adapted from the existing PortalFlow Visual Novel for VRChat package in this workspace. The Story Pack uses the GPL-3.0 license inherited from that work.
+MIT License — see `LICENSE.md`.

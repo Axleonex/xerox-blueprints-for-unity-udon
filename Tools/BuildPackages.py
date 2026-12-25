@@ -11,11 +11,8 @@ BASE = "com.portalflow.xerox"
 STORY = "com.portalflow.xerox.story"
 MCP = "com.portalflow.xerox.mcp"
 
-def g_only(path):
-    resolved = pathlib.Path(path).resolve()
-    if resolved.drive.upper() != "G:":
-        raise ValueError(f"Expected a physical G path: {resolved}")
-    return resolved
+def resolved_dir(path):
+    return pathlib.Path(path).resolve()
 
 def manifest(root):
     return json.loads((root / "package.json").read_text(encoding="utf-8"))
@@ -37,10 +34,10 @@ def pack(root, destination):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=g_only, required=True)
+    parser.add_argument("--output", type=resolved_dir, required=True)
     parser.add_argument("--include-mcp", action="store_true", help="Also package the optional Xerox MCP bridge and its stdio server.")
     options = parser.parse_args()
-    packages = g_only(ROOT / "Packages")
+    packages = resolved_dir(ROOT / "Packages")
     names = (BASE, STORY, MCP) if options.include_mcp else (BASE, STORY)
     manifests = {name: manifest(packages / name) for name in names}
     if manifests[STORY]["dependencies"][BASE] != manifests[BASE]["version"]:

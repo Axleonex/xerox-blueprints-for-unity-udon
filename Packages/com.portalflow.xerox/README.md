@@ -4,9 +4,9 @@ This preview includes an editor window for inspecting native Udon contracts and 
 
 ## Install
 
-In Unity Package Manager, choose **Install package from tarball** and select the Xerox archive. The Two-Door Starter Scene requires the VRChat Worlds SDK. This preview targets Unity 2022.3.22f1 and Worlds 3.10.6.
+In Unity Package Manager, install via Git URL (`https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.3.0`), **Add package from tarball** (selecting `com.portalflow.xerox-0.3.0.tgz` from GitHub Releases), or **Add package from disk**. The Two-Door Starter Scene requires the VRChat Worlds SDK. This release targets Unity 2022.3.22f1 and Worlds 3.10.6.
 
-Select **PortalFlow Xerox** in Package Manager, expand **Samples**, and import **Two-Door Starter Scene**. See the imported QUICKSTART.md for graph wiring and multiplayer checks.
+Select **Xerox** in Package Manager, expand **Samples**, and import **Two-Door Starter Scene**. See the imported QUICKSTART.md for graph wiring and multiplayer checks.
 
 ## Inspect a native behavior
 
@@ -35,7 +35,7 @@ This theme covers the graph window. Unity's separate search popups and other edi
 
 Choose **Window > PortalFlow > Udon Graph Theme > Node Title Icons** to show a small icon next to each node title in the official graph. The setting starts off and is saved in Unity Editor preferences. It works with the stock, Neon, and Blueprint Inspired palettes.
 
-Preview.5 keeps the title label's native text measurement when icons are enabled.
+Title labels keep their native text measurement when icons are enabled.
 
 ## Node Finder
 

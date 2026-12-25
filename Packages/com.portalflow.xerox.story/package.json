@@ -1,15 +1,30 @@
 {
   "name": "com.portalflow.xerox.story",
   "displayName": "Xerox Story Pack",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "unity": "2022.3",
   "description": "Visual story authoring and local Udon playback for Xerox.",
+  "license": "MIT",
+  "keywords": [
+    "visual-scripting",
+    "udon",
+    "vrchat",
+    "dialogue",
+    "story"
+  ],
   "author": {
-    "name": "Axlbot"
+    "name": "Axleonex",
+    "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon"
   },
-  "license": "GPL-3.0",
+  "documentationUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/docs/XEROX-MANUAL.md",
+  "changelogUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/Packages/com.portalflow.xerox.story/LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git"
+  },
   "dependencies": {
-    "com.portalflow.xerox": "0.2.0-preview.73-standalone",
+    "com.portalflow.xerox": "0.3.0",
     "com.unity.ugui": "1.0.0",
     "com.unity.nuget.newtonsoft-json": "3.2.1"
   },

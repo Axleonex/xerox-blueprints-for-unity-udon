@@ -19,7 +19,7 @@ public static class XeroxBaseProof
             var packages = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages();
             if (Application.unityVersion != "2022.3.22f1" ||
                 !packages.Any(p => p.name == "com.vrchat.worlds" && p.version == "3.10.6") ||
-                !packages.Any(p => p.name == "com.portalflow.xerox" && p.displayName == "Xerox" && p.version == "0.2.0-preview.73-standalone") ||
+                !packages.Any(p => p.name == "com.portalflow.xerox" && p.displayName == "Xerox" && p.version == "0.3.0") ||
                 packages.Any(p => p.name.StartsWith("com.portalflow.", StringComparison.Ordinal) && p.name != "com.portalflow.xerox"))
                 throw new InvalidOperationException("Expected the isolated Xerox base with the pinned SDK.");
             const string scenePath = "Assets/XeroxBaseProof/TwoDoorStarter.unity";

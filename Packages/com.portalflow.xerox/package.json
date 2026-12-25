@@ -1,16 +1,27 @@
 {
   "name": "com.portalflow.xerox",
-  "version": "0.2.0-preview.73-standalone",
+  "version": "0.3.0",
   "displayName": "Xerox",
-  "description": "Native Udon behavior contract tools and a reusable Synced Door starter sample.",
+  "description": "Blueprint-inspired workflows, node discovery, reusable recipes, and behavior contract tools for VRChat Udon Graph.",
   "unity": "2022.3",
+  "license": "MIT",
   "keywords": [
     "visual-scripting",
     "udon",
+    "vrchat",
+    "blueprint",
     "editor"
   ],
   "author": {
-    "name": "PortalFlow"
+    "name": "Axleonex",
+    "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon"
+  },
+  "documentationUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/docs/XEROX-MANUAL.md",
+  "changelogUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/Packages/com.portalflow.xerox/LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git"
   },
   "samples": [
     {

@@ -4,9 +4,15 @@ Xerox is a free Unity tool that brings Blueprint-inspired workflows to VRChat’
 
 ## Start here
 
-1. Clone or download Xerox and open a VRChat **Worlds** project. This version was checked with **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**.
-2. In Unity, open **Window → Package Manager → + → Add package from disk**. Select the [Xerox package.json](Packages/com.portalflow.xerox/package.json). Add the [Story Pack package.json](Packages/com.portalflow.xerox.story/package.json) for dialogue, then the [Xerox MCP package.json](Packages/com.portalflow.xerox.mcp/package.json) if you want to connect an AI assistant. MCP requires both packages.
-3. Pick your first task in the **[Xerox Manual](docs/XEROX-MANUAL.md)**. [Wire a Do Once interaction](docs/XEROX-MANUAL.md#build-your-first-udon-interaction), [build a talking NPC](docs/XEROX-MANUAL.md#build-a-talking-npc), or [connect an MCP client](docs/XEROX-MANUAL.md#configure-a-client).
+1. Open a VRChat **Worlds** project. This release is verified with **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**.
+2. Install the packages you need in **Window → Package Manager → +** (in order — **Story Pack** requires **Xerox**, and **Xerox MCP** requires both):
+   - **Git URL (recommended):** click **Add package from git URL...** and add:
+     - `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.3.0`
+     - `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.story#v0.3.0` *(optional — dialogue & NPCs)*
+     - `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.mcp#v0.3.0` *(optional — AI assistant MCP bridge)*
+   - **Prebuilt tarballs:** download the `.tgz` archives from [GitHub Releases](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases) and use **Add package from tarball...**.
+   - **Local clone:** clone this repo and use **Add package from disk...** on [Xerox](Packages/com.portalflow.xerox/package.json), [Story Pack](Packages/com.portalflow.xerox.story/package.json), and [Xerox MCP](Packages/com.portalflow.xerox.mcp/package.json).
+3. Pick your first task in the **[Xerox Manual](docs/XEROX-MANUAL.md)**: [wire a Do Once interaction](docs/XEROX-MANUAL.md#build-your-first-udon-interaction), [build a talking NPC](docs/XEROX-MANUAL.md#build-a-talking-npc), or [connect an MCP client](docs/XEROX-MANUAL.md#configure-a-client).
 
 ## Build with Blueprint-style tools in Udon
 
@@ -65,15 +71,15 @@ The project manifest references the three Xerox packages in this checkout. The [
 
 ## Connect an AI assistant with MCP
 
-With **Xerox MCP 0.2.0**, you can ask an assistant, “Find Tero’s story, preview a new candle dialogue choice, and show the validation results.” The assistant can inspect the asset, preview the changes, and apply them when editing is enabled. MCP can also find native SDK nodes, wire stock Udon graphs, run the SDK compiler, and bake Story Pack prefabs.
+With **Xerox MCP 0.3.0**, you can ask an assistant, “Find Tero’s story, preview a new candle dialogue choice, and show the validation results.” The assistant can inspect the asset, preview the changes, and apply them when editing is enabled. MCP can also find native SDK nodes, wire stock Udon graphs, run the SDK compiler, and bake Story Pack prefabs.
 
-1. Open a Worlds project with Xerox, Story Pack, and Xerox MCP installed. This bridge version requires the Unity project to be stored on **G:**.
+1. Open a VRChat Worlds project on any local drive with Xerox, Story Pack, and Xerox MCP installed.
 2. In Unity, choose **Tools → Xerox → MCP → Start Read Only** to inspect the project, or **Start With Editing** to allow changes.
-3. Configure your MCP client using the [copy-and-paste Codex setup](docs/XEROX-MANUAL.md#configure-a-client) or the stdio command below. Set the working directory to this checkout and point the project argument at the Worlds project you opened.
+3. Configure your MCP client using [`.codex/config.toml.example`](.codex/config.toml.example), the [Xerox Manual MCP setup](docs/XEROX-MANUAL.md#configure-a-client), or the stdio command below (using Python 3.10+, standard library only). Point `--project` at the Worlds project you opened.
 4. Ask the assistant to call `xerox_status` with no arguments. Check the reported SDK and bridge mode. [Verify and try your first read](docs/XEROX-MANUAL.md#verify-the-connection)
 
 ~~~powershell
-python -B Tools/XeroxMcpServer.py --project Hosts/VRChatDemo
+python -B Tools/XeroxMcpServer.py --project /path/to/YourVRChatWorld
 ~~~
 
 <details>
@@ -89,6 +95,10 @@ python -B Tools/XeroxMcpServer.py --project Hosts/VRChatDemo
 
 ## Build package archives
 
-To build installable archives, run the [package builder](Tools/BuildPackages.py) from the checkout with `--output` pointing to an empty directory on G:. Add `--include-mcp` to include the MCP package and Python server. Use Unity’s tarball installer to load the archives. [Install from a tarball](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-tarball.html)
+To build installable `.tgz` archives from source, run the [package builder](Tools/BuildPackages.py) from the checkout with `--output` pointing to an empty directory. Add `--include-mcp` to include the MCP package and standalone `XeroxMcpServer.py`. Use Unity’s tarball installer to load the archives. [Install from a tarball](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-tarball.html)
 
-[Source layout and separation](.planning/SEPARATION-PLAN.md) · [MCP efficiency and verification plan](.planning/MCP-EFFICIENCY-PLAN.md) · [Legacy story import fixture](Fixtures/LegacyStory)
+## License
+
+**MIT License** ([`LICENSE`](LICENSE)) — applies to the entire repository, including **Xerox** (`Packages/com.portalflow.xerox`), **Xerox Story Pack** (`Packages/com.portalflow.xerox.story`), **Xerox MCP** (`Packages/com.portalflow.xerox.mcp`), tools, documentation, and skills. Anyone is free to use, modify, redistribute, or edit this repository with their own tools or AI assistants.
+
+[Xerox Manual](docs/XEROX-MANUAL.md) · [Changelog](CHANGELOG.md) · [Xerox MCP README](Packages/com.portalflow.xerox.mcp/README.md) · [Legacy story import fixture](Fixtures/LegacyStory)

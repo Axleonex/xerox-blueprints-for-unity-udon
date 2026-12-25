@@ -13,24 +13,32 @@ Xerox adds Blueprint-style graph tools to VRChat’s official Udon Graph. The op
 
 Use **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**, the combination used for Xerox’s graph editing checks. Create or open a **Worlds** project in VRChat Creator Companion. Use **Manage Project** to check the SDK version before opening Unity. [Manage an existing Worlds project](https://vcc.docs.vrchat.com/vpm/#manage-packages-in-existing-projects)
 
-### Install from a checkout
+### Install via Git URL (recommended)
 
-1. Clone or download the Xerox repository. Keep its folder where Unity can access it after installation.
-2. Open your Worlds project in Unity. Choose **Window → Package Manager → + → Add package from disk**.
-3. Select the `package.json` for each feature you need. Install in this order. [Unity local package installation](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-local.html)
+Open your VRChat Worlds project in Unity, choose **Window → Package Manager → + → Add package from git URL...**, and add the packages you need in this order:
+
+1. `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.3.0`
+2. `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.story#v0.3.0` *(optional — Story Pack)*
+3. `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.mcp#v0.3.0` *(optional — MCP bridge; requires both packages above)*
+
+### Install from a checkout or release tarballs
+
+1. Clone or download the Xerox repository (or download the `.tgz` archives from [GitHub Releases](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases)). Keep a cloned folder where Unity can access it after installation.
+2. Open your Worlds project in Unity. Choose **Window → Package Manager → + → Add package from disk** (or **Add package from tarball** for `.tgz` files).
+3. Select the `package.json` (or `.tgz`) for each feature you need. Install in this order. [Unity local package installation](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-local.html)
 
 | Order | Package | Install when you want |
 | --- | --- | --- |
 | 1 | [Xerox](../Packages/com.portalflow.xerox/package.json) | Native Udon node search, themes, recipes, and samples |
 | 2 | [Xerox Story Pack](../Packages/com.portalflow.xerox.story/package.json) | Branching dialogue and story prefabs |
-| 3 | [Xerox MCP](../Packages/com.portalflow.xerox.mcp/package.json) | AI-assisted graph and story editing. Requires both packages above and a Unity project on physical **G:**. |
+| 3 | [Xerox MCP](../Packages/com.portalflow.xerox.mcp/package.json) | AI-assisted graph and story editing. Requires both packages above and a local Unity project. |
 
-For local `.tgz` archives, choose **Add package from tarball** in the same menu and use the same order. The MCP archive is paired with its separate `XeroxMcpServer.py` script. The repository’s [package builder](../Tools/BuildPackages.py) can produce the archives from source. Give it an empty G: output directory and add `--include-mcp` when you need the MCP package and server. [Unity tarball installation](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-tarball.html)
+For `.tgz` archives, choose **Add package from tarball** in the same menu and use the same order. The MCP archive is paired with its separate `XeroxMcpServer.py` script. The repository’s [package builder](../Tools/BuildPackages.py) can produce the archives from source. Give it an empty output directory and add `--include-mcp` when you need the MCP package and server. [Unity tarball installation](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-tarball.html)
 
 Run this from the checkout root to build all three packages.
 
 ~~~powershell
-python -B Tools/BuildPackages.py --output G:/Xerox-Package-Build --include-mcp
+python -B Tools/BuildPackages.py --output ./dist-packages --include-mcp
 ~~~
 
 After installation, open a native Udon Graph and look for **Xerox Find**. Check for **Window → Xerox → Story Pack** and **Tools → Xerox → MCP** if you installed those add-ons.
@@ -79,17 +87,17 @@ To change the room from dialogue, add a **Signal** node with a custom event name
 
 ## Connect an AI assistant
 
-The current **Xerox MCP 0.2.0** bridge runs locally. Install all three Xerox packages, make sure Python 3 is available to your client, and open the target Unity project from a physical **G:** path. In Unity, choose **Tools → Xerox → MCP → Start Read Only** for inspection or **Start With Editing** to allow writes while Unity is in Edit mode.
+The current **Xerox MCP 0.3.0** bridge runs locally on any local filesystem path. Install all three Xerox packages, make sure Python 3.10+ is available to your client (standard library only), and open the target Unity project. In Unity, choose **Tools → Xerox → MCP → Start Read Only** for inspection or **Start With Editing** to allow writes while Unity is in Edit mode.
 
 ### Configure a client
 
-For Codex, put this server entry in the client’s `config.toml`. Replace `G:/Xerox` with your checkout directory and `G:/VRChat/MyWorld` with the exact Unity project folder that contains `Assets` and `ProjectSettings`. For the demo, the example project path would be `G:/Xerox/Hosts/VRChatDemo`.
+For Codex, copy [`.codex/config.toml.example`](../.codex/config.toml.example) or add this server entry to your client’s `config.toml`. Replace `/path/to/xerox-blueprints-for-unity-udon` with your checkout directory (or point directly at your downloaded `XeroxMcpServer.py`) and `/path/to/YourVRChatWorld` with the exact Unity project folder that contains `Assets` and `ProjectSettings`.
 
 ~~~toml
 [mcp_servers.xerox]
 command = "python"
-args = ["-B", "G:/Xerox/Tools/XeroxMcpServer.py", "--project", "G:/VRChat/MyWorld"]
-cwd = "G:/Xerox"
+args = ["-B", "/path/to/xerox-blueprints-for-unity-udon/Tools/XeroxMcpServer.py", "--project", "/path/to/YourVRChatWorld"]
+cwd = "/path/to/xerox-blueprints-for-unity-udon"
 tool_timeout_sec = 90
 ~~~
 
@@ -140,7 +148,7 @@ Use the SDK’s **Build & Test** to try interactions in the VRChat client. For s
 | Two door buttons open the same door | In each caller, check the target Udon Behaviour and its own door instance, then save the scene. |
 | An NPC choice stops the story | Validate the graph, follow the choice wire to a valid reply or End node, then rebake and retry. |
 | A story changes locally but another player sees different dialogue | Each player has local dialogue state. Synchronize shared world state in a receiving Udon behavior when the design calls for it. |
-| MCP can't reach Unity | Make sure the intended Unity editor is open, the bridge has been started from the Xerox menu, and `--project` points to that exact G: project. |
+| MCP can't reach Unity | Make sure the intended Unity editor is open, the bridge has been started from the Xerox menu, and `--project` points to that exact local Unity project folder. |
 | MCP reports a stale revision | Inspect the current asset and preview again against its new revision. |
 | MCP lists nodes but won't apply a change | Check `editing_enabled`, `udon_editing_supported`, and whether Unity is in Edit mode. |
 

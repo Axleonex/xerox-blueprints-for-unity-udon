@@ -1,0 +1,7 @@
+# Copy this file to `.codex/config.toml` (or add the block to your global Codex
+# config) and replace both paths with your own local directories.
+
+[mcp_servers.xerox]
+command = "python"
+args = ["-B", "/path/to/xerox-blueprints-for-unity-udon/Tools/XeroxMcpServer.py", "--project", "/path/to/YourVRChatWorld"]
+cwd = "/path/to/xerox-blueprints-for-unity-udon"

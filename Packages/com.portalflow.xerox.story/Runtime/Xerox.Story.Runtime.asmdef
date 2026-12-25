@@ -8,5 +8,15 @@
     "VRC.SDK3",
     "UnityEngine.UI"
   ],
+  "defineConstraints": [
+    "XEROX_STORY_HAS_WORLDS"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.vrchat.worlds",
+      "expression": "[3.10.6,4.0.0)",
+      "define": "XEROX_STORY_HAS_WORLDS"
+    }
+  ],
   "autoReferenced": true
 }

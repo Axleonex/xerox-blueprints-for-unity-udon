@@ -52,12 +52,13 @@ namespace PortalFlow.Xerox.Mcp
         {
             Close();
             var project = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
-            RequireLocalPath(project);
+            RequireLocalPath(project, false);
             var root = Path.Combine(project, "Library", "XeroxMcp");
-            RequireLocalPath(root);
+            RequireLocalPath(root, true);
             var nonce = Guid.NewGuid().ToString("N");
             mailbox = Path.Combine(root, nonce);
             Directory.CreateDirectory(mailbox);
+            RequireLocalPath(mailbox, true);
             endpoint = Path.Combine(root, "endpoint.json");
             using (var process = Process.GetCurrentProcess())
                 Publish(endpoint, new JObject
@@ -74,13 +75,16 @@ namespace PortalFlow.Xerox.Mcp
             Debug.Log("Xerox MCP is active for this Unity project (" + (writable ? "editing" : "read only") + ").");
         }
 
-        private static void RequireLocalPath(string path)
+        private static void RequireLocalPath(string path, bool rejectReparsePoint)
         {
-            if (!string.Equals(Path.GetPathRoot(path), @"G:\", StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("The Xerox MCP project and mailbox must be on G:.");
-            for (var item = new DirectoryInfo(path); item != null; item = item.Parent)
+            if (string.IsNullOrWhiteSpace(path) || !Path.IsPathRooted(path) || path.StartsWith(@"\\", StringComparison.Ordinal))
+                throw new InvalidOperationException("The Xerox MCP project and mailbox must use a local filesystem path.");
+            if (rejectReparsePoint)
+            {
+                var item = new DirectoryInfo(path);
                 if (item.Exists && (item.Attributes & FileAttributes.ReparsePoint) != 0)
-                    throw new InvalidOperationException("The Xerox MCP mailbox must use physical project directories on G:.");
+                    throw new InvalidOperationException("The Xerox MCP mailbox must be a real local directory, not a symbolic link or junction.");
+            }
         }
 
         private static void Close()
