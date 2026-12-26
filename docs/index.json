@@ -1,0 +1,183 @@
+{
+  "name": "Xerox for Unity Udon",
+  "id": "com.portalflow.xerox.vpm",
+  "url": "https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json",
+  "author": "Axleonex",
+  "packages": {
+    "com.portalflow.xerox": {
+      "versions": {
+        "0.3.0": {
+          "name": "com.portalflow.xerox",
+          "version": "0.3.0",
+          "displayName": "Xerox",
+          "description": "Blueprint-inspired workflows, node discovery, reusable recipes, and behavior contract tools for VRChat Udon Graph.",
+          "unity": "2022.3",
+          "license": "MIT",
+          "keywords": [
+            "visual-scripting",
+            "udon",
+            "vrchat",
+            "blueprint",
+            "editor"
+          ],
+          "author": {
+            "name": "Axleonex",
+            "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon",
+            "email": "57645501+Axleonex@users.noreply.github.com"
+          },
+          "documentationUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/docs/XEROX-MANUAL.md",
+          "changelogUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/CHANGELOG.md",
+          "licensesUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/Packages/com.portalflow.xerox/LICENSE.md",
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git"
+          },
+          "samples": [
+            {
+              "displayName": "Two-Door Starter Scene",
+              "description": "Two independently wired Synced Door instances and stock Udon Graph callers. Requires the VRChat Worlds SDK.",
+              "path": "Samples~/Two-Door Starter Scene"
+            },
+            {
+              "displayName": "Cooldown Recipe",
+              "description": "Editable stock Udon cooldown with independent state. Requires the VRChat Worlds SDK.",
+              "path": "Samples~/Cooldown Recipe"
+            }
+          ],
+          "vpmDependencies": {
+            "com.vrchat.worlds": ">=3.10.6 <4.0.0"
+          },
+          "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/com.portalflow.xerox-0.3.0.zip",
+          "repo": "https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json",
+          "zipSHA256": "15d677069c26fa1d3d83927337906b2b8ff70734cd7a01d6a4813da5b8ed79cb"
+        }
+      }
+    },
+    "com.portalflow.xerox.story": {
+      "versions": {
+        "0.2.0": {
+          "name": "com.portalflow.xerox.story",
+          "displayName": "Xerox Story Pack",
+          "version": "0.2.0",
+          "unity": "2022.3",
+          "description": "Visual story authoring and local Udon playback for Xerox.",
+          "license": "MIT",
+          "keywords": [
+            "visual-scripting",
+            "udon",
+            "vrchat",
+            "dialogue",
+            "story"
+          ],
+          "author": {
+            "name": "Axleonex",
+            "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon",
+            "email": "57645501+Axleonex@users.noreply.github.com"
+          },
+          "documentationUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/docs/XEROX-MANUAL.md",
+          "changelogUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/CHANGELOG.md",
+          "licensesUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/Packages/com.portalflow.xerox.story/LICENSE.md",
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git"
+          },
+          "dependencies": {
+            "com.unity.ugui": "1.0.0",
+            "com.unity.nuget.newtonsoft-json": "3.2.1"
+          },
+          "vpmDependencies": {
+            "com.vrchat.worlds": ">=3.10.6 <4.0.0",
+            "com.portalflow.xerox": ">=0.3.0 <0.4.0"
+          },
+          "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/com.portalflow.xerox.story-0.2.0.zip",
+          "repo": "https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json",
+          "zipSHA256": "3f96850c6909e2318c26466de822f5c2fdc33e8b53d95496ae0a2675e7b278de"
+        }
+      }
+    },
+    "com.portalflow.xerox.mcp": {
+      "versions": {
+        "0.3.0": {
+          "name": "com.portalflow.xerox.mcp",
+          "displayName": "Xerox MCP",
+          "version": "0.3.0",
+          "unity": "2022.3",
+          "description": "Local Model Context Protocol bridge for Xerox, the Udon Graph editor, and Story Pack.",
+          "license": "MIT",
+          "keywords": [
+            "mcp",
+            "udon",
+            "vrchat",
+            "visual-scripting",
+            "editor"
+          ],
+          "author": {
+            "name": "Axleonex",
+            "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon",
+            "email": "57645501+Axleonex@users.noreply.github.com"
+          },
+          "documentationUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/docs/XEROX-MANUAL.md",
+          "changelogUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/CHANGELOG.md",
+          "licensesUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/Packages/com.portalflow.xerox.mcp/LICENSE.md",
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git"
+          },
+          "dependencies": {
+            "com.unity.nuget.newtonsoft-json": "3.2.1"
+          },
+          "vpmDependencies": {
+            "com.vrchat.worlds": ">=3.10.6 <4.0.0",
+            "com.portalflow.xerox": ">=0.3.0 <0.4.0",
+            "com.portalflow.xerox.story": ">=0.2.0 <0.3.0"
+          },
+          "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/com.portalflow.xerox.mcp-0.3.0.zip",
+          "repo": "https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json",
+          "zipSHA256": "53342df199485b96e130e624f5a06f65f597be35492021ccff579de6227797ba"
+        }
+      }
+    },
+    "com.portalflow.xerox.suite": {
+      "versions": {
+        "0.3.0": {
+          "name": "com.portalflow.xerox.suite",
+          "displayName": "Xerox Complete Suite (All Packages)",
+          "version": "0.3.0",
+          "unity": "2022.3",
+          "description": "One-click VRChat Creator Companion bundle that installs Xerox, Xerox Story Pack, and Xerox MCP together.",
+          "license": "MIT",
+          "keywords": [
+            "visual-scripting",
+            "udon",
+            "vrchat",
+            "blueprint",
+            "story",
+            "mcp",
+            "vpm"
+          ],
+          "author": {
+            "name": "Axleonex",
+            "email": "57645501+Axleonex@users.noreply.github.com",
+            "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon"
+          },
+          "documentationUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/docs/XEROX-MANUAL.md",
+          "changelogUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/CHANGELOG.md",
+          "licensesUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/Packages/com.portalflow.xerox.suite/LICENSE.md",
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git"
+          },
+          "vpmDependencies": {
+            "com.vrchat.worlds": ">=3.10.6 <4.0.0",
+            "com.portalflow.xerox": ">=0.3.0 <0.4.0",
+            "com.portalflow.xerox.story": ">=0.2.0 <0.3.0",
+            "com.portalflow.xerox.mcp": ">=0.3.0 <0.4.0"
+          },
+          "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/com.portalflow.xerox.suite-0.3.0.zip",
+          "repo": "https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json",
+          "zipSHA256": "e33f82c9fb04798d49246cdd960d0af20154abe11065842cb4e4bf7315ae5f9e"
+        }
+      }
+    }
+  }
+}

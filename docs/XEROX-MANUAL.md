@@ -13,7 +13,13 @@ Xerox adds Blueprint-style graph tools to VRChat’s official Udon Graph. The op
 
 Use **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**, the combination used for Xerox’s graph editing checks. Create or open a **Worlds** project in VRChat Creator Companion. Use **Manage Project** to check the SDK version before opening Unity. [Manage an existing Worlds project](https://vcc.docs.vrchat.com/vpm/#manage-packages-in-existing-projects)
 
-### Install via Git URL (recommended)
+### Install via VRChat Creator Companion / VPM (recommended, 1-click)
+
+1. Open the [Xerox VCC Listing](https://axleonex.github.io/xerox-blueprints-for-unity-udon/) and click **Add to VRChat Creator Companion** (or add `https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json` under **VCC → Settings → Packages → Add Repository**).
+2. Open your VRChat **Worlds** project in VCC → **Manage Project**.
+3. Click **+** next to **Xerox Complete Suite (All Packages)** to install **Xerox**, **Xerox Story Pack**, and **Xerox MCP** together in one click — or install individual packages from the same list.
+
+### Install via Git URL
 
 Open your VRChat Worlds project in Unity, choose **Window → Package Manager → + → Add package from git URL...**, and add the packages you need in this order:
 
@@ -35,10 +41,10 @@ Open your VRChat Worlds project in Unity, choose **Window → Package Manager �
 
 For `.tgz` archives, choose **Add package from tarball** in the same menu and use the same order. The MCP archive is paired with its separate `XeroxMcpServer.py` script. The repository’s [package builder](../Tools/BuildPackages.py) can produce the archives from source. Give it an empty output directory and add `--include-mcp` when you need the MCP package and server. [Unity tarball installation](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-tarball.html)
 
-Run this from the checkout root to build all three packages.
+Run this from the checkout root to build all three UPM tarballs (add `--vpm` to also build the VPM `.zip` archives, the `com.portalflow.xerox.suite` metapackage, and `index.json`).
 
 ~~~powershell
-python -B Tools/BuildPackages.py --output ./dist-packages --include-mcp
+python -B Tools/BuildPackages.py --output ./dist-packages --include-mcp --vpm
 ~~~
 
 After installation, open a native Udon Graph and look for **Xerox Find**. Check for **Window → Xerox → Story Pack** and **Tools → Xerox → MCP** if you installed those add-ons.

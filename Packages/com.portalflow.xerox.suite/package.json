@@ -1,0 +1,36 @@
+{
+  "name": "com.portalflow.xerox.suite",
+  "displayName": "Xerox Complete Suite (All Packages)",
+  "version": "0.3.0",
+  "unity": "2022.3",
+  "description": "One-click VRChat Creator Companion bundle that installs Xerox, Xerox Story Pack, and Xerox MCP together.",
+  "license": "MIT",
+  "keywords": [
+    "visual-scripting",
+    "udon",
+    "vrchat",
+    "blueprint",
+    "story",
+    "mcp",
+    "vpm"
+  ],
+  "author": {
+    "name": "Axleonex",
+    "email": "57645501+Axleonex@users.noreply.github.com",
+    "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon"
+  },
+  "documentationUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/docs/XEROX-MANUAL.md",
+  "changelogUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/Packages/com.portalflow.xerox.suite/LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git"
+  },
+  "dependencies": {},
+  "vpmDependencies": {
+    "com.vrchat.worlds": ">=3.10.6 <4.0.0",
+    "com.portalflow.xerox": ">=0.3.0 <0.4.0",
+    "com.portalflow.xerox.story": ">=0.2.0 <0.3.0",
+    "com.portalflow.xerox.mcp": ">=0.3.0 <0.4.0"
+  }
+}

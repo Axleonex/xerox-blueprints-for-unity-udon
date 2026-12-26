@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xerox for Unity Udon — VRChat Creator Companion (VPM) Listing</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --card: #171d27;
+      --border: #2a3446;
+      --text: #e8eef8;
+      --muted: #9aa7bd;
+      --accent: #4c8dff;
+      --accent-hover: #6aa1ff;
+      --good: #2fbf71;
+      --code-bg: #0b0e14;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0 0 28px; color: var(--muted); font-size: 1.05rem; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); }
+    .url-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      overflow-x: auto;
+    }
+    .url-row code { flex: 1; white-space: nowrap; }
+    .copy-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
+    .steps {
+      margin: 16px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    .steps strong { color: var(--text); }
+    h2 { font-size: 1.25rem; margin: 28px 0 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .pkg {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .pkg.featured { border-color: var(--accent); }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(76, 141, 255, 0.16);
+      color: #9ec0ff;
+      margin-bottom: 8px;
+    }
+    .pkg h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .pkg .id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .pkg p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .meta {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .meta a { color: #9ec0ff; text-decoration: none; }
+    .meta a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Xerox for Unity Udon</h1>
+    <p class="subtitle">Blueprint-inspired workflows, visual NPC dialogue (Story Pack), and MCP bridge for VRChat Worlds (Unity 2022.3.22f1 · VRChat Worlds SDK 3.10.6+ · MIT License).</p>
+
+    <section class="hero">
+      <div class="actions">
+        <a class="btn btn-primary" href="vcc://vpm/addRepo?url=https%3A%2F%2Faxleonex.github.io%2Fxerox-blueprints-for-unity-udon%2Findex.json">
+          Add to VRChat Creator Companion
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/Axleonex/xerox-blueprints-for-unity-udon">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases">Releases</a>
+      </div>
+
+      <div class="url-row">
+        <code id="repo-url">https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json</code>
+        <button class="copy-btn" type="button" onclick="copyUrl(this)">Copy URL</button>
+      </div>
+
+      <ol class="steps">
+        <li>Click <strong>Add to VRChat Creator Companion</strong> above (or paste the URL into <strong>VCC → Settings → Packages → Add Repository</strong>).</li>
+        <li>Open your VRChat <strong>Worlds</strong> project in VCC → <strong>Manage Project</strong>.</li>
+        <li>Click <strong>+</strong> next to <strong>Xerox Complete Suite (All Packages)</strong> for a 1-click install of everything — or install individual packages below.</li>
+      </ol>
+    </section>
+
+    <h2>Packages in this listing</h2>
+    <div class="grid">
+      <article class="pkg featured">
+        <span class="badge">Recommended · 1-Click All</span>
+        <h3>Xerox Complete Suite</h3>
+        <span class="id">com.portalflow.xerox.suite · v0.3.0</span>
+        <p>One-click metapackage that installs Xerox, Xerox Story Pack, and Xerox MCP together and verifies VRChat Worlds SDK 3.10.6+.</p>
+      </article>
+      <article class="pkg">
+        <h3>Xerox</h3>
+        <span class="id">com.portalflow.xerox · v0.3.0</span>
+        <p>Blueprint-inspired Udon Graph finder, reusable recipes (Do Once, Gate, Cooldown, Synced Door), and optional Blueprint theme.</p>
+      </article>
+      <article class="pkg">
+        <h3>Xerox Story Pack</h3>
+        <span class="id">com.portalflow.xerox.story · v0.2.0</span>
+        <p>Visual branching dialogue editor and local Udon playback for talking NPCs. Automatically installs Xerox.</p>
+      </article>
+      <article class="pkg">
+        <h3>Xerox MCP</h3>
+        <span class="id">com.portalflow.xerox.mcp · v0.3.0</span>
+        <p>Local Model Context Protocol bridge for AI assistants. Automatically installs Xerox and Story Pack. Grab <code>XeroxMcpServer.py</code> from Releases to connect your AI client.</p>
+      </article>
+    </div>
+
+    <footer class="meta">
+      <span>License: MIT</span>
+      <a href="https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/docs/XEROX-MANUAL.md">Xerox Manual</a>
+      <a href="https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="./index.json">Raw index.json</a>
+    </footer>
+  </main>
+
+  <script>
+    function copyUrl(btn) {
+      const url = document.getElementById("repo-url").textContent.trim();
+      navigator.clipboard.writeText(url).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>

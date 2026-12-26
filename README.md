@@ -5,8 +5,9 @@ Xerox is a free Unity tool that brings Blueprint-inspired workflows to VRChat’
 ## Start here
 
 1. Open a VRChat **Worlds** project. This release is verified with **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**.
-2. Install the packages you need in **Window → Package Manager → +** (in order — **Story Pack** requires **Xerox**, and **Xerox MCP** requires both):
-   - **Git URL (recommended):** click **Add package from git URL...** and add:
+2. Choose your install method:
+   - **1-Click VRChat Creator Companion / VPM (recommended):** open the [Xerox VCC Listing](https://axleonex.github.io/xerox-blueprints-for-unity-udon/), click **Add to VRChat Creator Companion**, then in VCC **Manage Project** install **Xerox Complete Suite (All Packages)** for everything in one click (or install **Xerox**, **Xerox Story Pack**, or **Xerox MCP** individually). Direct VPM URL: `https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json`
+   - **Unity Package Manager — Git URL:** open **Window → Package Manager → + → Add package from git URL...** and add (in order — **Story Pack** requires **Xerox**, and **Xerox MCP** requires both):
      - `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.3.0`
      - `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.story#v0.3.0` *(optional — dialogue & NPCs)*
      - `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.mcp#v0.3.0` *(optional — AI assistant MCP bridge)*
@@ -95,10 +96,10 @@ python -B Tools/XeroxMcpServer.py --project /path/to/YourVRChatWorld
 
 ## Build package archives
 
-To build installable `.tgz` archives from source, run the [package builder](Tools/BuildPackages.py) from the checkout with `--output` pointing to an empty directory. Add `--include-mcp` to include the MCP package and standalone `XeroxMcpServer.py`. Use Unity’s tarball installer to load the archives. [Install from a tarball](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-tarball.html)
+To build installable `.tgz` archives from source, run the [package builder](Tools/BuildPackages.py) from the checkout with `--output` pointing to an empty directory. Add `--include-mcp` to include the MCP package and standalone `XeroxMcpServer.py`, and add `--vpm` to also build the VRChat Creator Companion `.zip` packages, `com.portalflow.xerox.suite` metapackage, and VPM `index.json`. Use Unity’s tarball installer to load `.tgz` archives. [Install from a tarball](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-tarball.html)
 
 ## License
 
-**MIT License** ([`LICENSE`](LICENSE)) — applies to the entire repository, including **Xerox** (`Packages/com.portalflow.xerox`), **Xerox Story Pack** (`Packages/com.portalflow.xerox.story`), **Xerox MCP** (`Packages/com.portalflow.xerox.mcp`), tools, documentation, and skills. Anyone is free to use, modify, redistribute, or edit this repository with their own tools or AI assistants.
+**MIT License** ([`LICENSE`](LICENSE)) — applies to the entire repository, including **Xerox** (`Packages/com.portalflow.xerox`), **Xerox Story Pack** (`Packages/com.portalflow.xerox.story`), **Xerox MCP** (`Packages/com.portalflow.xerox.mcp`), **Xerox Complete Suite** (`Packages/com.portalflow.xerox.suite`), tools, documentation, and skills. Anyone is free to use, modify, redistribute, or edit this repository with their own tools or AI assistants.
 
 [Xerox Manual](docs/XEROX-MANUAL.md) · [Changelog](CHANGELOG.md) · [Xerox MCP README](Packages/com.portalflow.xerox.mcp/README.md) · [Legacy story import fixture](Fixtures/LegacyStory)
