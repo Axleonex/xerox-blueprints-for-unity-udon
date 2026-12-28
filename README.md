@@ -54,13 +54,19 @@ Start with a reusable recipe such as **Do Once**, **Gate**, or **Cooldown**, the
 
 </details>
 
-## Try the Three Ways to Talk demo
+## Try Xerox Testing world
 
-The editable demo uses **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**.
+[![Cyberpunk district with Bex, Tero and Lock at the night market](docs/District/Spawn.png)](docs/District/README.md)
 
-1. Clone this repository. In [VRChat Creator Companion](https://vcc.docs.vrchat.com/vpm/#manage-packages-in-existing-projects), add [`Hosts/VRChatDemo`](Hosts/VRChatDemo) as an existing project. In **Manage Project**, install Worlds SDK **3.10.6** and its dependencies if they are missing.
-2. Open the project with the pinned Unity editor and load [`ThreeWaysToTalk.unity`](Hosts/VRChatDemo/Assets/XeroxNpcDemo/Generated/ThreeWaysToTalk.unity).
-3. Read the introduction card on the left wall, then visit each character. Use the VRChat SDK’s **Build & Test** to try the interactions in a local VRChat client.
+The sample world comes with the repository. Clone it to get the scene, city, characters and graphs together. The editable project uses **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**.
+
+1. In [VRChat Creator Companion](https://vcc.docs.vrchat.com/vpm/#manage-packages-in-existing-projects), add [`Hosts/VRChatDemo`](Hosts/VRChatDemo) as an existing project. In **Manage Project**, install Worlds SDK **3.10.6** and its dependencies if they are missing.
+2. Open the project with the pinned Unity editor and open [`Xerox Testing world.unity`](Hosts/VRChatDemo/Assets/XeroxDistrict/Xerox%20Testing%20world.unity).
+3. Press **Play** with ClientSim enabled or use the VRChat SDK’s **Build & Test** for a local visit. At the left **Compare** booth, press **Try Udon** twice and **Try Xerox** twice. Both signs turn on and off.
+
+The standard graph checks whether its sign is lit. The Xerox **Flip Flop** recipe builds editable nodes that remember which action comes next. Both run in Udon. [Compare the two graphs and follow the illustrated tour](docs/District/README.md).
+
+At the shop, press **Talk** to start. **Graph** and **Deep Dive** explain the interaction above each counter.
 
 | Station | Character | What to try |
 | --- | --- | --- |
@@ -100,6 +106,6 @@ To build installable `.tgz` archives from source, run the [package builder](Tool
 
 ## License
 
-**MIT License** ([`LICENSE`](LICENSE)) — applies to the entire repository, including **Xerox** (`Packages/com.portalflow.xerox`), **Xerox Story Pack** (`Packages/com.portalflow.xerox.story`), **Xerox MCP** (`Packages/com.portalflow.xerox.mcp`), **Xerox Complete Suite** (`Packages/com.portalflow.xerox.suite`), tools, documentation, and skills. Anyone is free to use, modify, redistribute, or edit this repository with their own tools or AI assistants.
+The **[MIT License](LICENSE)** covers the Xerox code and documentation. See the [sample asset credits](Hosts/VRChatDemo/Assets/XeroxDistrict/Credits.txt) for CC0 art, SIL Open Font License fonts and third-party notices. The MIT-licensed packages include **Xerox** (`Packages/com.portalflow.xerox`), **Xerox Story Pack** (`Packages/com.portalflow.xerox.story`), **Xerox MCP** (`Packages/com.portalflow.xerox.mcp`), **Xerox Complete Suite** (`Packages/com.portalflow.xerox.suite`).
 
 [Xerox Manual](docs/XEROX-MANUAL.md) · [Changelog](CHANGELOG.md) · [Xerox MCP README](Packages/com.portalflow.xerox.mcp/README.md) · [Legacy story import fixture](Fixtures/LegacyStory)

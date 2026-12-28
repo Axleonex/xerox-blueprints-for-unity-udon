@@ -79,7 +79,7 @@ Use **Window → PortalFlow → Udon Graph Theme → Blueprint Inspired** to ena
 
 ### Remember a choice or trigger a world effect
 
-Use a story variable and a **Set** node to remember a choice, then use a **Branch** node to choose a later reply. Tero’s candle conversation shows this workflow. Each viewer’s story progress is local. If you enable persistence and use multiple instances of the same story, assign distinct checkpoint **Slot** values for independent progress. [Tero’s story asset](../Hosts/VRChatDemo/Assets/XeroxNpcDemo/Generated/Tero_StoryPack.asset)
+Use a story variable and a **Set** node to remember a choice, then use a **Branch** node to choose a later reply. Tero’s candle conversation shows this workflow. Each viewer’s story progress is local. If you enable persistence and use multiple instances of the same story, assign distinct checkpoint **Slot** values for independent progress. [Tero’s story asset](../Hosts/VRChatDemo/Assets/XeroxDistrict/Tero%20Candles.asset)
 
 To change the room from dialogue, add a **Signal** node with a custom event name, assign the receiver’s Udon Behaviour to the story player’s **Signal Target**, and wire that event to the world action in the receiver’s graph. Lock’s scene combines this pattern with native room controls. Set scene references on the prefab instance. [Lock’s story graph](../Hosts/VRChatDemo/Assets/XeroxNpcDemo/Generated/Lock_HybridStory.asset) · [Lock’s native graph](../Hosts/VRChatDemo/Assets/XeroxNpcDemo/Generated/Lock_Hybrid.asset)
 
@@ -87,7 +87,9 @@ To change the room from dialogue, add a **Signal** node with a custom event name
 
 1. In Creator Companion, choose **Add Existing Project** and select [`Hosts/VRChatDemo`](../Hosts/VRChatDemo) from your checkout.
 2. In **Manage Project**, install Worlds SDK **3.10.6** and its dependencies if needed. Open the project in Unity **2022.3.22f1**. The demo manifest already references the Xerox source packages in this checkout. [Demo manifest](../Hosts/VRChatDemo/Packages/manifest.json) · [VPM SDK pin](../Hosts/VRChatDemo/Packages/vpm-manifest.json)
-3. Open [`ThreeWaysToTalk.unity`](../Hosts/VRChatDemo/Assets/XeroxNpcDemo/Generated/ThreeWaysToTalk.unity) and try the characters with **Build & Test**.
+3. Open [Xerox Testing world](../Hosts/VRChatDemo/Assets/XeroxDistrict/Xerox%20Testing%20world.unity). Press **Play** with ClientSim enabled or use **Build & Test**.
+4. At **Compare** on the left, try both switches. Follow the [illustrated guide](District/README.md) to compare the manual Branch with the Xerox Flip Flop recipe.
+5. Press **Talk** at the middle counter. Choose a candle, ask Tero where he keeps it, then try the other candle. Stop Play mode and choose **Tools → Xerox → First reply** to edit the blue candle answer.
 
 **Bex** uses native Udon Graph for sticky-note dialogue. **Tero** uses Story Pack for a candle conversation with choices and a remembered reply. **Lock** uses both to offer dialogue choices and react to lighting, particles, and shader controls. Open their graph assets to see how the three approaches are wired.
 

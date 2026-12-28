@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/XeroxNpcDemo/Generated/ThreeWaysToTalk.unity
-    guid: 20f559924b99b4b4c8d0fab0ee58d2b5
+    path: Assets/XeroxDistrict/Xerox Testing world.unity
+    guid: cfa89da89f13a9c48ade708e0f24236a
   m_configObjects:
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 338b2e352bf202243897a5086289e13a, type: 2}

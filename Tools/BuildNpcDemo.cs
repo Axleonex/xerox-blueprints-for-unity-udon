@@ -25,7 +25,11 @@ public static class BuildNpcDemo
     public const string Root = "Assets/XeroxNpcDemo";
     public const string Content = Root + "/Generated";
     public const string WorkflowScreenshots = Root + "/WorkflowScreenshots";
-    public const string ScenePath = Content + "/ThreeWaysToTalk.unity";
+    private const string District = "Assets/XeroxDistrict";
+    public const string ScenePath = District + "/Xerox Testing world.unity";
+
+    // Room construction and layout mutations are for disposable test fixtures only.
+    private const string FixturePath = Content + "/NpcFixture.unity";
     public const string WorkflowPagesGraph = Content + "/WorkflowPages.asset";
     public const string BexGraph = Content + "/Bex_Blueprints.asset";
     public const string LockGraph = Content + "/Lock_Hybrid.asset";
@@ -95,14 +99,14 @@ public static class BuildNpcDemo
             CreateTalkButton(lockStation.transform, Amber, lockBehaviour, "OpenDialogue");
             ExplainComparison(tero.transform, bex.transform, lockStation.transform);
 
-            Require(EditorSceneManager.SaveScene(scene, ScenePath), "Could not save the demo scene.");
+            Require(EditorSceneManager.SaveScene(scene, FixturePath), "Could not save the demo scene.");
             AssetDatabase.SaveAssets();
             ValidateScene();
             PreviewEffects(output);
             Preview(output, teroPlayer, lockPlayer, bexPanel.gameObject);
             Export(output);
 
-            File.WriteAllText(Path.Combine(output, "BUILD-PASS.txt"), ScenePath);
+            File.WriteAllText(Path.Combine(output, "BUILD-PASS.txt"), FixturePath);
             exit = 0;
         }
         catch (Exception error)
@@ -1220,7 +1224,10 @@ public static class BuildNpcDemo
         var descriptor = roots.Single(obj => obj.name == "VRChat World");
         Require(descriptor.GetComponent<VRCSceneDescriptor>().spawns.Length == 1 &&
             string.IsNullOrEmpty(descriptor.GetComponent<PipelineManager>().blueprintId), "Expected a local scene with one spawn.");
-        var teroStory = AssetDatabase.LoadAssetAtPath<StoryAsset>(Content + "/Tero_StoryPack.asset");
+        var teroStory = AssetDatabase.LoadAssetAtPath<StoryAsset>(
+            EditorSceneManager.GetActiveScene().path == ScenePath
+                ? District + "/Tero Candles.asset"
+                : Content + "/Tero_StoryPack.asset");
         var lockStory = AssetDatabase.LoadAssetAtPath<StoryAsset>(Content + "/Lock_HybridStory.asset");
         Require(tero.transform.Find("Story Player").GetComponent<StoryPlayer>() != null &&
             tero.GetComponentsInChildren<UdonBehaviour>(true).All(udon => !(udon.programSource is UdonGraphProgramAsset) ||
@@ -1270,7 +1277,7 @@ public static class BuildNpcDemo
             PreviewLine(tero, "Tero", FirstLine("Tero_StoryPack"));
             PreviewLine(lockStory, "Lock", FirstLine("Lock_HybridStory"));
             bexPanel.SetActive(true);
-            Capture(camera, Path.Combine(output, "ThreeWaysToTalk.png"));
+            Capture(camera, Path.Combine(output, "NpcFixture.png"));
             if (GameObject.Find(EffectsRoot)?.transform.Find("NPC reactions") != null)
             {
                 ShowPreviewReaction("Lock", LockBurstLine);
@@ -1284,7 +1291,7 @@ public static class BuildNpcDemo
         finally
         {
             UnityEngine.Object.DestroyImmediate(camera.gameObject);
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
         }
     }
 
@@ -1350,12 +1357,16 @@ public static class BuildNpcDemo
 
     private static void Export(string output)
     {
-        var demoAssets = AssetDatabase.GetAllAssetPaths().Where(path => path == Root || path.StartsWith(Root + "/", StringComparison.Ordinal))
+        bool district = EditorSceneManager.GetActiveScene().path == ScenePath;
+        var demoAssets = AssetDatabase.GetAllAssetPaths()
+            .Where(path => path == Root || path.StartsWith(Root + "/", StringComparison.Ordinal) ||
+                (district && (path == District || path.StartsWith(District + "/", StringComparison.Ordinal))))
+            .Where(path => !district || path != FixturePath)
             .Where(path => path != Content + "/Tero_RoomReactions.asset" && path != Content + "/Lock_RoomReactions.asset")
             .Append("Assets/XeroxStory/Programs/StoryRuntimeAssembly.asset").ToArray();
         var exported = demoAssets.Concat(AssetDatabase.GetDependencies(demoAssets, true))
             .Where(path => path.StartsWith("Assets/", StringComparison.Ordinal)).Distinct().ToArray();
-        AssetDatabase.ExportPackage(exported, Path.Combine(output, "ThreeWaysToTalk.unitypackage"), ExportPackageOptions.Default);
+        AssetDatabase.ExportPackage(exported, Path.Combine(output, district ? "Xerox Testing world.unitypackage" : "NpcFixture.unitypackage"), ExportPackageOptions.Default);
     }
 
     public static void ExportSaved()
@@ -1365,7 +1376,8 @@ public static class BuildNpcDemo
         {
             Require(Directory.Exists(output) && Path.GetPathRoot(output) == @"G:\", "Expected a physical G output directory.");
             EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
-            WriteSavedOutputs(output);
+            ValidateScene();
+            Export(output);
             EditorApplication.Exit(0);
         }
         catch (Exception error)
@@ -1392,7 +1404,7 @@ public static class BuildNpcDemo
         try
         {
             Require(Directory.Exists(output) && Path.GetPathRoot(output) == @"G:\", "Expected a physical G output directory.");
-            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            var scene = EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
             ValidateScene();
             Require(GameObject.Find(EffectsRoot) == null && AssetDatabase.LoadMainAssetAtPath(ParticleGraph) == null &&
                 AssetDatabase.LoadMainAssetAtPath(BeaconLightGraph) == null && AssetDatabase.LoadMainAssetAtPath(RoomLightGraph) == null,
@@ -1401,7 +1413,7 @@ public static class BuildNpcDemo
             Require(EditorSceneManager.SaveScene(scene), "Could not save the effects controls.");
             AssetDatabase.SaveAssets();
             WriteSavedOutputs(output);
-            File.WriteAllText(Path.Combine(output, "EFFECTS-BUILD-PASS.txt"), ScenePath);
+            File.WriteAllText(Path.Combine(output, "EFFECTS-BUILD-PASS.txt"), FixturePath);
             EditorApplication.Exit(0);
         }
         catch (Exception error)
@@ -1418,7 +1430,7 @@ public static class BuildNpcDemo
         try
         {
             Require(Directory.Exists(output) && Path.GetPathRoot(output) == @"G:\", "Expected a physical G output directory.");
-            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            var scene = EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
             var tero = GameObject.Find("Tero").transform;
             var bex = GameObject.Find("Bex").transform;
             var lockStation = GameObject.Find("Lock").transform;
@@ -1436,9 +1448,9 @@ public static class BuildNpcDemo
             ExplainComparison(tero, bex, lockStation);
             Require(EditorSceneManager.SaveScene(scene), "Could not save the comparison scene.");
             AssetDatabase.SaveAssets();
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
             WriteSavedOutputs(output);
-            File.WriteAllText(Path.Combine(output, "COMPARISON-BUILD-PASS.txt"), ScenePath);
+            File.WriteAllText(Path.Combine(output, "COMPARISON-BUILD-PASS.txt"), FixturePath);
             EditorApplication.Exit(0);
         }
         catch (Exception error)
@@ -1455,12 +1467,12 @@ public static class BuildNpcDemo
         try
         {
             Require(Directory.Exists(output) && Path.GetPathRoot(output) == @"G:\", "Expected a physical G output directory.");
-            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            var scene = EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
             ValidateScene();
             ExplainComparison(GameObject.Find("Tero").transform, GameObject.Find("Bex").transform,
                 GameObject.Find("Lock").transform);
             Require(EditorSceneManager.SaveScene(scene), "Could not save the workflow placards.");
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
             Canvas.ForceUpdateCanvases();
             Require(Mathf.Approximately(GameObject.Find("Bex").transform.position.x, -StationSpacing) &&
                 Mathf.Approximately(GameObject.Find("Tero").transform.position.x, 0f) &&
@@ -1504,11 +1516,11 @@ public static class BuildNpcDemo
         try
         {
             Require(Directory.Exists(output) && Path.GetPathRoot(output) == @"G:\", "Expected a physical G output directory.");
-            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            var scene = EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
             ValidateScene();
             ConfigureXeroxIntroduction();
             Require(EditorSceneManager.SaveScene(scene), "Could not save the Xerox side panel.");
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
             Canvas.ForceUpdateCanvases();
             var card = (RectTransform)GameObject.Find(XeroxIntroduction).transform;
             var labels = card.GetComponentsInChildren<Text>();
@@ -1706,7 +1718,7 @@ public static class BuildNpcDemo
 
     public static void UpdateLockConversation()
     {
-        var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        var scene = EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
         var station = GameObject.Find("Lock").transform;
         var story = MakeLock();
         RefreshSceneStory(station, story);
@@ -1747,7 +1759,7 @@ public static class BuildNpcDemo
         finally
         {
             UnityEngine.Object.DestroyImmediate(camera.gameObject);
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
         }
         AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
     }
@@ -1755,13 +1767,13 @@ public static class BuildNpcDemo
     public static void SaveWorkflowScreenshots(string output, bool lockOnly = false)
     {
         Require(Directory.Exists(output) && Path.GetPathRoot(output) == @"G:\", "Expected a physical G output directory.");
-        var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        var scene = EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
         ValidateScene();
         var lockStation = GameObject.Find("Lock").transform;
         if (lockOnly) ConfigureLockWorkflowScreenshots(lockStation);
         else ConfigureWorkflowScreenshots(GameObject.Find("Tero").transform, GameObject.Find("Bex").transform, lockStation);
         Require(EditorSceneManager.SaveScene(scene), "Could not save the three screenshot placards.");
-        EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
         ValidateScene();
         Canvas.ForceUpdateCanvases();
 
@@ -1832,7 +1844,7 @@ public static class BuildNpcDemo
         Preview(output, GameObject.Find("Tero").GetComponentInChildren<StoryPlayer>(true),
             GameObject.Find("Lock").GetComponentInChildren<StoryPlayer>(true),
             GameObject.Find("Bex").transform.Find("Bex dialogue").gameObject);
-        File.Copy(ScenePath, Path.Combine(output, "ThreeWaysToTalk.unity"));
+        File.Copy(FixturePath, Path.Combine(output, "NpcFixture.unity"));
     }
 
     private static void RefreshSceneStory(Transform station, StoryAsset story)
@@ -1852,7 +1864,7 @@ public static class BuildNpcDemo
         try
         {
             Require(Directory.Exists(output) && Path.GetPathRoot(output) == @"G:\", "Expected a physical G output directory.");
-            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            var scene = EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
             ValidateScene();
             var station = GameObject.Find("Bex");
             var panel = station.transform.Find("Bex dialogue");
@@ -1866,7 +1878,7 @@ public static class BuildNpcDemo
             Require(button.onClick.GetPersistentEventCount() == 1, "Expected one saved Bex topic callback.");
             UnityEventTools.RegisterStringPersistentListener(button.onClick, 0, behaviour.SendCustomEvent, BexKindsEvent);
             Require(EditorSceneManager.SaveScene(scene), "Could not save Bex's sticky-note topics.");
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(FixturePath, OpenSceneMode.Single);
             WriteSavedOutputs(output);
             File.WriteAllText(Path.Combine(output, "BEX-TOPICS-PASS.txt"), BexKindsTopic);
             EditorApplication.Exit(0);

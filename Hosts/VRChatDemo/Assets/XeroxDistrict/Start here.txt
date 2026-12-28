@@ -1,0 +1,26 @@
+Xerox Testing world
+Local night market guide
+
+Open Hosts/VRChatDemo with Unity 2022.3.22f1 and the VRChat Worlds SDK 3.10.6.
+
+Open Assets/XeroxDistrict/Xerox Testing world.unity and press Play with ClientSim enabled.
+Walk to the middle counter. Press Talk. Choose a candle and ask where Tero keeps it.
+Press Continue and choose Try the other candle. The answer depends on your choice.
+At the other counters, ask Bex about notes and try Make sparks while Lock is talking.
+Instructions, Graph and Deep Dive change the overhead screens. Talk restarts a conversation.
+Stop and start Play mode for a fresh visit.
+
+Compare the switches
+At the left booth, press Try Udon twice and then Try Xerox twice. Each sign turns on and off.
+In Assets/XeroxDistrict, open Switch - Standard Udon. Follow ToggleLamp to Branch. It checks whether the sign is active and switches it to the opposite state.
+Open Switch - Xerox Flip Flop. Xerox Find creates the memory and alternating paths. Follow the two outputs to SetActive. Both graphs use editable, native Udon nodes.
+The recipe can alternate between any two actions, even without a sign to check.
+
+Change a reply
+1. Stop Play mode. Open Tools > Xerox > First reply.
+2. Write a short line in What Tero says. For example, try “My blue candle lives beside the neon fish on the windowsill.”
+3. Choose Apply story to Tero. This saves the district story and updates Tero in the scene. Save the scene.
+4. Press Play and try both choices. Only the blue answer to Where do you keep it? should change.
+5. To undo the example, stop Play mode. Choose Use original line, then Apply story to Tero. Save the scene.
+
+Explore the full story graph opens Assets/XeroxDistrict/Tero Candles.asset. Save and validate your story there, then reload it in First reply and apply it to the scene.
