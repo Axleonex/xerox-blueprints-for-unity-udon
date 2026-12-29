@@ -9,6 +9,9 @@ Start on the crossing facing Bex, Tero and Lock. Turn right and follow the illum
 Try an exhibit
 All 48 cases start on still pictures. Aim at the mint PLAY button below the graph and interact. The picture gives way to an animated shader and a particle system. Press STOP to restore the still. Starting another exhibit switches off the previous one. Each visitor controls their own view.
 
+Zoom into a picture
+Select ZOOM beside PLAY or STOP to open the displayed graph. Choose UDON, EFFECT or PREVIEW to inspect another picture without changing playback. Use + and - to zoom between 1x and 32x. Drag the image, scroll with the wheel or move the two scrollbars to read different areas. FIT centres the complete picture. CLOSE returns to the lectern. Walking away also closes the reader. These controls affect only your view.
+
 Read the graph
 The left caption names the exhibit and describes the preview. The right caption explains the complete screenshot below it. Before PLAY, this is the Udon graph for the controls in the Xerox Blueprint Inspired theme. Read left to right. SetFloat passes the exhibit number. Each material already has its own compiled graph. SetColor sets the primary and highlight colours. A second SetFloat tunes the named effect parameter. Emit adds a burst to the running particle system.
 
