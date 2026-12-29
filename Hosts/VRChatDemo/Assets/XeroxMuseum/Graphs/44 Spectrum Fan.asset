@@ -1,0 +1,840 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f11136daadff0b44ac2278a314682ab, type: 3}
+  m_Name: 44 Spectrum Fan
+  m_EditorClassIdentifier: 
+  serializedUdonProgramAsset: {fileID: 11400000, guid: c0ecb56a811792e4f84d036cc5250015, type: 2}
+  udonAssembly: ".data_start\r\n\r\n    .export XeroxFlipFlop1_LastOutput\r\n   
+    .export Surface\r\n    .export Photons\r\n    .export Live\r\n    .export Still\r\n   
+    .export Selector\r\n    \r\n    __Int32_0: %SystemInt32, null\r\n    __Int32_1:
+    %SystemInt32, null\r\n    __Int32_2: %SystemInt32, null\r\n    __Boolean_0: %SystemBoolean,
+    null\r\n    __Int32_3: %SystemInt32, null\r\n    __Int32_4: %SystemInt32, null\r\n   
+    __Int32_5: %SystemInt32, null\r\n    __Int32_6: %SystemInt32, null\r\n    __Int32_7:
+    %SystemInt32, null\r\n    __instance_0: %UnityEngineGameObject, this\r\n    __value_0:
+    %SystemBoolean, null\r\n    __instance_1: %UnityEngineGameObject, this\r\n   
+    __value_1: %SystemBoolean, null\r\n    __instance_2: %UnityEngineParticleSystem,
+    null\r\n    __instance_3: %UnityEngineMaterial, null\r\n    __name_0: %SystemString,
+    null\r\n    __value_2: %SystemSingle, null\r\n    __instance_4: %UnityEngineMaterial,
+    null\r\n    __name_1: %SystemString, null\r\n    __value_3: %UnityEngineColor,
+    null\r\n    __instance_5: %UnityEngineMaterial, null\r\n    __name_2: %SystemString,
+    null\r\n    __value_4: %UnityEngineColor, null\r\n    __instance_6: %UnityEngineMaterial,
+    null\r\n    __name_3: %SystemString, null\r\n    __value_5: %SystemSingle, null\r\n   
+    __instance_7: %UnityEngineParticleSystem, null\r\n    __count_0: %SystemInt32,
+    null\r\n    __Int32_8: %SystemInt32, null\r\n    __Int32_9: %SystemInt32, null\r\n   
+    __instance_8: %UnityEngineGameObject, this\r\n    __value_6: %SystemBoolean,
+    null\r\n    __instance_9: %UnityEngineGameObject, this\r\n    __value_7: %SystemBoolean,
+    null\r\n    __Boolean_1: %SystemBoolean, null\r\n    __instance_A: %UnityEngineUIToggle,
+    null\r\n    __instance_B: %UnityEngineUIToggle, null\r\n    __value_8: %SystemBoolean,
+    null\r\n    __instance_C: %UnityEngineUIToggle, null\r\n    __value_9: %SystemBoolean,
+    null\r\n    XeroxFlipFlop1_State: %SystemInt32, null\r\n    XeroxFlipFlop1_LastOutput:
+    %SystemInt32, null\r\n    Surface: %UnityEngineMaterial, null\r\n    Photons:
+    %UnityEngineParticleSystem, null\r\n    Live: %UnityEngineGameObject, this\r\n   
+    Still: %UnityEngineGameObject, this\r\n    Selector: %UnityEngineUIToggle, null\r\n\r\n.data_end\r\n\r\n.code_start\r\n\r\n   
+    .export XeroxFlipFlop1_Reset\r\n    \r\n    XeroxFlipFlop1_Reset:\r\n    \r\n       
+    PUSH, __Int32_0\r\n        PUSH, XeroxFlipFlop1_State\r\n        COPY\r\n       
+    PUSH, __Int32_1\r\n        PUSH, XeroxFlipFlop1_LastOutput\r\n        COPY\r\n       
+    JUMP, 0xFFFFFFFC\r\n    \r\n    .export XeroxFlipFlop1_Enter\r\n    \r\n    XeroxFlipFlop1_Enter:\r\n   
+    \r\n        PUSH, __Int32_2\r\n        PUSH, XeroxFlipFlop1_LastOutput\r\n       
+    COPY\r\n        PUSH, __Int32_5\r\n        PUSH, __Int32_4\r\n        COPY\r\n       
+    PUSH, XeroxFlipFlop1_State\r\n        PUSH, __Int32_4\r\n        PUSH, __Boolean_0\r\n       
+    EXTERN, \"SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean\"\r\n       
+    PUSH, __Boolean_0\r\n        JUMP_IF_FALSE, 0x00000230\r\n        PUSH, __Int32_6\r\n       
+    PUSH, XeroxFlipFlop1_State\r\n        COPY\r\n        PUSH, __Int32_7\r\n       
+    PUSH, XeroxFlipFlop1_LastOutput\r\n        COPY\r\n        PUSH, Still\r\n       
+    PUSH, __instance_0\r\n        COPY\r\n        PUSH, __instance_0\r\n        PUSH,
+    __value_0\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    PUSH, Live\r\n        PUSH, __instance_1\r\n        COPY\r\n        PUSH, __instance_1\r\n       
+    PUSH, __value_1\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    PUSH, Photons\r\n        PUSH, __instance_2\r\n        COPY\r\n        PUSH,
+    __instance_2\r\n        EXTERN, \"UnityEngineParticleSystem.__Play__SystemVoid\"\r\n       
+    PUSH, Surface\r\n        PUSH, __instance_3\r\n        COPY\r\n        PUSH,
+    __instance_3\r\n        PUSH, __name_0\r\n        PUSH, __value_2\r\n       
+    EXTERN, \"UnityEngineMaterial.__SetFloat__SystemString_SystemSingle__SystemVoid\"\r\n       
+    PUSH, Surface\r\n        PUSH, __instance_4\r\n        COPY\r\n        PUSH,
+    __instance_4\r\n        PUSH, __name_1\r\n        PUSH, __value_3\r\n       
+    EXTERN, \"UnityEngineMaterial.__SetColor__SystemString_UnityEngineColor__SystemVoid\"\r\n       
+    PUSH, Surface\r\n        PUSH, __instance_5\r\n        COPY\r\n        PUSH,
+    __instance_5\r\n        PUSH, __name_2\r\n        PUSH, __value_4\r\n       
+    EXTERN, \"UnityEngineMaterial.__SetColor__SystemString_UnityEngineColor__SystemVoid\"\r\n       
+    PUSH, Surface\r\n        PUSH, __instance_6\r\n        COPY\r\n        PUSH,
+    __instance_6\r\n        PUSH, __name_3\r\n        PUSH, __value_5\r\n       
+    EXTERN, \"UnityEngineMaterial.__SetFloat__SystemString_SystemSingle__SystemVoid\"\r\n       
+    PUSH, Photons\r\n        PUSH, __instance_7\r\n        COPY\r\n        PUSH,
+    __instance_7\r\n        PUSH, __count_0\r\n        EXTERN, \"UnityEngineParticleSystem.__Emit__SystemInt32__SystemVoid\"\r\n       
+    JUMP, 0x000002B0\r\n        PUSH, __Int32_8\r\n        PUSH, XeroxFlipFlop1_State\r\n       
+    COPY\r\n        PUSH, __Int32_9\r\n        PUSH, XeroxFlipFlop1_LastOutput\r\n       
+    COPY\r\n        PUSH, Still\r\n        PUSH, __instance_8\r\n        COPY\r\n       
+    PUSH, __instance_8\r\n        PUSH, __value_6\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    PUSH, Live\r\n        PUSH, __instance_9\r\n        COPY\r\n        PUSH, __instance_9\r\n       
+    PUSH, __value_7\r\n        EXTERN, \"UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0xFFFFFFFC\r\n    \r\n    .export _interact\r\n    \r\n    _interact:\r\n   
+    \r\n        PUSH, Selector\r\n        PUSH, __instance_A\r\n        COPY\r\n       
+    PUSH, __instance_A\r\n        PUSH, __Boolean_1\r\n        EXTERN, \"UnityEngineUIToggle.__get_isOn__SystemBoolean\"\r\n       
+    PUSH, __Boolean_1\r\n        JUMP_IF_FALSE, 0x00000328\r\n        PUSH, Selector\r\n       
+    PUSH, __instance_B\r\n        COPY\r\n        PUSH, __instance_B\r\n        PUSH,
+    __value_8\r\n        EXTERN, \"UnityEngineUIToggle.__set_isOn__SystemBoolean__SystemVoid\"\r\n       
+    JUMP, 0x00000354\r\n        PUSH, Selector\r\n        PUSH, __instance_C\r\n       
+    COPY\r\n        PUSH, __instance_C\r\n        PUSH, __value_9\r\n        EXTERN,
+    \"UnityEngineUIToggle.__set_isOn__SystemBoolean__SystemVoid\"\r\n        JUMP,
+    0xFFFFFFFC\r\n    \r\n\r\n.code_end\r\n"
+  assemblyError: 
+  graphData:
+    name: 
+    description: 
+    nodes:
+    - fullName: Variable_SystemInt32
+      uid: 2fe1e807-c4d5-426c-9ac9-5e09fca0f0be
+      position: {x: 0, y: 0}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XeroxFlipFlop1_State
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Variable_SystemInt32
+      uid: 496389cf-7c74-48ee-b19f-a51188e43b3e
+      position: {x: 280, y: 0}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|-1
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XeroxFlipFlop1_LastOutput
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Const_SystemInt32
+      uid: 3541033f-f412-46bb-97cf-f4dd93cb3031
+      position: {x: -188, y: -301}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: Const_SystemInt32
+      uid: 6786ee23-75af-4636-810d-b4b6da7ca6ba
+      position: {x: 207, y: -301}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|-1
+    - fullName: Set_Variable
+      uid: bc15370d-0e60-4e5d-ae82-a40a733963a5
+      position: {x: 245, y: -453}
+      nodeUIDs:
+      - 
+      - 6786ee23-75af-4636-810d-b4b6da7ca6ba|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|496389cf-7c74-48ee-b19f-a51188e43b3e
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Set_Variable
+      uid: 6c749146-b000-41ae-8208-b7b1123dde26
+      position: {x: -150, y: -453}
+      nodeUIDs:
+      - 
+      - 3541033f-f412-46bb-97cf-f4dd93cb3031|0
+      - 
+      flowUIDs:
+      - bc15370d-0e60-4e5d-ae82-a40a733963a5
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|2fe1e807-c4d5-426c-9ac9-5e09fca0f0be
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Get_Variable
+      uid: a2905751-fcb0-4734-8b1b-b03140ebb899
+      position: {x: -240, y: 530}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|2fe1e807-c4d5-426c-9ac9-5e09fca0f0be
+    - fullName: Const_SystemInt32
+      uid: a6e6bf57-0377-4128-882c-663225fb6ee5
+      position: {x: -240, y: 665}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: SystemInt32.__op_Equality__SystemInt32_SystemInt32__SystemBoolean
+      uid: 153aeac2-8c54-4277-8245-fd3b0109ff72
+      position: {x: 80, y: 518}
+      nodeUIDs:
+      - a2905751-fcb0-4734-8b1b-b03140ebb899|0
+      - a6e6bf57-0377-4128-882c-663225fb6ee5|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: Const_SystemInt32
+      uid: 37faf1bb-0527-4771-b7b1-ac51f4f6b922
+      position: {x: 497, y: 152}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|1
+    - fullName: Const_SystemInt32
+      uid: e4ffffa2-88fb-4b59-b375-877958399ddf
+      position: {x: 882, y: 152}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: Block
+      uid: 09f9302b-39d7-4d65-b894-91713a3ce75e
+      position: {x: 1330, y: 0}
+      nodeUIDs: []
+      flowUIDs:
+      - 608d1d03-9f0e-45df-963d-34098ded2a12
+      nodeValues: []
+    - fullName: Set_Variable
+      uid: 94b1eaf5-1d15-41b3-b81b-c3690047990f
+      position: {x: 920, y: 0}
+      nodeUIDs:
+      - 
+      - e4ffffa2-88fb-4b59-b375-877958399ddf|0
+      - 
+      flowUIDs:
+      - 09f9302b-39d7-4d65-b894-91713a3ce75e
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|496389cf-7c74-48ee-b19f-a51188e43b3e
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Set_Variable
+      uid: 9fb3b98b-ecdb-4cb8-ab6a-66976c9af539
+      position: {x: 535, y: 0}
+      nodeUIDs:
+      - 
+      - 37faf1bb-0527-4771-b7b1-ac51f4f6b922|0
+      - 
+      flowUIDs:
+      - 94b1eaf5-1d15-41b3-b81b-c3690047990f
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|2fe1e807-c4d5-426c-9ac9-5e09fca0f0be
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Const_SystemInt32
+      uid: 7ca07c34-b25e-4a91-a317-76a0f2883a20
+      position: {x: 497, y: 702}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: Const_SystemInt32
+      uid: 73670aa6-cd29-4f49-8226-82e1e8a0ef8b
+      position: {x: 882, y: 702}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|1
+    - fullName: Block
+      uid: 214925c9-24b2-4085-9832-c63c7b65d4ac
+      position: {x: 1330, y: 550}
+      nodeUIDs: []
+      flowUIDs:
+      - 3843270e-b94b-4a58-9b46-4f754391a08b
+      nodeValues: []
+    - fullName: Set_Variable
+      uid: f055da11-518d-4d2e-85d7-b1bf9ba0a9ad
+      position: {x: 920, y: 550}
+      nodeUIDs:
+      - 
+      - 73670aa6-cd29-4f49-8226-82e1e8a0ef8b|0
+      - 
+      flowUIDs:
+      - 214925c9-24b2-4085-9832-c63c7b65d4ac
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|496389cf-7c74-48ee-b19f-a51188e43b3e
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Set_Variable
+      uid: 716975d6-150e-483a-9078-40b9f964d021
+      position: {x: 535, y: 550}
+      nodeUIDs:
+      - 
+      - 7ca07c34-b25e-4a91-a317-76a0f2883a20|0
+      - 
+      flowUIDs:
+      - f055da11-518d-4d2e-85d7-b1bf9ba0a9ad
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|2fe1e807-c4d5-426c-9ac9-5e09fca0f0be
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Branch
+      uid: ba50829a-ccdc-4a87-acd8-24000c63647a
+      position: {x: 150, y: 220}
+      nodeUIDs:
+      - 153aeac2-8c54-4277-8245-fd3b0109ff72|0
+      flowUIDs:
+      - 9fb3b98b-ecdb-4cb8-ab6a-66976c9af539
+      - 716975d6-150e-483a-9078-40b9f964d021
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Event_Custom
+      uid: a3503d68-fd53-4a39-bdb4-3be185f90e45
+      position: {x: -510, y: -453}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 6c749146-b000-41ae-8208-b7b1123dde26
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XeroxFlipFlop1_Reset
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: Const_SystemInt32
+      uid: 097b91e0-4c8f-437b-bbff-284f319f66e4
+      position: {x: -238, y: 372}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|-1
+    - fullName: Set_Variable
+      uid: 8b270d41-4fb7-4398-8a4b-cb46ad95b0a6
+      position: {x: -200, y: 220}
+      nodeUIDs:
+      - 
+      - 097b91e0-4c8f-437b-bbff-284f319f66e4|0
+      - 
+      flowUIDs:
+      - ba50829a-ccdc-4a87-acd8-24000c63647a
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|496389cf-7c74-48ee-b19f-a51188e43b3e
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Event_Custom
+      uid: 876214c9-4319-49d3-be48-9c5688cd5ebf
+      position: {x: -495, y: 220}
+      nodeUIDs:
+      - 
+      - 
+      flowUIDs:
+      - 8b270d41-4fb7-4398-8a4b-cb46ad95b0a6
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|XeroxFlipFlop1_Enter
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0
+    - fullName: Variable_UnityEngineMaterial
+      uid: b9155f6c-4964-4f04-a05d-1dd06f46e151
+      position: {x: 1450, y: 300}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Surface
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Variable_UnityEngineParticleSystem
+      uid: b7eb236d-f335-4841-a9a7-6fa83f6a7bfb
+      position: {x: 1870, y: 300}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Photons
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Variable_UnityEngineGameObject
+      uid: 8c8baffa-a57c-4572-befe-4392af8fab55
+      position: {x: 1850, y: 300}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Live
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Variable_UnityEngineGameObject
+      uid: ba273b4e-bc71-4c91-b282-26b8fd8cbb29
+      position: {x: 1640, y: 300}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Still
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Variable_UnityEngineUIToggle
+      uid: 35ffd21e-642d-4c52-ae35-d0001148c4d7
+      position: {x: -900, y: 300}
+      nodeUIDs:
+      - 
+      - 
+      - 
+      - 
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|Selector
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|none
+    - fullName: Get_Variable
+      uid: e65e7606-2e05-442e-af20-b21e7a3269b6
+      position: {x: -1690, y: 460}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|35ffd21e-642d-4c52-ae35-d0001148c4d7
+    - fullName: UnityEngineUIToggle.__get_isOn__SystemBoolean
+      uid: 5b13e0c1-00bd-4801-a573-04fc3babe501
+      position: {x: -1430, y: 410}
+      nodeUIDs:
+      - e65e7606-2e05-442e-af20-b21e7a3269b6|0
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Branch
+      uid: 42f30cab-bfc9-4041-8a4e-edb4b94331c4
+      position: {x: -1130, y: 225}
+      nodeUIDs:
+      - 5b13e0c1-00bd-4801-a573-04fc3babe501|0
+      flowUIDs:
+      - aa777d97-90f3-4abc-822f-a6a9e22454b3
+      - 599ec569-550a-4578-b1c5-f2c9117c9609
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Get_Variable
+      uid: c5b07b4b-7eda-4571-89d2-a5172d2f852d
+      position: {x: -922, y: 200}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|35ffd21e-642d-4c52-ae35-d0001148c4d7
+    - fullName: UnityEngineUIToggle.__set_isOn__SystemBoolean__SystemVoid
+      uid: aa777d97-90f3-4abc-822f-a6a9e22454b3
+      position: {x: -840, y: 0}
+      nodeUIDs:
+      - c5b07b4b-7eda-4571-89d2-a5172d2f852d|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Get_Variable
+      uid: fe7346ca-20a8-42c8-8400-3174544cae27
+      position: {x: -922, y: 640}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|35ffd21e-642d-4c52-ae35-d0001148c4d7
+    - fullName: UnityEngineUIToggle.__set_isOn__SystemBoolean__SystemVoid
+      uid: 599ec569-550a-4578-b1c5-f2c9117c9609
+      position: {x: -840, y: 440}
+      nodeUIDs:
+      - fe7346ca-20a8-42c8-8400-3174544cae27|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    - fullName: Event_Interact
+      uid: b5198d4f-a69e-4c02-82bf-0ea8726b8f49
+      position: {x: -1440, y: 225}
+      nodeUIDs: []
+      flowUIDs:
+      - 42f30cab-bfc9-4041-8a4e-edb4b94331c4
+      nodeValues: []
+    - fullName: Get_Variable
+      uid: 9b0ffbad-3085-4186-ac19-06137cb819ab
+      position: {x: 1820, y: 205}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|8c8baffa-a57c-4572-befe-4392af8fab55
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 4b1a368e-33c1-445e-8854-9c43be475af1
+      position: {x: 1900, y: 0}
+      nodeUIDs:
+      - 9b0ffbad-3085-4186-ac19-06137cb819ab|0
+      - 
+      flowUIDs:
+      - 11400c0f-0663-4313-81c7-eae89217bcf9
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    - fullName: Get_Variable
+      uid: 8d4db5e6-e1b5-4f27-a54b-933cac6c605b
+      position: {x: 1500, y: 205}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|ba273b4e-bc71-4c91-b282-26b8fd8cbb29
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 608d1d03-9f0e-45df-963d-34098ded2a12
+      position: {x: 1580, y: 0}
+      nodeUIDs:
+      - 8d4db5e6-e1b5-4f27-a54b-933cac6c605b|0
+      - 
+      flowUIDs:
+      - 4b1a368e-33c1-445e-8854-9c43be475af1
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Get_Variable
+      uid: d3e3bf16-a886-4b91-bf5f-01b4a55d393c
+      position: {x: 3720, y: 228}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|b7eb236d-f335-4841-a9a7-6fa83f6a7bfb
+    - fullName: UnityEngineParticleSystem.__Emit__SystemInt32__SystemVoid
+      uid: 86947101-018b-4a00-af43-c369bdb2d2a3
+      position: {x: 3770, y: 0}
+      nodeUIDs:
+      - d3e3bf16-a886-4b91-bf5f-01b4a55d393c|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|48
+    - fullName: Get_Variable
+      uid: 0dd89da9-b69a-458e-acb2-5335ae20dedb
+      position: {x: 3390, y: 228}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|b9155f6c-4964-4f04-a05d-1dd06f46e151
+    - fullName: UnityEngineMaterial.__SetFloat__SystemString_SystemSingle__SystemVoid
+      uid: c6384e9b-7d42-42a9-ad8e-14bf26f0fb1d
+      position: {x: 3440, y: 0}
+      nodeUIDs:
+      - 0dd89da9-b69a-458e-acb2-5335ae20dedb|0
+      - 
+      - 
+      flowUIDs:
+      - 86947101-018b-4a00-af43-c369bdb2d2a3
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|_Spread
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|0.88
+    - fullName: Get_Variable
+      uid: 0a3e6ddb-9155-4a63-a37a-7c4ffd4c6875
+      position: {x: 3060, y: 228}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|b9155f6c-4964-4f04-a05d-1dd06f46e151
+    - fullName: UnityEngineMaterial.__SetColor__SystemString_UnityEngineColor__SystemVoid
+      uid: e71d0ee0-57e5-4989-b0d9-2c017c841d11
+      position: {x: 3110, y: 0}
+      nodeUIDs:
+      - 0a3e6ddb-9155-4a63-a37a-7c4ffd4c6875|0
+      - 
+      - 
+      flowUIDs:
+      - c6384e9b-7d42-42a9-ad8e-14bf26f0fb1d
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|_B
+      - unityObjectValue: {fileID: 0}
+        stringValue: UnityEngine.Color, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null|{"r":1.0,"g":0.3176470696926117,"b":0.729411780834198,"a":1.0}
+    - fullName: Get_Variable
+      uid: c6ce55c7-2cf7-4c8f-b011-ea9ed030a1bf
+      position: {x: 2730, y: 228}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|b9155f6c-4964-4f04-a05d-1dd06f46e151
+    - fullName: UnityEngineMaterial.__SetColor__SystemString_UnityEngineColor__SystemVoid
+      uid: 77c21c90-71b8-41a2-9e0b-0c32d473c9ca
+      position: {x: 2780, y: 0}
+      nodeUIDs:
+      - c6ce55c7-2cf7-4c8f-b011-ea9ed030a1bf|0
+      - 
+      - 
+      flowUIDs:
+      - e71d0ee0-57e5-4989-b0d9-2c017c841d11
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|_A
+      - unityObjectValue: {fileID: 0}
+        stringValue: UnityEngine.Color, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null|{"r":0.32549020648002627,"g":0.8117647171020508,"b":1.0,"a":1.0}
+    - fullName: Get_Variable
+      uid: d4996828-a2a3-43fc-bd12-1869733ff2e7
+      position: {x: 2400, y: 228}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|b9155f6c-4964-4f04-a05d-1dd06f46e151
+    - fullName: UnityEngineMaterial.__SetFloat__SystemString_SystemSingle__SystemVoid
+      uid: 40cab20f-688b-424b-9a81-ea3b8866b34a
+      position: {x: 2450, y: 0}
+      nodeUIDs:
+      - d4996828-a2a3-43fc-bd12-1869733ff2e7|0
+      - 
+      - 
+      flowUIDs:
+      - 77c21c90-71b8-41a2-9e0b-0c32d473c9ca
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|_Case
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|43
+    - fullName: Get_Variable
+      uid: 14315297-a74f-4795-aecb-d33cad6c6e1f
+      position: {x: 2140, y: 228}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|b7eb236d-f335-4841-a9a7-6fa83f6a7bfb
+    - fullName: UnityEngineParticleSystem.__Play__SystemVoid
+      uid: 11400c0f-0663-4313-81c7-eae89217bcf9
+      position: {x: 2170, y: 0}
+      nodeUIDs:
+      - 14315297-a74f-4795-aecb-d33cad6c6e1f|0
+      flowUIDs:
+      - 40cab20f-688b-424b-9a81-ea3b8866b34a
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+    - fullName: Get_Variable
+      uid: d46e0083-43de-46f8-b8b6-7e6dbafab692
+      position: {x: 1820, y: 755}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|8c8baffa-a57c-4572-befe-4392af8fab55
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 248991e7-7c1f-4c45-9fc1-d7d553f9f3c7
+      position: {x: 1900, y: 550}
+      nodeUIDs:
+      - d46e0083-43de-46f8-b8b6-7e6dbafab692|0
+      - 
+      flowUIDs:
+      - 
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|False
+    - fullName: Get_Variable
+      uid: 740f3f53-861f-40cc-8c85-6037f0ea9320
+      position: {x: 1500, y: 755}
+      nodeUIDs:
+      - 
+      flowUIDs: []
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089|ba273b4e-bc71-4c91-b282-26b8fd8cbb29
+    - fullName: UnityEngineGameObject.__SetActive__SystemBoolean__SystemVoid
+      uid: 3843270e-b94b-4a58-9b46-4f754391a08b
+      position: {x: 1580, y: 550}
+      nodeUIDs:
+      - 740f3f53-861f-40cc-8c85-6037f0ea9320|0
+      - 
+      flowUIDs:
+      - 248991e7-7c1f-4c45-9fc1-d7d553f9f3c7
+      nodeValues:
+      - unityObjectValue: {fileID: 0}
+        stringValue: 
+      - unityObjectValue: {fileID: 0}
+        stringValue: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089|True
+    updateOrder: 0
+  graphElementData: []
+  version: 1.0.0
+  showAssembly: 0

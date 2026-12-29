@@ -1,0 +1,474 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5245fc929f08b145a1f4f58d6aacf2a, type: 3}
+  m_Name: 12 Silver Lining
+  m_EditorClassIdentifier: 
+  title: Silver Lining
+  parameter: Density
+  primary: 988aff
+  accent: ffcb81
+  particles: Mist
+  profile: 11
+  amount: 0.64
+  nodes:
+  - id: n0
+    op: Coordinates
+    caption: 
+    inputs: []
+    x: -3822
+    y: 0
+  - id: n1
+    op: X
+    caption: 
+    inputs:
+    - n0
+    x: -3528
+    y: 0
+  - id: n2
+    op: Y
+    caption: 
+    inputs:
+    - n0
+    x: -3234
+    y: 0
+  - id: n5
+    op: Length
+    caption: 
+    inputs:
+    - n0
+    x: -882
+    y: 0
+  - id: n6
+    op: Time
+    caption: 
+    inputs: []
+    x: -3822
+    y: 193
+  - id: n7
+    op: Profile
+    caption: 
+    inputs: []
+    x: -4116
+    y: 0
+  - id: n8
+    op: Multiply
+    caption: 
+    inputs:
+    - n7
+    - 2.3
+    x: -3822
+    y: 386
+  - id: n9
+    op: Add
+    caption: 
+    inputs:
+    - n6
+    - n8
+    x: -3528
+    y: 193
+  - id: n10
+    op: Control
+    caption: 
+    inputs: []
+    x: -2058
+    y: 0
+  - id: n11
+    op: Vector
+    caption: 
+    inputs:
+    - 0.13
+    - 0.22
+    x: -2352
+    y: 0
+  - id: n12
+    op: Subtract
+    caption: 
+    inputs:
+    - n0
+    - n11
+    x: -2058
+    y: 193
+  - id: n13
+    op: Length
+    caption: 
+    inputs:
+    - n12
+    x: -1764
+    y: 0
+  - id: n14
+    op: Band
+    caption: 
+    inputs:
+    - n13
+    - 0.36
+    x: -882
+    y: 193
+  - id: n15
+    op: Vector
+    caption: 
+    inputs:
+    - 0.29
+    - 0.3
+    x: -1764
+    y: 193
+  - id: n16
+    op: Subtract
+    caption: 
+    inputs:
+    - n0
+    - n15
+    x: -1470
+    y: 0
+  - id: n17
+    op: Length
+    caption: 
+    inputs:
+    - n16
+    x: -1176
+    y: 0
+  - id: n18
+    op: Smoothstep
+    caption: 
+    inputs:
+    - 0.25
+    - 0.27
+    - n17
+    x: -882
+    y: 386
+  - id: n19
+    op: Multiply
+    caption: 
+    inputs:
+    - n14
+    - n18
+    x: -588
+    y: 0
+  - id: n20
+    op: Multiply
+    caption: 
+    inputs:
+    - n1
+    - 3
+    x: -3234
+    y: 193
+  - id: n21
+    op: Multiply
+    caption: 
+    inputs:
+    - n9
+    - 0.3
+    x: -3234
+    y: 386
+  - id: n22
+    op: Subtract
+    caption: 
+    inputs:
+    - n20
+    - n21
+    x: -2940
+    y: 0
+  - id: n23
+    op: Multiply
+    caption: 
+    inputs:
+    - n2
+    - 8
+    x: -2940
+    y: 193
+  - id: n24
+    op: Vector
+    caption: 
+    inputs:
+    - n22
+    - n23
+    x: -2646
+    y: 0
+  - id: n25
+    op: Fractal
+    caption: 
+    inputs:
+    - n24
+    x: -2352
+    y: 193
+  - id: n26
+    op: Add
+    caption: 
+    inputs:
+    - n2
+    - 0.51
+    x: -1764
+    y: 386
+  - id: n27
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.64
+    - n25
+    x: -2058
+    y: 386
+  - id: n28
+    op: Multiply
+    caption: 
+    inputs:
+    - n27
+    - n10
+    x: -1764
+    y: 579
+  - id: n29
+    op: Subtract
+    caption: 
+    inputs:
+    - n26
+    - n28
+    x: -1470
+    y: 193
+  - id: n30
+    op: Glow
+    caption: 
+    inputs:
+    - n29
+    - 0.18
+    x: -882
+    y: 583
+  - id: n31
+    op: Multiply
+    caption: 
+    inputs:
+    - 1.45
+    - n25
+    x: -882
+    y: 776
+  - id: n32
+    op: Multiply
+    caption: 
+    inputs:
+    - n30
+    - n31
+    x: -588
+    y: 193
+  - id: n33
+    op: Glow
+    caption: 
+    inputs:
+    - n29
+    - 0.08
+    x: -1176
+    y: 193
+  - id: n34
+    op: Multiply
+    caption: 
+    inputs:
+    - n33
+    - n25
+    x: -882
+    y: 969
+  - id: n35
+    op: Subtract
+    caption: 
+    inputs:
+    - n13
+    - 0.36
+    x: -1470
+    y: 386
+  - id: n36
+    op: Glow
+    caption: 
+    inputs:
+    - n35
+    - 0.13
+    x: -1176
+    y: 386
+  - id: n37
+    op: Multiply
+    caption: 
+    inputs:
+    - n36
+    - 0.4
+    x: -882
+    y: 1162
+  - id: n38
+    op: Add
+    caption: 
+    inputs:
+    - n34
+    - n37
+    x: -588
+    y: 386
+  - id: n39
+    op: Smoothstep
+    caption: 
+    inputs:
+    - 1
+    - 0.7
+    - n5
+    x: -588
+    y: 579
+  - id: n40
+    op: Radiance
+    caption: 
+    inputs:
+    - n32
+    - n38
+    - n19
+    - n39
+    x: -294
+    y: 0
+  - id: n41
+    op: ParticleUV
+    caption: 
+    inputs: []
+    x: -2646
+    y: 1492
+  - id: n42
+    op: Length
+    caption: 
+    inputs:
+    - n41
+    x: -2352
+    y: 1492
+  - id: n43
+    op: Multiply
+    caption: 
+    inputs:
+    - n42
+    - n42
+    x: -2058
+    y: 1492
+  - id: n44
+    op: Subtract
+    caption: 
+    inputs:
+    - 1
+    - n43
+    x: -1764
+    y: 1492
+  - id: n45
+    op: Saturate
+    caption: 
+    inputs:
+    - n44
+    x: -1470
+    y: 1492
+  - id: n46
+    op: Subtract
+    caption: 
+    inputs:
+    - 1
+    - n42
+    x: -1764
+    y: 1685
+  - id: n47
+    op: Saturate
+    caption: 
+    inputs:
+    - n46
+    x: -1470
+    y: 1685
+  - id: n48
+    op: Multiply
+    caption: 
+    inputs:
+    - n45
+    - n47
+    x: -1176
+    y: 1492
+  - id: n49
+    op: Multiply
+    caption: 
+    inputs:
+    - n48
+    - 0.24
+    x: -882
+    y: 1492
+  - id: n50
+    op: Smoothstep
+    caption: 
+    inputs:
+    - 1
+    - 0.54
+    - n42
+    x: -882
+    y: 1685
+  - id: n51
+    op: Sprite
+    caption: 
+    inputs:
+    - n49
+    - n50
+    - 1.8
+    x: -588
+    y: 1492
+  - id: n52
+    op: Spawn
+    caption: 
+    inputs:
+    - 26
+    - 104
+    - 68
+    - 48
+    x: -588
+    y: 1689
+  - id: n53
+    op: Sphere
+    caption: 
+    inputs:
+    - 0.93
+    - 1
+    - 1
+    - 0.56
+    - 0
+    x: -588
+    y: 1916
+  - id: n54
+    op: Motion
+    caption: 
+    inputs:
+    - 0.08
+    - 0.36
+    - 0.05
+    - 0
+    x: -588
+    y: 2173
+  - id: n55
+    op: Envelope
+    caption: 
+    inputs:
+    - 1.1
+    - 2.25
+    - 0.055
+    - 0.55
+    - 0.18
+    x: -588
+    y: 2400
+  - id: n56
+    op: Emitter
+    caption: 
+    inputs:
+    - n51
+    - n52
+    - n53
+    - n54
+    - n55
+    x: -294
+    y: 1492
+  - id: n57
+    op: Effect
+    caption: 
+    inputs:
+    - n40
+    - n56
+    x: 30
+    y: 1322
+  folder: Assets/XeroxMuseum/Compiled
+  stem: 12 Silver Lining
+  surfacePath: Assets/XeroxMuseum/Materials/12 Silver Lining.mat
+  particlePath: Assets/XeroxMuseum/Compiled/12 Silver Lining motes.mat

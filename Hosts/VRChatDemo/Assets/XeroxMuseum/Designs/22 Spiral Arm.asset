@@ -1,0 +1,503 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5245fc929f08b145a1f4f58d6aacf2a, type: 3}
+  m_Name: 22 Spiral Arm
+  m_EditorClassIdentifier: 
+  title: Spiral Arm
+  parameter: Winding
+  primary: 8040ff
+  accent: ff9cce
+  particles: Stardust
+  profile: 21
+  amount: 0.73
+  nodes:
+  - id: n0
+    op: Coordinates
+    caption: 
+    inputs: []
+    x: -4704
+    y: 0
+  - id: n5
+    op: Length
+    caption: 
+    inputs:
+    - n0
+    x: -882
+    y: 0
+  - id: n6
+    op: Time
+    caption: 
+    inputs: []
+    x: -2646
+    y: 0
+  - id: n7
+    op: Profile
+    caption: 
+    inputs: []
+    x: -2940
+    y: 0
+  - id: n8
+    op: Multiply
+    caption: 
+    inputs:
+    - n7
+    - 2.3
+    x: -2646
+    y: 193
+  - id: n9
+    op: Add
+    caption: 
+    inputs:
+    - n6
+    - n8
+    x: -2352
+    y: 0
+  - id: n10
+    op: Control
+    caption: 
+    inputs: []
+    x: -3528
+    y: 0
+  - id: n11
+    op: Rotate
+    caption: 
+    inputs:
+    - n0
+    - 0.42
+    x: -4410
+    y: 0
+  - id: n12
+    op: X
+    caption: 
+    inputs:
+    - n11
+    x: -3822
+    y: 0
+  - id: n13
+    op: Y
+    caption: 
+    inputs:
+    - n11
+    x: -4116
+    y: 0
+  - id: n14
+    op: Multiply
+    caption: 
+    inputs:
+    - n13
+    - 1.58
+    x: -3822
+    y: 193
+  - id: n15
+    op: Vector
+    caption: 
+    inputs:
+    - n12
+    - n14
+    x: -3528
+    y: 193
+  - id: n16
+    op: Length
+    caption: 
+    inputs:
+    - n15
+    x: -2940
+    y: 193
+  - id: n17
+    op: Y
+    caption: 
+    inputs:
+    - n15
+    x: -3234
+    y: 0
+  - id: n18
+    op: X
+    caption: 
+    inputs:
+    - n15
+    x: -3234
+    y: 193
+  - id: n19
+    op: Atan2
+    caption: 
+    inputs:
+    - n17
+    - n18
+    x: -2940
+    y: 386
+  - id: n20
+    op: Multiply
+    caption: 
+    inputs:
+    - n19
+    - 3
+    x: -2646
+    y: 386
+  - id: n21
+    op: Multiply
+    caption: 
+    inputs:
+    - 15
+    - n10
+    x: -3234
+    y: 386
+  - id: n22
+    op: Add
+    caption: 
+    inputs:
+    - 9
+    - n21
+    x: -2940
+    y: 579
+  - id: n23
+    op: Multiply
+    caption: 
+    inputs:
+    - n16
+    - n22
+    x: -2646
+    y: 579
+  - id: n24
+    op: Add
+    caption: 
+    inputs:
+    - n20
+    - n23
+    x: -2352
+    y: 193
+  - id: n25
+    op: Subtract
+    caption: 
+    inputs:
+    - n24
+    - n9
+    x: -2058
+    y: 0
+  - id: n26
+    op: Sin
+    caption: 
+    inputs:
+    - n25
+    x: -1764
+    y: 0
+  - id: n27
+    op: Multiply
+    caption: 
+    inputs:
+    - n9
+    - 0.13
+    x: -2058
+    y: 193
+  - id: n28
+    op: Rotate
+    caption: 
+    inputs:
+    - n15
+    - n27
+    x: -1764
+    y: 193
+  - id: n29
+    op: Multiply
+    caption: 
+    inputs:
+    - n28
+    - 31
+    x: -1470
+    y: 0
+  - id: n30
+    op: Fractal
+    caption: 
+    inputs:
+    - n29
+    x: -1176
+    y: 0
+  - id: n31
+    op: Glow
+    caption: 
+    inputs:
+    - n16
+    - 0.41
+    x: -1470
+    y: 193
+  - id: n32
+    op: Add
+    caption: 
+    inputs:
+    - 1
+    - n26
+    x: -1470
+    y: 386
+  - id: n33
+    op: Multiply
+    caption: 
+    inputs:
+    - n31
+    - n32
+    x: -1176
+    y: 193
+  - id: n34
+    op: Multiply
+    caption: 
+    inputs:
+    - n33
+    - n30
+    x: -882
+    y: 193
+  - id: n35
+    op: Multiply
+    caption: 
+    inputs:
+    - n34
+    - 5
+    x: -588
+    y: 0
+  - id: n36
+    op: Glow
+    caption: 
+    inputs:
+    - n16
+    - 0.24
+    x: -1176
+    y: 386
+  - id: n37
+    op: Multiply
+    caption: 
+    inputs:
+    - n36
+    - 3
+    x: -882
+    y: 386
+  - id: n38
+    op: Multiply
+    caption: 
+    inputs:
+    - n37
+    - n30
+    x: -588
+    y: 193
+  - id: n39
+    op: Glow
+    caption: 
+    inputs:
+    - n16
+    - 0.068
+    x: -882
+    y: 579
+  - id: n40
+    op: Multiply
+    caption: 
+    inputs:
+    - n39
+    - 3
+    x: -588
+    y: 386
+  - id: n41
+    op: Smoothstep
+    caption: 
+    inputs:
+    - 1
+    - 0.7
+    - n5
+    x: -588
+    y: 579
+  - id: n42
+    op: Radiance
+    caption: 
+    inputs:
+    - n35
+    - n38
+    - n40
+    - n41
+    x: -294
+    y: 0
+  - id: n43
+    op: ParticleUV
+    caption: 
+    inputs: []
+    x: -2352
+    y: 909
+  - id: n44
+    op: Length
+    caption: 
+    inputs:
+    - n43
+    x: -1764
+    y: 909
+  - id: n45
+    op: Glow
+    caption: 
+    inputs:
+    - n44
+    - 0.18
+    x: -1470
+    y: 909
+  - id: n46
+    op: X
+    caption: 
+    inputs:
+    - n43
+    x: -2058
+    y: 909
+  - id: n47
+    op: Glow
+    caption: 
+    inputs:
+    - n46
+    - 0.028
+    x: -1764
+    y: 1102
+  - id: n48
+    op: Y
+    caption: 
+    inputs:
+    - n43
+    x: -2058
+    y: 1102
+  - id: n49
+    op: Glow
+    caption: 
+    inputs:
+    - n48
+    - 0.34
+    x: -1764
+    y: 1295
+  - id: n50
+    op: Multiply
+    caption: 
+    inputs:
+    - n47
+    - n49
+    x: -1470
+    y: 1102
+  - id: n51
+    op: Add
+    caption: 
+    inputs:
+    - n45
+    - n50
+    x: -1176
+    y: 909
+  - id: n52
+    op: Glow
+    caption: 
+    inputs:
+    - n48
+    - 0.028
+    x: -1470
+    y: 1295
+  - id: n53
+    op: Glow
+    caption: 
+    inputs:
+    - n46
+    - 0.34
+    x: -1470
+    y: 1488
+  - id: n54
+    op: Multiply
+    caption: 
+    inputs:
+    - n52
+    - n53
+    x: -1176
+    y: 1102
+  - id: n55
+    op: Add
+    caption: 
+    inputs:
+    - n51
+    - n54
+    x: -882
+    y: 909
+  - id: n56
+    op: Smoothstep
+    caption: 
+    inputs:
+    - 1
+    - 0.54
+    - n44
+    x: -882
+    y: 1102
+  - id: n57
+    op: Sprite
+    caption: 
+    inputs:
+    - n55
+    - n56
+    - 1.8
+    x: -588
+    y: 909
+  - id: n58
+    op: Spawn
+    caption: 
+    inputs:
+    - 18
+    - 104
+    - 78
+    - 32
+    x: -588
+    y: 1106
+  - id: n59
+    op: Sphere
+    caption: 
+    inputs:
+    - 0.93
+    - 1
+    - 1
+    - 0.56
+    - 0
+    x: -588
+    y: 1333
+  - id: n60
+    op: Motion
+    caption: 
+    inputs:
+    - 0.08
+    - 0.36
+    - 0.05
+    - 0
+    x: -588
+    y: 1590
+  - id: n61
+    op: Envelope
+    caption: 
+    inputs:
+    - 1.1
+    - 2.25
+    - 0.055
+    - 0.135
+    - 0.18
+    x: -588
+    y: 1817
+  - id: n62
+    op: Emitter
+    caption: 
+    inputs:
+    - n57
+    - n58
+    - n59
+    - n60
+    - n61
+    x: -294
+    y: 909
+  - id: n63
+    op: Effect
+    caption: 
+    inputs:
+    - n42
+    - n62
+    x: 30
+    y: 739
+  folder: Assets/XeroxMuseum/Compiled
+  stem: 22 Spiral Arm
+  surfacePath: Assets/XeroxMuseum/Materials/22 Spiral Arm.mat
+  particlePath: Assets/XeroxMuseum/Compiled/22 Spiral Arm motes.mat

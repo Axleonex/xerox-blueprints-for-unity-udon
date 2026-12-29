@@ -1,0 +1,525 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5245fc929f08b145a1f4f58d6aacf2a, type: 3}
+  m_Name: 42 Woven Light
+  m_EditorClassIdentifier: 
+  title: Woven Light
+  parameter: Weave
+  primary: ff496f
+  accent: 4ebfff
+  particles: Threads
+  profile: 41
+  amount: 0.92
+  nodes:
+  - id: n0
+    op: Coordinates
+    caption: 
+    inputs: []
+    x: -4998
+    y: 0
+  - id: n5
+    op: Length
+    caption: 
+    inputs:
+    - n0
+    x: -882
+    y: 0
+  - id: n6
+    op: Time
+    caption: 
+    inputs: []
+    x: -5292
+    y: 0
+  - id: n7
+    op: Profile
+    caption: 
+    inputs: []
+    x: -5586
+    y: 0
+  - id: n8
+    op: Multiply
+    caption: 
+    inputs:
+    - n7
+    - 2.3
+    x: -5292
+    y: 193
+  - id: n9
+    op: Add
+    caption: 
+    inputs:
+    - n6
+    - n8
+    x: -4998
+    y: 193
+  - id: n10
+    op: Control
+    caption: 
+    inputs: []
+    x: -4998
+    y: 386
+  - id: n11
+    op: Multiply
+    caption: 
+    inputs:
+    - n0
+    - 6
+    x: -3528
+    y: 0
+  - id: n12
+    op: Swap
+    caption: 
+    inputs:
+    - n0
+    x: -4704
+    y: 0
+  - id: n13
+    op: Multiply
+    caption: 
+    inputs:
+    - n12
+    - 9
+    x: -4410
+    y: 0
+  - id: n14
+    op: Multiply
+    caption: 
+    inputs:
+    - n9
+    - n10
+    x: -4704
+    y: 193
+  - id: n15
+    op: Multiply
+    caption: 
+    inputs:
+    - n14
+    - 3
+    x: -4410
+    y: 193
+  - id: n16
+    op: Add
+    caption: 
+    inputs:
+    - n13
+    - n15
+    x: -4116
+    y: 0
+  - id: n17
+    op: Sin
+    caption: 
+    inputs:
+    - n16
+    x: -3822
+    y: 0
+  - id: n18
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.21
+    - n17
+    x: -3528
+    y: 193
+  - id: n19
+    op: Add
+    caption: 
+    inputs:
+    - n11
+    - n18
+    x: -3234
+    y: 0
+  - id: n20
+    op: Fraction
+    caption: 
+    inputs:
+    - n19
+    x: -2646
+    y: 0
+  - id: n21
+    op: Subtract
+    caption: 
+    inputs:
+    - n20
+    - 0.5
+    x: -2352
+    y: 0
+  - id: n22
+    op: Abs
+    caption: 
+    inputs:
+    - n21
+    x: -2058
+    y: 0
+  - id: n23
+    op: X
+    caption: 
+    inputs:
+    - n19
+    x: -2940
+    y: 0
+  - id: n24
+    op: Floor
+    caption: 
+    inputs:
+    - n23
+    x: -2646
+    y: 193
+  - id: n25
+    op: Y
+    caption: 
+    inputs:
+    - n19
+    x: -2940
+    y: 193
+  - id: n26
+    op: Floor
+    caption: 
+    inputs:
+    - n25
+    x: -2646
+    y: 386
+  - id: n27
+    op: Add
+    caption: 
+    inputs:
+    - n24
+    - n26
+    x: -2352
+    y: 193
+  - id: n28
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.5
+    - n27
+    x: -2058
+    y: 193
+  - id: n29
+    op: Fraction
+    caption: 
+    inputs:
+    - n28
+    x: -1764
+    y: 0
+  - id: n30
+    op: Step
+    caption: 
+    inputs:
+    - 0.5
+    - n29
+    x: -1470
+    y: 0
+  - id: n31
+    op: X
+    caption: 
+    inputs:
+    - n22
+    x: -1764
+    y: 193
+  - id: n32
+    op: Glow
+    caption: 
+    inputs:
+    - n31
+    - 0.11
+    x: -1176
+    y: 0
+  - id: n33
+    op: Y
+    caption: 
+    inputs:
+    - n22
+    x: -1764
+    y: 386
+  - id: n34
+    op: Step
+    caption: 
+    inputs:
+    - 0.19
+    - n33
+    x: -1470
+    y: 193
+  - id: n35
+    op: Lerp
+    caption: 
+    inputs:
+    - 1
+    - n34
+    - n30
+    x: -1176
+    y: 193
+  - id: n36
+    op: Multiply
+    caption: 
+    inputs:
+    - n32
+    - n35
+    x: -882
+    y: 193
+  - id: n37
+    op: Multiply
+    caption: 
+    inputs:
+    - n36
+    - 2
+    x: -588
+    y: 0
+  - id: n38
+    op: Glow
+    caption: 
+    inputs:
+    - n33
+    - 0.11
+    x: -1176
+    y: 390
+  - id: n39
+    op: Step
+    caption: 
+    inputs:
+    - 0.19
+    - n31
+    x: -1470
+    y: 386
+  - id: n40
+    op: Lerp
+    caption: 
+    inputs:
+    - n39
+    - 1
+    - n30
+    x: -1176
+    y: 583
+  - id: n41
+    op: Multiply
+    caption: 
+    inputs:
+    - n38
+    - n40
+    x: -882
+    y: 386
+  - id: n42
+    op: Multiply
+    caption: 
+    inputs:
+    - n41
+    - 2
+    x: -588
+    y: 193
+  - id: n43
+    op: Min
+    caption: 
+    inputs:
+    - n31
+    - n33
+    x: -1176
+    y: 780
+  - id: n44
+    op: Glow
+    caption: 
+    inputs:
+    - n43
+    - 0.016
+    x: -882
+    y: 579
+  - id: n45
+    op: Multiply
+    caption: 
+    inputs:
+    - n44
+    - 0.53
+    x: -588
+    y: 386
+  - id: n46
+    op: Smoothstep
+    caption: 
+    inputs:
+    - 1
+    - 0.7
+    - n5
+    x: -588
+    y: 579
+  - id: n47
+    op: Radiance
+    caption: 
+    inputs:
+    - n37
+    - n42
+    - n45
+    - n46
+    x: -294
+    y: 0
+  - id: n48
+    op: ParticleUV
+    caption: 
+    inputs: []
+    x: -2646
+    y: 1110
+  - id: n49
+    op: Length
+    caption: 
+    inputs:
+    - n48
+    x: -1764
+    y: 1110
+  - id: n50
+    op: X
+    caption: 
+    inputs:
+    - n48
+    x: -2352
+    y: 1110
+  - id: n51
+    op: Multiply
+    caption: 
+    inputs:
+    - n50
+    - 2.2
+    x: -2058
+    y: 1110
+  - id: n52
+    op: Y
+    caption: 
+    inputs:
+    - n48
+    x: -2058
+    y: 1303
+  - id: n53
+    op: Add
+    caption: 
+    inputs:
+    - n51
+    - n52
+    x: -1764
+    y: 1303
+  - id: n54
+    op: Band
+    caption: 
+    inputs:
+    - n53
+    - 0.82
+    x: -1470
+    y: 1110
+  - id: n55
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.65
+    - n54
+    x: -1176
+    y: 1110
+  - id: n56
+    op: Glow
+    caption: 
+    inputs:
+    - n49
+    - 0.4
+    x: -1470
+    y: 1303
+  - id: n57
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.22
+    - n56
+    x: -1176
+    y: 1303
+  - id: n58
+    op: Add
+    caption: 
+    inputs:
+    - n55
+    - n57
+    x: -882
+    y: 1110
+  - id: n59
+    op: Smoothstep
+    caption: 
+    inputs:
+    - 1
+    - 0.54
+    - n49
+    x: -882
+    y: 1303
+  - id: n60
+    op: Sprite
+    caption: 
+    inputs:
+    - n58
+    - n59
+    - 1.8
+    x: -588
+    y: 1110
+  - id: n61
+    op: Spawn
+    caption: 
+    inputs:
+    - 18
+    - 104
+    - 98
+    - 32
+    x: -588
+    y: 1307
+  - id: n62
+    op: Sphere
+    caption: 
+    inputs:
+    - 0.93
+    - 1
+    - 1
+    - 0.56
+    - 0
+    x: -588
+    y: 1534
+  - id: n63
+    op: Motion
+    caption: 
+    inputs:
+    - 0.08
+    - 0.36
+    - 0.05
+    - 0
+    x: -588
+    y: 1791
+  - id: n64
+    op: Envelope
+    caption: 
+    inputs:
+    - 1.1
+    - 2.25
+    - 0.055
+    - 0.135
+    - 0.18
+    x: -588
+    y: 2018
+  - id: n65
+    op: Emitter
+    caption: 
+    inputs:
+    - n60
+    - n61
+    - n62
+    - n63
+    - n64
+    x: -294
+    y: 1110
+  - id: n66
+    op: Effect
+    caption: 
+    inputs:
+    - n47
+    - n65
+    x: 30
+    y: 940
+  folder: Assets/XeroxMuseum/Compiled
+  stem: 42 Woven Light
+  surfacePath: Assets/XeroxMuseum/Materials/42 Woven Light.mat
+  particlePath: Assets/XeroxMuseum/Compiled/42 Woven Light motes.mat

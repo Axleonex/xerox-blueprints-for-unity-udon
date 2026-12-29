@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 27 Obsidian Wall
+  m_Shader: {fileID: 4800000, guid: 73e2dd161dbc1c544badd4b36b1ecf7c, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Aperture: 0.28
+    - _Bearing: 0.5
+    - _Branches: 0.28
+    - _Breeze: 0.5
+    - _Case: 26
+    - _Cells: 0.28
+    - _Clouds: 0.28
+    - _Cracks: 0.28
+    - _Density: 0.28
+    - _Erosion: 0.28
+    - _Facet: 0.5
+    - _Fissure: 0.5
+    - _Flares: 0.28
+    - _Flow: 0.28
+    - _Flutter: 0.5
+    - _Fold: 0.5
+    - _Folds: 0.28
+    - _Forks: 0.28
+    - _Fringe: 0.5
+    - _Growth: 0.28
+    - _Height: 0.28
+    - _Helix: 0.5
+    - _Knot: 0.5
+    - _Lift: 0.79
+    - _Mirror: 0.5
+    - _Particle: 0
+    - _Petals: 0.5
+    - _Pitch: 0.28
+    - _Pulse: 0.5
+    - _Punch: 0.5
+    - _Radius: 0.28
+    - _Reward: 0.5
+    - _Ribbon: 0.5
+    - _Rise: 0.28
+    - _SampleTime: -1
+    - _Sand: 0.5
+    - _Shock: 0.5
+    - _Speed: 0.28
+    - _Spread: 0.5
+    - _Streak: 0.5
+    - _Sweep: 0.28
+    - _Tail: 0.28
+    - _Thrust: 0.5
+    - _Tilt: 0.28
+    - _Transit: 0.5
+    - _Twist: 0.28
+    - _Veins: 0.5
+    - _Waves: 0.28
+    - _Weave: 0.5
+    - _Width: 0.28
+    - _Winding: 0.28
+    m_Colors:
+    - _A: {r: 0.46666667, g: 0.27450982, b: 1, a: 1}
+    - _B: {r: 0.29803923, g: 0.91764706, b: 0.8, a: 1}
+  m_BuildTextureStacks: []

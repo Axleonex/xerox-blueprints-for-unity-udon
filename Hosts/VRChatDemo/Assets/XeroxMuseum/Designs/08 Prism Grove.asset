@@ -1,0 +1,509 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5245fc929f08b145a1f4f58d6aacf2a, type: 3}
+  m_Name: 08 Prism Grove
+  m_EditorClassIdentifier: 
+  title: Prism Grove
+  parameter: Growth
+  primary: 6c6eff
+  accent: 5dffee
+  particles: Frost
+  profile: 7
+  amount: 0.73
+  nodes:
+  - id: n0
+    op: Coordinates
+    caption: 
+    inputs: []
+    x: -3822
+    y: 0
+  - id: n5
+    op: Length
+    caption: 
+    inputs:
+    - n0
+    x: -882
+    y: 0
+  - id: n10
+    op: Control
+    caption: 
+    inputs: []
+    x: -3822
+    y: 193
+  - id: n11
+    op: Index
+    caption: 
+    inputs: []
+    x: -4704
+    y: 0
+  - id: n12
+    op: Negate
+    caption: 
+    inputs:
+    - n11
+    x: -4410
+    y: 0
+  - id: n13
+    op: Multiply
+    caption: 
+    inputs:
+    - n12
+    - 0.21
+    x: -4116
+    y: 0
+  - id: n14
+    op: Vector
+    caption: 
+    inputs:
+    - n13
+    - 0.49
+    x: -3822
+    y: 386
+  - id: n15
+    op: Add
+    caption: 
+    inputs:
+    - n0
+    - n14
+    x: -3528
+    y: 0
+  - id: n16
+    op: Multiply
+    caption: 
+    inputs:
+    - n11
+    - 0.22
+    x: -3528
+    y: 193
+  - id: n17
+    op: Rotate
+    caption: 
+    inputs:
+    - n15
+    - n16
+    x: -3234
+    y: 0
+  - id: n18
+    op: Y
+    caption: 
+    inputs:
+    - n17
+    x: -2940
+    y: 0
+  - id: n19
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.6
+    - n10
+    x: -3528
+    y: 386
+  - id: n20
+    op: Add
+    caption: 
+    inputs:
+    - 0.74
+    - n19
+    x: -3234
+    y: 193
+  - id: n21
+    op: Abs
+    caption: 
+    inputs:
+    - n11
+    x: -3528
+    y: 579
+  - id: n22
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.18
+    - n21
+    x: -3234
+    y: 386
+  - id: n23
+    op: Subtract
+    caption: 
+    inputs:
+    - n20
+    - n22
+    x: -2940
+    y: 193
+  - id: n24
+    op: Divide
+    caption: 
+    inputs:
+    - n18
+    - n23
+    x: -2646
+    y: 0
+  - id: n25
+    op: X
+    caption: 
+    inputs:
+    - n17
+    x: -2352
+    y: 0
+  - id: n26
+    op: Abs
+    caption: 
+    inputs:
+    - n25
+    x: -2058
+    y: 0
+  - id: n27
+    op: Multiply
+    caption: 
+    inputs:
+    - n26
+    - 6
+    x: -1764
+    y: 0
+  - id: n28
+    op: Subtract
+    caption: 
+    inputs:
+    - n24
+    - 0.46
+    x: -2352
+    y: 193
+  - id: n29
+    op: Abs
+    caption: 
+    inputs:
+    - n28
+    x: -2058
+    y: 193
+  - id: n30
+    op: Multiply
+    caption: 
+    inputs:
+    - n29
+    - 1.82
+    x: -1764
+    y: 193
+  - id: n31
+    op: Add
+    caption: 
+    inputs:
+    - n27
+    - n30
+    x: -1470
+    y: 0
+  - id: n32
+    op: Band
+    caption: 
+    inputs:
+    - n31
+    - 0.97
+    x: -1176
+    y: 0
+  - id: n33
+    op: Add
+    caption: 
+    inputs:
+    - 0.5
+    - n24
+    x: -1176
+    y: 193
+  - id: n34
+    op: Multiply
+    caption: 
+    inputs:
+    - n32
+    - n33
+    x: -882
+    y: 193
+  - id: n35
+    op: Sum
+    caption: 
+    inputs:
+    - n34
+    - -2
+    - 5
+    x: -588
+    y: 0
+  - id: n36
+    op: Step
+    caption: 
+    inputs:
+    - 0
+    - n25
+    x: -2058
+    y: 386
+  - id: n37
+    op: Multiply
+    caption: 
+    inputs:
+    - n36
+    - 0.5
+    x: -1764
+    y: 386
+  - id: n38
+    op: Add
+    caption: 
+    inputs:
+    - 0.2
+    - n37
+    x: -1470
+    y: 193
+  - id: n39
+    op: Step
+    caption: 
+    inputs:
+    - 0.55
+    - n24
+    x: -1764
+    y: 579
+  - id: n40
+    op: Multiply
+    caption: 
+    inputs:
+    - n39
+    - 0.3
+    x: -1470
+    y: 386
+  - id: n41
+    op: Add
+    caption: 
+    inputs:
+    - n38
+    - n40
+    x: -1176
+    y: 386
+  - id: n42
+    op: Multiply
+    caption: 
+    inputs:
+    - n32
+    - n41
+    x: -882
+    y: 386
+  - id: n43
+    op: Sum
+    caption: 
+    inputs:
+    - n42
+    - -2
+    - 5
+    x: -588
+    y: 197
+  - id: n44
+    op: Subtract
+    caption: 
+    inputs:
+    - n31
+    - 0.97
+    x: -1176
+    y: 579
+  - id: n45
+    op: Glow
+    caption: 
+    inputs:
+    - n44
+    - 0.028
+    x: -882
+    y: 579
+  - id: n46
+    op: Sum
+    caption: 
+    inputs:
+    - n45
+    - -2
+    - 5
+    x: -588
+    y: 394
+  - id: n47
+    op: Smoothstep
+    caption: 
+    inputs:
+    - 1
+    - 0.7
+    - n5
+    x: -588
+    y: 591
+  - id: n48
+    op: Radiance
+    caption: 
+    inputs:
+    - n35
+    - n43
+    - n46
+    - n47
+    x: -294
+    y: 0
+  - id: n49
+    op: ParticleUV
+    caption: 
+    inputs: []
+    x: -2646
+    y: 921
+  - id: n50
+    op: Length
+    caption: 
+    inputs:
+    - n49
+    x: -1764
+    y: 921
+  - id: n51
+    op: X
+    caption: 
+    inputs:
+    - n49
+    x: -2352
+    y: 921
+  - id: n52
+    op: Multiply
+    caption: 
+    inputs:
+    - n51
+    - 2.2
+    x: -2058
+    y: 921
+  - id: n53
+    op: Y
+    caption: 
+    inputs:
+    - n49
+    x: -2058
+    y: 1114
+  - id: n54
+    op: Add
+    caption: 
+    inputs:
+    - n52
+    - n53
+    x: -1764
+    y: 1114
+  - id: n55
+    op: Band
+    caption: 
+    inputs:
+    - n54
+    - 0.82
+    x: -1470
+    y: 921
+  - id: n56
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.65
+    - n55
+    x: -1176
+    y: 921
+  - id: n57
+    op: Glow
+    caption: 
+    inputs:
+    - n50
+    - 0.4
+    x: -1470
+    y: 1114
+  - id: n58
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.22
+    - n57
+    x: -1176
+    y: 1114
+  - id: n59
+    op: Add
+    caption: 
+    inputs:
+    - n56
+    - n58
+    x: -882
+    y: 921
+  - id: n60
+    op: Smoothstep
+    caption: 
+    inputs:
+    - 1
+    - 0.54
+    - n50
+    x: -882
+    y: 1114
+  - id: n61
+    op: Sprite
+    caption: 
+    inputs:
+    - n59
+    - n60
+    - 1.8
+    x: -588
+    y: 921
+  - id: n62
+    op: Spawn
+    caption: 
+    inputs:
+    - 26
+    - 104
+    - 64
+    - 48
+    x: -588
+    y: 1118
+  - id: n63
+    op: Sphere
+    caption: 
+    inputs:
+    - 0.93
+    - 1
+    - 1
+    - 0.56
+    - 0
+    x: -588
+    y: 1345
+  - id: n64
+    op: Motion
+    caption: 
+    inputs:
+    - 0.08
+    - 0.36
+    - 0.05
+    - 0.72
+    x: -588
+    y: 1602
+  - id: n65
+    op: Envelope
+    caption: 
+    inputs:
+    - 1.1
+    - 2.25
+    - 0.055
+    - 0.135
+    - 0.18
+    x: -588
+    y: 1829
+  - id: n66
+    op: Emitter
+    caption: 
+    inputs:
+    - n61
+    - n62
+    - n63
+    - n64
+    - n65
+    x: -294
+    y: 921
+  - id: n67
+    op: Effect
+    caption: 
+    inputs:
+    - n48
+    - n66
+    x: 30
+    y: 751
+  folder: Assets/XeroxMuseum/Compiled
+  stem: 08 Prism Grove
+  surfacePath: Assets/XeroxMuseum/Materials/08 Prism Grove.mat
+  particlePath: Assets/XeroxMuseum/Compiled/08 Prism Grove motes.mat

@@ -6,7 +6,7 @@ Xerox is a free Unity tool that brings Blueprint-inspired workflows to VRChat’
 
 1. Open a VRChat **Worlds** project. This release is verified with **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**.
 2. Choose your install method:
-   - **1-Click VRChat Creator Companion / VPM (recommended):** open the [Xerox VCC Listing](https://axleonex.github.io/xerox-blueprints-for-unity-udon/), click **Add to VRChat Creator Companion**, then in VCC **Manage Project** install **Xerox Complete Suite (All Packages)** for everything in one click (or install **Xerox**, **Xerox Story Pack**, or **Xerox MCP** individually). Direct VPM URL: `https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json`
+   - **Museum and visual compiler** — Clone this private repository with an account that has access. Open [the demo project](Hosts/VRChatDemo) to use the local packages. The tagged v0.3.0 downloads below predate the museum.
    - **Unity Package Manager — Git URL:** open **Window → Package Manager → + → Add package from git URL...** and add (in order — **Story Pack** requires **Xerox**, and **Xerox MCP** requires both):
      - `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.3.0`
      - `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.story#v0.3.0` *(optional — dialogue & NPCs)*
@@ -24,6 +24,12 @@ Start with a reusable recipe such as **Do Once**, **Gate**, or **Cooldown**, the
 **Bex uses native Udon nodes in Xerox’s Blueprint Inspired theme.** Follow **Interact** at the top. It sets the opening text, resets the page variable, and uses **SetActive** to show the dialogue panel and its topic buttons. **Xerox Find** stays available in the graph toolbar.
 
 ![Bex’s official Udon Graph with Blueprint Inspired styling, showing Interact wired to Set text, a page variable, and SetActive nodes](docs/images/xerox/bex-native-udon.png)
+
+## Explore the Light Museum
+
+From the NPC crossing, take the passage on the right. The first 24 exhibits surround the orrery. Cross the gold bridge for the other 24. Each case starts with a still and its Udon controls. **PLAY** runs the effect and displays part of the effect graph. **STOP** restores the preview. Selecting another case switches off the previous one for that visitor.
+
+[Visit the museum](Hosts/VRChatDemo/Assets/XeroxMuseum/Start%20here.txt) · [Edit a shader and its particles](Packages/com.portalflow.xerox/README.md#edit-a-museum-effect)
 
 ## Build particle effects from scratch
 

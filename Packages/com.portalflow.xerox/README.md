@@ -8,6 +8,15 @@ In Unity Package Manager, install via Git URL (`https://github.com/Axleonex/xero
 
 Select **Xerox** in Package Manager, expand **Samples**, and import **Two-Door Starter Scene**. See the imported QUICKSTART.md for graph wiring and multiplayer checks.
 
+## Edit a museum effect
+
+Use the repository checkout for this feature. The original v0.3.0 archives predate the effect editor. Open the demo scene at `Assets/XeroxDistrict/Xerox Testing world.unity` in Edit Mode.
+
+1. Double-click an effect asset in `Assets/XeroxMuseum/Designs`. Use **Fit** to frame the graph. The editor uses the Blueprint Inspired theme.
+2. Follow **Radiance** to the surface output and **Sprite** to the particle mask. Adjust the **Spawn** rate or a colour. Right-click the canvas to add operations.
+3. Choose **Compile and apply** and save the scene. The compiler writes the shader to `Assets/XeroxMuseum/Compiled` and updates the matching materials, particle system and Udon controls. Edit the graph to retain changes across recompiles.
+4. Start ClientSim and press **PLAY** at the matching podium. The preview and graph pictures show the supplied design and stay fixed when you edit the graph.
+
 ## Inspect a native behavior
 
 1. Open **Window > PortalFlow > Xerox**. Select the sample's Synced Door contract, or create a contract and list the public event and variable types you expect.

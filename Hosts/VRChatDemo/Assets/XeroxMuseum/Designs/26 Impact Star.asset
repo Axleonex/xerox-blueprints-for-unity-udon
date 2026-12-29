@@ -1,0 +1,544 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5245fc929f08b145a1f4f58d6aacf2a, type: 3}
+  m_Name: 26 Impact Star
+  m_EditorClassIdentifier: 
+  title: Impact Star
+  parameter: Punch
+  primary: ff2560
+  accent: ffd278
+  particles: Splinters
+  profile: 25
+  amount: 0.83
+  nodes:
+  - id: n0
+    op: Coordinates
+    caption: 
+    inputs: []
+    x: -5586
+    y: 0
+  - id: n1
+    op: X
+    caption: 
+    inputs:
+    - n0
+    x: -5292
+    y: 0
+  - id: n2
+    op: Y
+    caption: 
+    inputs:
+    - n0
+    x: -4998
+    y: 0
+  - id: n3
+    op: Add
+    caption: 
+    inputs:
+    - n1
+    - 0.000001
+    x: -4998
+    y: 193
+  - id: n4
+    op: Atan2
+    caption: 
+    inputs:
+    - n2
+    - n3
+    x: -4704
+    y: 0
+  - id: n5
+    op: Length
+    caption: 
+    inputs:
+    - n0
+    x: -1764
+    y: 0
+  - id: n6
+    op: Time
+    caption: 
+    inputs: []
+    x: -3528
+    y: 0
+  - id: n7
+    op: Profile
+    caption: 
+    inputs: []
+    x: -3822
+    y: 0
+  - id: n8
+    op: Multiply
+    caption: 
+    inputs:
+    - n7
+    - 2.3
+    x: -3528
+    y: 193
+  - id: n9
+    op: Add
+    caption: 
+    inputs:
+    - n6
+    - n8
+    x: -3234
+    y: 0
+  - id: n10
+    op: Control
+    caption: 
+    inputs: []
+    x: -3234
+    y: 193
+  - id: n11
+    op: Add
+    caption: 
+    inputs:
+    - n4
+    - 3.142
+    x: -4410
+    y: 0
+  - id: n12
+    op: Multiply
+    caption: 
+    inputs:
+    - n11
+    - 3.82
+    x: -4116
+    y: 0
+  - id: n13
+    op: Floor
+    caption: 
+    inputs:
+    - n12
+    x: -3822
+    y: 193
+  - id: n14
+    op: Add
+    caption: 
+    inputs:
+    - n13
+    - 11
+    x: -3528
+    y: 386
+  - id: n15
+    op: Hash
+    caption: 
+    inputs:
+    - n14
+    x: -3234
+    y: 386
+  - id: n16
+    op: Fraction
+    caption: 
+    inputs:
+    - n12
+    x: -2352
+    y: 0
+  - id: n17
+    op: Subtract
+    caption: 
+    inputs:
+    - n16
+    - 0.5
+    x: -2058
+    y: 0
+  - id: n18
+    op: Abs
+    caption: 
+    inputs:
+    - n17
+    x: -1764
+    y: 193
+  - id: n19
+    op: Multiply
+    caption: 
+    inputs:
+    - n18
+    - n5
+    x: -1470
+    y: 0
+  - id: n20
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.36
+    - n10
+    x: -2940
+    y: 0
+  - id: n21
+    op: Add
+    caption: 
+    inputs:
+    - 0.38
+    - n20
+    x: -2646
+    y: 0
+  - id: n22
+    op: Multiply
+    caption: 
+    inputs:
+    - n21
+    - n15
+    x: -2352
+    y: 193
+  - id: n23
+    op: Add
+    caption: 
+    inputs:
+    - 0.19
+    - n22
+    x: -2058
+    y: 193
+  - id: n24
+    op: Multiply
+    caption: 
+    inputs:
+    - 7
+    - n9
+    x: -2940
+    y: 193
+  - id: n25
+    op: Multiply
+    caption: 
+    inputs:
+    - n15
+    - 4
+    x: -2940
+    y: 386
+  - id: n26
+    op: Add
+    caption: 
+    inputs:
+    - n24
+    - n25
+    x: -2646
+    y: 193
+  - id: n27
+    op: Sin
+    caption: 
+    inputs:
+    - n26
+    x: -2352
+    y: 386
+  - id: n28
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.075
+    - n27
+    x: -2058
+    y: 386
+  - id: n29
+    op: Add
+    caption: 
+    inputs:
+    - n23
+    - n28
+    x: -1764
+    y: 386
+  - id: n30
+    op: Glow
+    caption: 
+    inputs:
+    - n19
+    - 0.018
+    x: -1176
+    y: 0
+  - id: n31
+    op: Smoothstep
+    caption: 
+    inputs:
+    - n29
+    - 0.13
+    - n5
+    x: -1176
+    y: 193
+  - id: n32
+    op: Multiply
+    caption: 
+    inputs:
+    - n30
+    - n31
+    x: -882
+    y: 0
+  - id: n33
+    op: Multiply
+    caption: 
+    inputs:
+    - n32
+    - 3
+    x: -588
+    y: 0
+  - id: n34
+    op: Subtract
+    caption: 
+    inputs:
+    - n29
+    - n5
+    x: -1470
+    y: 193
+  - id: n35
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.068
+    - n34
+    x: -1176
+    y: 390
+  - id: n36
+    op: Step
+    caption: 
+    inputs:
+    - n19
+    - n35
+    x: -882
+    y: 193
+  - id: n37
+    op: Multiply
+    caption: 
+    inputs:
+    - n36
+    - 1.6
+    x: -588
+    y: 193
+  - id: n38
+    op: Glow
+    caption: 
+    inputs:
+    - n5
+    - 0.107
+    x: -1176
+    y: 583
+  - id: n39
+    op: Multiply
+    caption: 
+    inputs:
+    - n38
+    - 8
+    x: -882
+    y: 386
+  - id: n40
+    op: Glow
+    caption: 
+    inputs:
+    - n2
+    - 0.009
+    x: -1176
+    y: 776
+  - id: n41
+    op: Glow
+    caption: 
+    inputs:
+    - n1
+    - 0.4
+    x: -1176
+    y: 969
+  - id: n42
+    op: Multiply
+    caption: 
+    inputs:
+    - n40
+    - n41
+    x: -882
+    y: 579
+  - id: n43
+    op: Add
+    caption: 
+    inputs:
+    - n39
+    - n42
+    x: -588
+    y: 386
+  - id: n44
+    op: Smoothstep
+    caption: 
+    inputs:
+    - 1
+    - 0.7
+    - n5
+    x: -588
+    y: 579
+  - id: n45
+    op: Radiance
+    caption: 
+    inputs:
+    - n33
+    - n37
+    - n43
+    - n44
+    x: -294
+    y: 0
+  - id: n46
+    op: ParticleUV
+    caption: 
+    inputs: []
+    x: -2646
+    y: 1299
+  - id: n47
+    op: Length
+    caption: 
+    inputs:
+    - n46
+    x: -1764
+    y: 1299
+  - id: n48
+    op: X
+    caption: 
+    inputs:
+    - n46
+    x: -2352
+    y: 1299
+  - id: n49
+    op: Multiply
+    caption: 
+    inputs:
+    - n48
+    - 2.2
+    x: -2058
+    y: 1299
+  - id: n50
+    op: Y
+    caption: 
+    inputs:
+    - n46
+    x: -2058
+    y: 1492
+  - id: n51
+    op: Add
+    caption: 
+    inputs:
+    - n49
+    - n50
+    x: -1764
+    y: 1492
+  - id: n52
+    op: Band
+    caption: 
+    inputs:
+    - n51
+    - 0.82
+    x: -1470
+    y: 1299
+  - id: n53
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.65
+    - n52
+    x: -1176
+    y: 1299
+  - id: n54
+    op: Glow
+    caption: 
+    inputs:
+    - n47
+    - 0.4
+    x: -1470
+    y: 1492
+  - id: n55
+    op: Multiply
+    caption: 
+    inputs:
+    - 0.22
+    - n54
+    x: -1176
+    y: 1492
+  - id: n56
+    op: Add
+    caption: 
+    inputs:
+    - n53
+    - n55
+    x: -882
+    y: 1299
+  - id: n57
+    op: Smoothstep
+    caption: 
+    inputs:
+    - 1
+    - 0.54
+    - n47
+    x: -882
+    y: 1492
+  - id: n58
+    op: Sprite
+    caption: 
+    inputs:
+    - n56
+    - n57
+    - 1.8
+    x: -588
+    y: 1299
+  - id: n59
+    op: Spawn
+    caption: 
+    inputs:
+    - 18
+    - 104
+    - 82
+    - 32
+    x: -588
+    y: 1496
+  - id: n60
+    op: Sphere
+    caption: 
+    inputs:
+    - 0.93
+    - 1
+    - 1
+    - 0.56
+    - 0
+    x: -588
+    y: 1723
+  - id: n61
+    op: Motion
+    caption: 
+    inputs:
+    - 0.08
+    - 0.36
+    - 0.05
+    - 0.72
+    x: -588
+    y: 1980
+  - id: n62
+    op: Envelope
+    caption: 
+    inputs:
+    - 1.1
+    - 2.25
+    - 0.055
+    - 0.135
+    - 0.18
+    x: -588
+    y: 2207
+  - id: n63
+    op: Emitter
+    caption: 
+    inputs:
+    - n58
+    - n59
+    - n60
+    - n61
+    - n62
+    x: -294
+    y: 1299
+  - id: n64
+    op: Effect
+    caption: 
+    inputs:
+    - n45
+    - n63
+    x: 30
+    y: 1129
+  folder: Assets/XeroxMuseum/Compiled
+  stem: 26 Impact Star
+  surfacePath: Assets/XeroxMuseum/Materials/26 Impact Star.mat
+  particlePath: Assets/XeroxMuseum/Compiled/26 Impact Star motes.mat
