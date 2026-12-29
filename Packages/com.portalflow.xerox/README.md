@@ -15,7 +15,8 @@ Use the repository checkout for this feature. The original v0.3.0 archives preda
 1. Double-click an effect asset in `Assets/XeroxMuseum/Designs`. Use **Fit** to frame the graph. The editor uses the Blueprint Inspired theme.
 2. Follow **Radiance** to the surface output and **Sprite** to the particle mask. Adjust the **Spawn** rate or a colour. Right-click the canvas to add operations.
 3. Choose **Compile and apply** and save the scene. The compiler writes the shader to `Assets/XeroxMuseum/Compiled` and updates the matching materials, particle system and Udon controls. Edit the graph to retain changes across recompiles.
-4. Start ClientSim and press **PLAY** at the matching podium. The preview and graph pictures show the supplied design and stay fixed when you edit the graph.
+4. Start ClientSim and press **PLAY** at the matching podium. The captioned Udon graph switches to the complete effect graph. **STOP** restores the preview and Udon graph.
+5. Select **ZOOM** to inspect **UDON**, **EFFECT** or **PREVIEW** independently of playback. Use **+** and **-** for 1x to 32x zoom. Drag or scroll to pan, press **FIT** to see the full picture and **CLOSE** to return. These pictures show the supplied design and stay fixed when you edit the graph.
 
 ## Inspect a native behavior
 

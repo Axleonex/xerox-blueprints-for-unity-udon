@@ -27,7 +27,9 @@ Start with a reusable recipe such as **Do Once**, **Gate**, or **Cooldown**, the
 
 ## Explore the Light Museum
 
-From the NPC crossing, take the passage on the right. The first 24 exhibits surround the orrery. Cross the gold bridge for the other 24. Each case starts with a still and its Udon controls. **PLAY** runs the effect and displays part of the effect graph. **STOP** restores the preview. Selecting another case switches off the previous one for that visitor.
+From the NPC crossing, take the passage on the right. The first 24 exhibits surround the orrery. Cross the gold bridge for the other 24. Each of the 48 cases starts with a still preview and a complete, captioned Udon graph. **PLAY** runs the effect and displays the full effect graph. **STOP** restores the preview and Udon graph. Selecting another case switches off the previous one for that visitor.
+
+Press **ZOOM** beside either button to inspect the picture without changing playback. Choose **UDON**, **EFFECT** or **PREVIEW**. Use **+** and **-** to zoom from 1x to 32x. Drag the image, scroll or use the scrollbars to move around. **FIT** shows the entire image. **CLOSE** returns to the lectern.
 
 [Visit the museum](Hosts/VRChatDemo/Assets/XeroxMuseum/Start%20here.txt) · [Edit a shader and its particles](Packages/com.portalflow.xerox/README.md#edit-a-museum-effect)
 
