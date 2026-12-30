@@ -4,16 +4,16 @@ Xerox is a free Unity tool that brings Blueprint-inspired workflows to VRChat’
 
 ## Start here
 
-1. Open a VRChat **Worlds** project. This release is verified with **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**.
-2. Choose your install method:
-   - **Museum and visual compiler** — Clone this private repository with an account that has access. Open [the demo project](Hosts/VRChatDemo) to use the local packages. The tagged v0.3.0 downloads below predate the museum.
-   - **Unity Package Manager — Git URL:** open **Window → Package Manager → + → Add package from git URL...** and add (in order — **Story Pack** requires **Xerox**, and **Xerox MCP** requires both):
-     - `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.3.0`
-     - `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.story#v0.3.0` *(optional — dialogue & NPCs)*
-     - `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.mcp#v0.3.0` *(optional — AI assistant MCP bridge)*
-   - **Prebuilt tarballs:** download the `.tgz` archives from [GitHub Releases](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases) and use **Add package from tarball...**.
-   - **Local clone:** clone this repo and use **Add package from disk...** on [Xerox](Packages/com.portalflow.xerox/package.json), [Story Pack](Packages/com.portalflow.xerox.story/package.json), and [Xerox MCP](Packages/com.portalflow.xerox.mcp/package.json).
-3. Pick your first task in the **[Xerox Manual](docs/XEROX-MANUAL.md)**: [wire a Do Once interaction](docs/XEROX-MANUAL.md#build-your-first-udon-interaction), [build a talking NPC](docs/XEROX-MANUAL.md#build-a-talking-npc), or [connect an MCP client](docs/XEROX-MANUAL.md#configure-a-client).
+**[Read the illustrated Xerox Manual](docs/XEROX-MANUAL.md)** · [Visit the public VRChat world on PC](https://vrchat.com/home/world/wrld_98750f80-8245-469d-9696-9ea2501ad449)
+
+| Your goal | Start here |
+| --- | --- |
+| Try the switches, NPCs and 48 museum exhibits | [Open the demo from main](docs/XEROX-MANUAL.md#open-the-demo). Download the full public repository and keep its folders together. |
+| Add Xerox to a Worlds project | [Install the packages](docs/XEROX-MANUAL.md#install-xerox). The tagged v0.3.0 release predates the museum and visual effect compiler. |
+| Build something | [First interaction](docs/lessons/First-interaction.md) · [Talking NPC](docs/lessons/Dialogue.md) · [Particle burst and shader](docs/lessons/Effects.md) · [Shared doors](docs/lessons/Shared-doors.md) |
+| Use an AI assistant | [Set up the optional MCP bridge](docs/XEROX-MANUAL.md#connect-an-ai-assistant-with-mcp) |
+
+The demo uses **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**. For a first exercise, press **Try Xerox** twice at the Compare booth. Its sign turns on, then off.
 
 ## Build with Blueprint-style tools in Udon
 
@@ -35,6 +35,8 @@ Press **ZOOM** beside either button to inspect the picture without changing play
 
 ## Build particle effects from scratch
 
+[Wire your first burst](docs/lessons/Effects.md#build-a-burst-from-scratch) or [change Hearth Bloom](docs/lessons/Effects.md#change-hearth-bloom).
+
 [Xerox Particles](skills/xerox-particles/SKILL.md) is a standalone agent skill and creator guide for building effects from stock Unity components and wiring them with native Udon in Xerox. Start with an impact burst, a falling stream, or a timed strike. Copy the complete skill folder into your agent harness's skills directory, or open the guide and follow it directly in Unity.
 
 ## Build a talking NPC
@@ -49,22 +51,15 @@ Press **ZOOM** beside either button to inspect the picture without changing play
 
 ## Combine dialogue with world interactions
 
-**Lock’s Story Pack conversation controls lights, particles, and shader glow.** Choosing **Particles → Play burst** runs a Story Pack **Signal** called `FireBurst`. The stock Udon graph receives it and uses **SendCustomEvent** to call `PlayBurst` on the particle controller. It reuses the same effect as the room’s manual controls. Story Pack handles the choices and replies while Udon handles the scene objects and effects.
+At Lock’s counter, press **Talk**, then **Make sparks**. Udon shows a reaction caption while Story Pack remembers your place in the conversation. Press **Continue** to check that Lock keeps talking about pens.
 
-![Lock’s Blueprint-styled Udon Graph receives FireBurst, calls PlayBurst on the particle controller, and uses other events to set effect sliders](docs/images/xerox/lock-world-udon.png)
+[![Lock’s overhead graph shows the ReactParticles event updating the caption](docs/District/Lock-2.png)](Hosts/VRChatDemo/Assets/XeroxNpcDemo/WorkflowScreenshots/Lock-World-Udon.png)
 
-<details>
-<summary>See Lock’s Story Pack graph and dialogue menu</summary>
-
-![Lock’s Story Pack graph showing Choice nodes that lead to room-control Signals and Dialogue replies](docs/images/xerox/lock-story-graph.png)
-
-![Unity scene preview showing Lock’s dialogue options for particles, beacon light, room light, shader glow, and sun or moon props](docs/images/xerox/lock-world-menu.png)
-
-</details>
+[Trace Lock’s reaction and build your own dialogue](docs/lessons/Dialogue.md#lock--keep-the-story-running-during-an-effect)
 
 ## Try Xerox Testing world
 
-[![Cyberpunk district with Bex, Tero and Lock at the night market](docs/District/Spawn.png)](docs/District/README.md)
+[![Cyberpunk district with Bex, Tero and Lock at the night market](docs/images/manual/market.png)](docs/District/README.md)
 
 The sample world comes with the repository. Clone it to get the scene, city, characters and graphs together. The editable project uses **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**.
 
@@ -111,6 +106,12 @@ python -B Tools/XeroxMcpServer.py --project /path/to/YourVRChatWorld
 ## Build package archives
 
 To build installable `.tgz` archives from source, run the [package builder](Tools/BuildPackages.py) from the checkout with `--output` pointing to an empty directory. Add `--include-mcp` to include the MCP package and standalone `XeroxMcpServer.py`, and add `--vpm` to also build the VRChat Creator Companion `.zip` packages, `com.portalflow.xerox.suite` metapackage, and VPM `index.json`. Use Unity’s tarball installer to load `.tgz` archives. [Install from a tarball](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-tarball.html)
+
+For a source checkout with Python installed, run this command from the repository root in PowerShell. Choose a new, empty output folder.
+
+~~~powershell
+python -B Tools/BuildPackages.py --output ./dist-packages --include-mcp --vpm
+~~~
 
 ## License
 

@@ -1,163 +1,191 @@
 # Xerox Manual
 
-Xerox adds Blueprint-style graph tools to VRChat’s official Udon Graph. The optional Story Pack adds a visual editor for dialogue and choices. The optional MCP bridge connects an AI assistant to a local Unity editor.
+Turn on a neon sign, change a shopkeeper’s reply, or make an exhibit emit more sparks. Start with the night market if you are new to Xerox. You can try every booth before editing a graph.
 
-- [Install Xerox](#install-xerox)
-- [Build your first Udon interaction](#build-your-first-udon-interaction)
-- [Build a talking NPC](#build-a-talking-npc)
-- [Open the demo](#open-the-demo)
-- [Connect an AI assistant](#connect-an-ai-assistant)
-- [Test and troubleshoot](#test-and-troubleshoot)
+[![Bex, Tero and Lock behind their counters, with Talk buttons below the overhead instructions](images/manual/market.png)](District/README.md)
 
-## Install Xerox
+**Choose your starting point.** The demo includes the packages. You only need a separate install for your own project.
 
-Use **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**, the combination used for Xerox’s graph editing checks. Create or open a **Worlds** project in VRChat Creator Companion. Use **Manage Project** to check the SDK version before opening Unity. [Manage an existing Worlds project](https://vcc.docs.vrchat.com/vpm/#manage-packages-in-existing-projects)
-
-### Install via VRChat Creator Companion / VPM (recommended, 1-click)
-
-1. Open the [Xerox VCC Listing](https://axleonex.github.io/xerox-blueprints-for-unity-udon/) and click **Add to VRChat Creator Companion** (or add `https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json` under **VCC → Settings → Packages → Add Repository**).
-2. Open your VRChat **Worlds** project in VCC → **Manage Project**.
-3. Click **+** next to **Xerox Complete Suite (All Packages)** to install **Xerox**, **Xerox Story Pack**, and **Xerox MCP** together in one click — or install individual packages from the same list.
-
-### Install via Git URL
-
-Open your VRChat Worlds project in Unity, choose **Window → Package Manager → + → Add package from git URL...**, and add the packages you need in this order:
-
-1. `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.3.0`
-2. `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.story#v0.3.0` *(optional — Story Pack)*
-3. `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.mcp#v0.3.0` *(optional — MCP bridge; requires both packages above)*
-
-### Install from a checkout or release tarballs
-
-1. Clone or download the Xerox repository (or download the `.tgz` archives from [GitHub Releases](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases)). Keep a cloned folder where Unity can access it after installation.
-2. Open your Worlds project in Unity. Choose **Window → Package Manager → + → Add package from disk** (or **Add package from tarball** for `.tgz` files).
-3. Select the `package.json` (or `.tgz`) for each feature you need. Install in this order. [Unity local package installation](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-local.html)
-
-| Order | Package | Install when you want |
+| I want to… | Start with | What I need |
 | --- | --- | --- |
-| 1 | [Xerox](../Packages/com.portalflow.xerox/package.json) | Native Udon node search, themes, recipes, and samples |
-| 2 | [Xerox Story Pack](../Packages/com.portalflow.xerox.story/package.json) | Branching dialogue and story prefabs |
-| 3 | [Xerox MCP](../Packages/com.portalflow.xerox.mcp/package.json) | AI-assisted graph and story editing. Requires both packages above and a local Unity project. |
-
-For `.tgz` archives, choose **Add package from tarball** in the same menu and use the same order. The MCP archive is paired with its separate `XeroxMcpServer.py` script. The repository’s [package builder](../Tools/BuildPackages.py) can produce the archives from source. Give it an empty output directory and add `--include-mcp` when you need the MCP package and server. [Unity tarball installation](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-tarball.html)
-
-Run this from the checkout root to build all three UPM tarballs (add `--vpm` to also build the VPM `.zip` archives, the `com.portalflow.xerox.suite` metapackage, and `index.json`).
-
-~~~powershell
-python -B Tools/BuildPackages.py --output ./dist-packages --include-mcp --vpm
-~~~
-
-After installation, open a native Udon Graph and look for **Xerox Find**. Check for **Window → Xerox → Story Pack** and **Tools → Xerox → MCP** if you installed those add-ons.
-
-## Build your first Udon interaction
-
-1. Add an **Udon Behaviour** component to a scene object with a collider. Create an Udon Graph program under `Assets` and open it from the component. Use a separate object for the effect you’re controlling, such as an initially disabled light.
-2. Add a native **Interact** event. Open **Xerox Find** in the graph toolbar, search for **Do Once**, and insert the recipe. Note the generated custom event ending in `Enter`, such as `XeroxDoOnce1_Enter`.
-3. Wire **Interact → Send Custom Event**. Set the event name to the exact generated `Enter` name. Leave the receiver blank to call an event on this same Udon Behaviour. [VRChat graph and event reference](https://creators.vrchat.com/worlds/udon/graph/special-nodes/#sendcustomevent)
-4. Find the recipe’s terminal **Block** after it sets `LastOutput`. Wire that Block to the action you want to run once. To turn on a light object, use **GameObject SetActive** with `true` and bind its target to the light object. You can drag the object from the Hierarchy into the graph to create a reference, or expose a GameObject variable and assign it on the Udon Behaviour. [VRChat Udon Graph guide](https://creators.vrchat.com/worlds/udon/graph/)
-5. For a visible record of repeated clicks, add a **Debug Log** after the action with the message `Do Once fired`. Compile the graph, save the scene, and run the SDK’s **Build & Test**. Interact twice. The light should turn on and the message should appear once in the client log. A new local instance or this recipe’s generated `Reset` event re-arms the recipe. Reset clears the recipe state. To turn the light off as well, add that action to your reset control. [Xerox recipe guide](../Packages/com.portalflow.xerox/README.md#stock-flow-recipe-preview)
-
-### Find a node or choose a recipe
-
-- **Search by intent.** Try `wait three seconds`, a stock node name, or a familiar Blueprint or Bolt term. Select a result to see its pins, help, and placement status. Reference entries explain the mapping and whether that SDK can place an equivalent.
-- **Find a compatible pin.** Select a node and choose the relevant port in Xerox Find. Review the direction and type of the pin, then check the wire in the official graph.
-- **Reuse a small graph.** Start with **Do Once**, **Gate**, **FlipFlop**, or a switch. Each insertion creates its own event names and state. For **Editable Cooldown**, import **Cooldown Recipe** in Package Manager first. [Cooldown sample instructions](../Packages/com.portalflow.xerox/Samples~/Cooldown%20Recipe/QUICKSTART.md)
-- **Set up a shared door.** Import **Two-Door Starter Scene**. Connect a free stock `Interact` event to the configured Synced Door through **Xerox Find → Synced Door**. Check each caller’s separate target, then save the scene. The door handles synced state. [Two-Door sample instructions](../Packages/com.portalflow.xerox/Samples~/Two-Door%20Starter%20Scene/QUICKSTART.md)
-
-### Set up the graph editor
-
-Use **Window → PortalFlow → Udon Graph Theme → Blueprint Inspired** to enable the Blueprint-style palette. **Node Title Icons** in the same menu is a separate toggle. In the Udon Graph toolbar settings, choose **Extended Helper** for usage guidance, **Basic Helper** for labels, or **No Helper** to hide hover help. These are editor preferences. [Themes and title icons](../Packages/com.portalflow.xerox/README.md#blueprint-inspired-udon-graph-theme)
-
-## Build a talking NPC
-
-1. Install Story Pack and open **Window → Xerox → Story Pack**.
-2. Choose **New Story** to save a starter graph. Select a **Dialogue** node to edit its speaker and text in the side panel. Edit a **Choice** node’s labels and wire each choice to its own reply. Use the node picker and **Add Node** to extend the graph.
-3. The starter already wires **Start → Dialogue → Choice**. Edit the two choices and their separate Dialogue replies, then follow both reply wires to **End**. Use the same pattern to add another branch.
-4. Choose **Save**, **Validate**, then **Bake Prefab**. Save the prefab under `Assets` and drag it into the world beside your NPC model.
-5. Select the prefab instance and choose **GameObject → Xerox → Create Story Interact Caller**. Position the generated interaction object where a player can use it. If the NPC already has an interaction, send the custom event `StartStory` to the story’s backing Udon Behaviour.
-6. Save the scene and use **Build & Test** to try both choices. Revalidate and rebake after changing the story. [Story Pack guide](../Packages/com.portalflow.xerox.story/README.md)
-
-### Remember a choice or trigger a world effect
-
-Use a story variable and a **Set** node to remember a choice, then use a **Branch** node to choose a later reply. Tero’s candle conversation shows this workflow. Each viewer’s story progress is local. If you enable persistence and use multiple instances of the same story, assign distinct checkpoint **Slot** values for independent progress. [Tero’s story asset](../Hosts/VRChatDemo/Assets/XeroxDistrict/Tero%20Candles.asset)
-
-To change the room from dialogue, add a **Signal** node with a custom event name, assign the receiver’s Udon Behaviour to the story player’s **Signal Target**, and wire that event to the world action in the receiver’s graph. Lock’s scene combines this pattern with native room controls. Set scene references on the prefab instance. [Lock’s story graph](../Hosts/VRChatDemo/Assets/XeroxNpcDemo/Generated/Lock_HybridStory.asset) · [Lock’s native graph](../Hosts/VRChatDemo/Assets/XeroxNpcDemo/Generated/Lock_Hybrid.asset)
+| Visit the world | [Open the public VRChat world](https://vrchat.com/home/world/wrld_98750f80-8245-469d-9696-9ea2501ad449) | VRChat on PC |
+| Learn by changing an example | [Open the demo](#open-the-demo) | The full repository from `main` |
+| Add Xerox to my world | [Install Xerox](#install-xerox) | A VRChat Worlds project |
+| Find a problem | [Test and troubleshoot](#test-and-troubleshoot) | The symptom you see |
 
 ## Open the demo
 
-1. In Creator Companion, choose **Add Existing Project** and select [`Hosts/VRChatDemo`](../Hosts/VRChatDemo) from your checkout.
-2. In **Manage Project**, install Worlds SDK **3.10.6** and its dependencies if needed. Open the project in Unity **2022.3.22f1**. The demo manifest already references the Xerox source packages in this checkout. [Demo manifest](../Hosts/VRChatDemo/Packages/manifest.json) · [VPM SDK pin](../Hosts/VRChatDemo/Packages/vpm-manifest.json)
-3. Open [Xerox Testing world](../Hosts/VRChatDemo/Assets/XeroxDistrict/Xerox%20Testing%20world.unity). Press **Play** with ClientSim enabled or use **Build & Test**.
-4. At **Compare** on the left, try both switches. Follow the [illustrated guide](District/README.md) to compare the manual Branch with the Xerox Flip Flop recipe.
-5. Press **Talk** at the middle counter. Choose a candle, ask Tero where he keeps it, then try the other candle. Stop Play mode and choose **Tools → Xerox → First reply** to edit the blue candle answer.
+Use **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6** to match the tested Windows setup. Work in a fresh copy so you can restore the examples.
 
-**Bex** uses native Udon Graph for sticky-note dialogue. **Tero** uses Story Pack for a candle conversation with choices and a remembered reply. **Lock** uses both to offer dialogue choices and react to lighting, particles, and shader controls. Open their graph assets to see how the three approaches are wired.
+1. On the [repository’s main branch](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/tree/main), choose **Code → Download ZIP**.
+2. Extract the entire archive. Keep the top-level `Packages` folder beside `Hosts`. The [demo manifest](../Hosts/VRChatDemo/Packages/manifest.json) uses relative paths to those packages.
+3. In VRChat Creator Companion, choose **Add Existing Project**.
+4. Select [Hosts/VRChatDemo](../Hosts/VRChatDemo). This folder contains `Assets`, `Packages` and `ProjectSettings`.
+5. Under **Manage Project**, check the [Worlds SDK version](../Hosts/VRChatDemo/Packages/vpm-manifest.json). Install missing dependencies before opening Unity.
+6. In Unity’s Project window, open [Assets/XeroxDistrict/Xerox Testing world.unity](../Hosts/VRChatDemo/Assets/XeroxDistrict/Xerox%20Testing%20world.unity).
+7. With ClientSim enabled, press **Play**. You should face the three shopkeepers shown above.
 
-## Connect an AI assistant
+If the museum folder is missing, check the download. The **v0.3.0** release predates the museum and its visual compiler.
 
-The current **Xerox MCP 0.3.0** bridge runs locally on any local filesystem path. Install all three Xerox packages, make sure Python 3.10+ is available to your client (standard library only), and open the target Unity project. In Unity, choose **Tools → Xerox → MCP → Start Read Only** for inspection or **Start With Editing** to allow writes while Unity is in Edit mode.
+### Try your first switch
+
+Walk to **Compare** on the left. Face the two signs.
+
+1. Press **Try Xerox** once. Its sign turns on.
+2. Press it again. Its sign turns off.
+3. Press **Try Udon**. Only the other sign should turn on.
+
+[![The two illuminated signs and their independent controls at the Compare booth](District/SwitchesLive.png)](District/SwitchesLive.png)
+
+**Try it yourself.** Leave both signs lit. Turn off only the Xerox sign. The Udon sign should stay lit. Stop Play mode before editing.
+
+## Choose a lesson
+
+Use the first row for a guided build. Each lesson includes a way to check your result.
+
+| Lesson | What you’ll be able to do |
+| --- | --- |
+| [Build your first Udon interaction](lessons/First-interaction.md) | Trace a wire, bind a scene object and prove an action runs once |
+| [Make Bex, Tero and Lock respond](lessons/Dialogue.md) | Follow a conversation, edit one reply and test a world reaction |
+| [Create a particle burst](lessons/Effects.md#build-a-burst-from-scratch) | Connect a button to a new Particle System |
+| [Explore the Light Museum](lessons/Effects.md#read-an-exhibit) | Inspect the control and effect graphs at any of the 48 cases |
+| [Edit a shader and emitter](lessons/Effects.md#change-hearth-bloom) | Change one setting at a time, compile, test and restore |
+| [Test two shared doors](lessons/Shared-doors.md) | Check independent targets, synchronization and a late arrival |
+| [Connect an AI assistant](#connect-an-ai-assistant-with-mcp) | Inspect a graph before allowing edits |
+
+## Install Xerox
+
+Use this route for an existing **Worlds** project. To use the museum editor, follow [Open the demo](#open-the-demo) instead. Choose **one** installation method for each project.
+
+### Install from a checkout or release tarballs
+
+For a new interaction, start with the first package. Add the others when you need their features.
+
+| Order | Package | File in [v0.3.0](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/tag/v0.3.0) | Purpose |
+| --- | --- | --- | --- |
+| 1 | [Xerox](../Packages/com.portalflow.xerox/package.json) | [com.portalflow.xerox-0.3.0.tgz](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/com.portalflow.xerox-0.3.0.tgz) | Udon Graph search, recipes and samples |
+| 2 | [Story Pack](../Packages/com.portalflow.xerox.story/package.json) | [com.portalflow.xerox.story-0.2.0.tgz](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/com.portalflow.xerox.story-0.2.0.tgz) | Dialogue and choices |
+| 3 | [Xerox MCP](../Packages/com.portalflow.xerox.mcp/package.json) | [com.portalflow.xerox.mcp-0.3.0.tgz](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/com.portalflow.xerox.mcp-0.3.0.tgz) | AI tools. Requires both packages above and the separate [server script](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/XeroxMcpServer.py) |
+
+1. In Creator Companion, open your Worlds project in Unity.
+2. Choose **Window → Package Manager**.
+3. Choose **+ → Add package from tarball** and select the downloaded `.tgz`.
+4. Wait for Unity to finish compiling before adding another package.
+5. Open a native Udon Graph. Look for **Xerox Find** in its toolbar.
+
+**Using a local checkout?** At step 3 choose **Add package from disk**. Select the package’s `package.json` under the top-level `Packages` folder. Leave that folder in place.
+
+### Install via Git URL
+
+If you have Git installed, choose **+ → Add package from git URL** in Package Manager. Paste one URL at a time, in the order above. These URLs use the tagged release.
+
+~~~text
+https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.3.0
+https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.story#v0.3.0
+https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.mcp#v0.3.0
+~~~
+
+For maintainers, see [Build package archives](../README.md#build-package-archives).
+
+## Build your first Udon interaction
+
+Follow [Make a switch fire once](lessons/First-interaction.md). The first press lights a lamp and logs a message. The second press should produce no new message.
+
+### Find a node or choose a recipe
+
+A **node** performs one operation. A **recipe** inserts a group of editable nodes. In **Xerox Find**, review the result’s pins and placement status before inserting it.
+
+| Need | Search for | Check |
+| --- | --- | --- |
+| Run once until reset | **Do Once** | Copy the generated event name ending in `Enter` |
+| Alternate two actions | **FlipFlop** | Trace both output paths |
+| Delay the next use | **Editable Cooldown** | Import the [Cooldown Recipe sample](../Packages/com.portalflow.xerox/Samples~/Cooldown%20Recipe/QUICKSTART.md) first |
+| Call a shared door | **Synced Door** | Select a free **Interact** node on the caller |
+
+### Set up the graph editor
+
+Choose **Window → PortalFlow → Udon Graph Theme → Blueprint Inspired** to match the Udon screenshots. **Node Title Icons** is a separate switch. Choose **Extended Helper** in the graph toolbar settings for hover guidance. [Theme and node finder reference](../Packages/com.portalflow.xerox/README.md#blueprint-inspired-udon-graph-theme)
+
+## Build a talking NPC
+
+Start with [the three counters](lessons/Dialogue.md) or [build a new conversation](lessons/Dialogue.md#build-your-own-conversation) in Story Pack.
+
+### Remember a choice or trigger a world effect
+
+Use **Set** to save a choice and **Branch** to read it later. Use **Signal** to send an event to a scene object. Each visitor has local story progress. See [Story Pack setup and persistence](../Packages/com.portalflow.xerox.story/README.md).
+
+<a id="connect-an-ai-assistant"></a>
+
+## Connect an AI assistant with MCP
+
+This optional bridge lets an assistant inspect a local Unity project. Start in read-only mode. You need all three packages, Python 3.10 or newer, and [XeroxMcpServer.py](../Tools/XeroxMcpServer.py). The server uses Python’s standard library.
+
+1. Open the target Worlds project in Unity.
+2. Choose **Tools → Xerox → MCP → Start Read Only**.
+3. Keep the editor open while the client connects.
 
 ### Configure a client
 
-For Codex, copy [`.codex/config.toml.example`](../.codex/config.toml.example) or add this server entry to your client’s `config.toml`. Replace `/path/to/xerox-blueprints-for-unity-udon` with your checkout directory (or point directly at your downloaded `XeroxMcpServer.py`) and `/path/to/YourVRChatWorld` with the exact Unity project folder that contains `Assets` and `ProjectSettings`.
+For Codex, add this example to your client’s `config.toml`. Replace both example directories with real paths. The project folder must contain `Assets` and `ProjectSettings`.
 
 ~~~toml
 [mcp_servers.xerox]
 command = "python"
-args = ["-B", "/path/to/xerox-blueprints-for-unity-udon/Tools/XeroxMcpServer.py", "--project", "/path/to/YourVRChatWorld"]
-cwd = "/path/to/xerox-blueprints-for-unity-udon"
+args = ["-B", "C:/Tools/Xerox/Tools/XeroxMcpServer.py", "--project", "C:/Worlds/MyWorld"]
+cwd = "C:/Tools/Xerox"
 tool_timeout_sec = 90
 ~~~
 
-For another MCP client, use a local **stdio** server with the same command, argument list, and working directory. If `python` is unavailable to the client, set `command` to the full path to the Python executable. For an archive install, point the arguments at the supplied `XeroxMcpServer.py`. Reload the MCP client after changing its configuration.
+If you downloaded the script separately, use its actual path and set `cwd` to its folder. For other clients, use the same command and arguments with **stdio** transport. Reload the client. [Repository configuration example](../.codex/config.toml.example)
 
 ### Verify the connection
 
-Ask your assistant to call **`xerox_status`** with no arguments. Check that `unity` is `2022.3.22f1` and `worlds_sdk` is `3.10.6`. The pinned setup reports `udon_editing_supported: true`. In **Start Read Only**, `editing_enabled` should be `false`. Switch Unity to **Start With Editing** when you’re ready to apply changes and call status again.
-
-Try a read next. Ask the assistant to find the stock Interact node using `xerox_catalog`.
+1. Ask the assistant to call `xerox_status` with no arguments.
+2. Check `editing_enabled`. It should be `false`. The tested setup reports Unity `2022.3.22f1`, Worlds `3.10.6` and `udon_editing_supported: true`.
+3. Ask for `xerox_catalog` with these arguments. Look for the native **Interact** event.
 
 ~~~json
-{
-  "source": "udon",
-  "id": "Event_Interact",
-  "view": "compact",
-  "limit": 5
-}
+{"source":"udon","id":"Event_Interact","view":"compact","limit":5}
 ~~~
 
 ### Preview, apply, and validate
 
-Start with a scratch graph under `Assets/`. For example, ask the assistant to preview wiring Interact to a Branch, inspect the proposed change, and apply it using the returned revision. Ask Unity to compile the completed batch, then review the saved nodes. A native stock batch supports one Unity Undo. Use the graph sidebar for variable declarations and specialized pin fields.
+Use a scratch graph under `Assets/`. In Edit mode, choose **Tools → Xerox → MCP → Start With Editing** only when you want to allow changes.
 
-For Story Pack, inspect the story to get its current revision and node IDs. Preview an edit that adds a Choice and connects both replies to a valid continuation. Apply with the returned revision, validate the saved story, and bake a prefab at a new path if you need one.
+1. Inspect the graph and record its current revision.
+2. Preview a connection from **Interact** to **Branch**. Check the proposed nodes and pins.
+3. Apply the reviewed change with its `expected_revision`. If the revision changed, inspect and preview again.
+4. Compile the graph and inspect the saved wires. A stock Udon batch supports one Unity Undo.
 
-| Tool | Use it for |
+For a stock batch, reference earlier nodes by alias and request one compile with `compile: true`. Clients with prompt support can use `wire_udon`, `wire_synced_door` and `branch_dialogue`.
+
+For stories, preview both reply connections, apply the reviewed change and validate. Bake into a new prefab path to preserve the original. [Tool arguments and batch examples](../Packages/com.portalflow.xerox.mcp/README.md)
+
+| Task | Tools |
 | --- | --- |
-| `xerox_status` | Editor and SDK versions, bridge mode, and graph-editing support |
-| `xerox_catalog` | Native definitions, Blueprint and Bolt references, recipes, and Story Pack operations |
-| `xerox_assets`, `xerox_scene_behaviours` | Project assets and saved scene behavior IDs |
-| `xerox_inspect` | Graph or story fields and the revision. Use summaries or selected node IDs to keep replies small. |
-| `xerox_edit_udon`, `xerox_edit_story` | Preview or apply changes with a current revision |
-| `xerox_validate` | Read diagnostics or request a native SDK compile in editing mode |
-| `xerox_create_graph`, `xerox_bake_story` | Create a graph or bake a new story prefab |
-
-Clients that list MCP prompts can request **wire_udon**, **wire_synced_door**, or **branch_dialogue**. For a stock Udon batch, use `operations`, refer to earlier placed nodes with aliases such as `"$trigger"`, and request one compile with `compile: true`. Synced Door and recipe placements use individual operations. [MCP tool schema](../Tools/XeroxMcpServer.py)
+| Check editor mode and node availability | `xerox_status`, `xerox_catalog` |
+| Locate assets and scene objects | `xerox_assets`, `xerox_scene_behaviours` |
+| Read a graph and its revision | `xerox_inspect` |
+| Preview or apply edits | `xerox_edit_udon`, `xerox_edit_story` |
+| Check diagnostics or request a compile | `xerox_validate` |
+| Create a graph or bake a story | `xerox_create_graph`, `xerox_bake_story` |
 
 ## Test and troubleshoot
 
-Use the SDK’s **Build & Test** to try interactions in the VRChat client. For shared behavior, test with two clients and check a late joiner separately. In the door sample, verify that each caller changes only its assigned door and that both clients see the same state. [VRChat Local Build & Test](https://creators.vrchat.com/worlds/udon/using-build-test/)
+Use ClientSim for quick local checks. Use [SDK Build & Test](https://creators.vrchat.com/worlds/udon/using-build-test/) for a client check. Test shared behavior with two clients and a late joiner.
 
-| What you see | What to check |
+| Symptom | First check |
 | --- | --- |
-| Xerox Find is missing | Open a native Udon Graph tab and check that the base Xerox package and Worlds SDK are installed. |
-| A node shows as reference only | Read the result’s placement status and description. Choose a placeable Udon equivalent or a recipe where available. |
-| Interact does nothing | Check the collider, the Udon Behaviour’s graph assignment, the exact event name, and the graph compile status. |
-| Two door buttons open the same door | In each caller, check the target Udon Behaviour and its own door instance, then save the scene. |
-| An NPC choice stops the story | Validate the graph, follow the choice wire to a valid reply or End node, then rebake and retry. |
-| A story changes locally but another player sees different dialogue | Each player has local dialogue state. Synchronize shared world state in a receiving Udon behavior when the design calls for it. |
-| MCP can't reach Unity | Make sure the intended Unity editor is open, the bridge has been started from the Xerox menu, and `--project` points to that exact local Unity project folder. |
-| MCP reports a stale revision | Inspect the current asset and preview again against its new revision. |
-| MCP lists nodes but won't apply a change | Check `editing_enabled`, `udon_editing_supported`, and whether Unity is in Edit mode. |
+| Demo packages are missing | Extract the entire checkout and preserve the relative paths in the demo manifest. |
+| ClientSim ignores input | Check **Project Settings → Player → Active Input Handling**. The demo uses **Both**. |
+| Xerox Find is missing | Open a native Udon Graph and check the base package and Worlds SDK. |
+| A result is reference only | Choose a placeable native equivalent or a recipe. |
+| Interact does nothing | Check the collider, graph assignment, event name and compiler errors. |
+| Two buttons open the same door | Inspect each caller’s **target**. [Compare the bindings](lessons/Shared-doors.md). |
+| A choice ends a story early | Trace the output to a reply or **End**, validate the story and rebake. |
+| Players see different dialogue | Each player has local progress. Synchronize any shared action in its receiver. |
+| A museum edit seems unchanged | Compile in Edit mode. Test the live exhibit with **PLAY**. The preview is a saved image. |
+| MCP cannot reach Unity | Check the running bridge, Python path and `--project` directory. |
+| MCP refuses a write | Check Edit mode, editing permissions and the current revision. |
 
-[Return to the README](../README.md)
+[Back to the project](../README.md) · [Illustrated district tour](District/README.md)

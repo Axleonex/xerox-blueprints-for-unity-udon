@@ -1,6 +1,6 @@
 # Xerox
 
-This preview includes an editor window for inspecting native Udon contracts and an optional Two-Door Starter Scene. The sample uses stock Udon Graph programs and a reusable Synced Door prefab.
+Xerox adds node search and editable recipes to the official Udon Graph. Start with the [illustrated manual](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/docs/XEROX-MANUAL.md) or import the Two-Door Starter Scene to inspect a shared interaction.
 
 ## Install
 
@@ -9,6 +9,8 @@ In Unity Package Manager, install via Git URL (`https://github.com/Axleonex/xero
 Select **Xerox** in Package Manager, expand **Samples**, and import **Two-Door Starter Scene**. See the imported QUICKSTART.md for graph wiring and multiplayer checks.
 
 ## Edit a museum effect
+
+[Follow the Hearth Bloom lesson](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/docs/lessons/Effects.md#change-hearth-bloom) to adjust particle brightness and emission independently.
 
 Use the repository checkout for this feature. The original v0.3.0 archives predate the effect editor. Open the demo scene at `Assets/XeroxDistrict/Xerox Testing world.unity` in Edit Mode.
 

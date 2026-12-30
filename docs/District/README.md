@@ -2,7 +2,7 @@
 
 [Open the Unity project](../../Hosts/VRChatDemo) with Unity 2022.3.22f1 and VRChat Worlds SDK 3.10.6. Load [Xerox Testing world.unity](../../Hosts/VRChatDemo/Assets/XeroxDistrict/Xerox%20Testing%20world.unity) and press **Play** with ClientSim enabled. [Setup instructions](../XEROX-MANUAL.md#open-the-demo)
 
-![The three counters across the crossing](Spawn.png)
+![The three counters across the crossing](../images/manual/market.png)
 
 ## One switch, two ways
 
@@ -18,6 +18,8 @@ Walk to the **Compare** booth on the left. Press **Try Udon** twice, then **Try 
 Both run in native Udon. For one sign, the standard graph is smaller. Flip Flop also works when there is no sign to check. You could play a bell on the first press and send up sparks on the next. The generated nodes stay editable in Udon Graph.
 
 ## Meet the shopkeepers
+
+[Follow the dialogue lesson](../lessons/Dialogue.md) to trace Bex’s page number, change one of Tero’s answers or trigger Lock’s reaction.
 
 Walk back to the shop. **Talk** starts or restarts a conversation. Use **Instructions**, **Graph** and **Deep Dive** above each counter. Select any image below for a larger view.
 
@@ -50,5 +52,13 @@ Start talking to Lock. Press **Make sparks**, read the caption and press **Conti
 | Instructions | Graph | Deep Dive |
 | --- | --- | --- |
 | [![Make sparks](Lock-1.png)](Lock-1.png) | [![Follow the particles event](Lock-2.png)](Lock-2.png) | [![Change glow during a conversation](Lock-3.png)](Lock-3.png) |
+
+## Visit the Light Museum
+
+Follow the right passage from the crossing. At **01 Hearth Bloom**, press **ZOOM** to inspect a picture. Press **PLAY** to run the effect. **STOP** returns to the still. Cross the gold bridge for cases 25–48.
+
+[![Hearth Bloom’s Udon graph in the zoom reader](../images/manual/reader.png)](../lessons/Effects.md#read-an-exhibit)
+
+[Edit the shader and emitter](../lessons/Effects.md#change-hearth-bloom) · [Build your own particle burst](../lessons/Effects.md#build-a-burst-from-scratch)
 
 [Asset credits and licenses](../../Hosts/VRChatDemo/Assets/XeroxDistrict/Credits.txt) · [Xerox Manual](../XEROX-MANUAL.md)
