@@ -1,7 +1,7 @@
 {
   "name": "com.portalflow.xerox.suite",
   "displayName": "Xerox Complete Suite (All Packages)",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "unity": "2022.3",
   "description": "One-click VRChat Creator Companion bundle that installs Xerox, Xerox Story Pack, and Xerox MCP together.",
   "license": "MIT",
@@ -29,8 +29,8 @@
   "dependencies": {},
   "vpmDependencies": {
     "com.vrchat.worlds": ">=3.10.6 <4.0.0",
-    "com.portalflow.xerox": ">=0.3.0 <0.4.0",
-    "com.portalflow.xerox.story": ">=0.2.0 <0.3.0",
-    "com.portalflow.xerox.mcp": ">=0.3.0 <0.4.0"
+    "com.portalflow.xerox": ">=0.4.0 <0.5.0",
+    "com.portalflow.xerox.story": ">=0.3.0 <0.4.0",
+    "com.portalflow.xerox.mcp": ">=0.4.0 <0.5.0"
   }
 }

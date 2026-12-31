@@ -4,7 +4,7 @@ Xerox adds node search and editable recipes to the official Udon Graph. Start wi
 
 ## Install
 
-In Unity Package Manager, install via Git URL (`https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.3.0`), **Add package from tarball** (selecting `com.portalflow.xerox-0.3.0.tgz` from GitHub Releases), or **Add package from disk**. The Two-Door Starter Scene requires the VRChat Worlds SDK. This release targets Unity 2022.3.22f1 and Worlds 3.10.6.
+In VRChat Creator Companion (VCC), install via the [1-click VPM listing](https://axleonex.github.io/xerox-blueprints-for-unity-udon/) (`https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json`). Or in Unity Package Manager, install via Git URL (`https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.4.0`), **Add package from tarball** (selecting `com.portalflow.xerox-0.4.0.tgz` from GitHub Releases), or **Add package from disk**. The Two-Door Starter Scene requires the VRChat Worlds SDK. This release targets Unity 2022.3.22f1 and Worlds 3.10.6.
 
 Select **Xerox** in Package Manager, expand **Samples**, and import **Two-Door Starter Scene**. See the imported QUICKSTART.md for graph wiring and multiplayer checks.
 
@@ -12,7 +12,7 @@ Select **Xerox** in Package Manager, expand **Samples**, and import **Two-Door S
 
 [Follow the Hearth Bloom lesson](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/blob/main/docs/lessons/Effects.md#change-hearth-bloom) to adjust particle brightness and emission independently.
 
-Use the repository checkout for this feature. The original v0.3.0 archives predate the effect editor. Open the demo scene at `Assets/XeroxDistrict/Xerox Testing world.unity` in Edit Mode.
+Included in `v0.4.0+` and the repository checkout. To explore the 48 museum exhibits, open the demo scene at `Assets/XeroxDistrict/Xerox Testing world.unity` in Edit Mode.
 
 1. Double-click an effect asset in `Assets/XeroxMuseum/Designs`. Use **Fit** to frame the graph. The editor uses the Blueprint Inspired theme.
 2. Follow **Radiance** to the surface output and **Sprite** to the particle mask. Adjust the **Spawn** rate or a colour. Right-click the canvas to add operations.

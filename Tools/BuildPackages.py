@@ -127,7 +127,7 @@ def main():
     parser.add_argument("--output", type=resolved_dir, required=True)
     parser.add_argument("--include-mcp", action="store_true", help="Also package the optional Xerox MCP bridge and its stdio server.")
     parser.add_argument("--vpm", action="store_true", help="Also build VPM (.zip) archives, the one-click Suite metapackage, and a VCC index.json listing.")
-    parser.add_argument("--vpm-tag", default="v0.3.0", help="GitHub release tag used in VPM download URLs.")
+    parser.add_argument("--vpm-tag", default="v0.4.0", help="GitHub release tag used in VPM download URLs.")
     parser.add_argument("--vpm-release-base", default=DEFAULT_RELEASE_BASE, help="Base download URL for VPM zip assets.")
     parser.add_argument("--vpm-repo-url", default=DEFAULT_VPM_REPO_URL, help="Public URL where index.json will be hosted.")
     parser.add_argument("--vpm-index-out", type=resolved_dir, help="Optional extra path to write/merge index.json (e.g. docs/index.json).")

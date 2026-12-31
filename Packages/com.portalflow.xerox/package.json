@@ -1,6 +1,6 @@
 {
   "name": "com.portalflow.xerox",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "displayName": "Xerox",
   "description": "Blueprint-inspired workflows, node discovery, reusable recipes, and behavior contract tools for VRChat Udon Graph.",
   "unity": "2022.3",

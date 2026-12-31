@@ -25,7 +25,7 @@ Use **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6** to match the tested W
 6. In Unity’s Project window, open [Assets/XeroxDistrict/Xerox Testing world.unity](../Hosts/VRChatDemo/Assets/XeroxDistrict/Xerox%20Testing%20world.unity).
 7. With ClientSim enabled, press **Play**. You should face the three shopkeepers shown above.
 
-If the museum folder is missing, check the download. The **v0.3.0** release predates the museum and its visual compiler.
+If the museum folder is missing, check that you downloaded the full repository from `main` (the standalone UPM/VPM packages contain the tools and effect compiler without the full demo city).
 
 ### Try your first switch
 
@@ -55,17 +55,23 @@ Use the first row for a guided build. Each lesson includes a way to check your r
 
 ## Install Xerox
 
-Use this route for an existing **Worlds** project. To use the museum editor, follow [Open the demo](#open-the-demo) instead. Choose **one** installation method for each project.
+Use this route for an existing **Worlds** project. To use the full museum demo scene, follow [Open the demo](#open-the-demo) instead. Choose **one** installation method for each project.
+
+### Install with VRChat Creator Companion (1-click VPM — recommended)
+
+1. Open the **[Xerox VPM listing](https://axleonex.github.io/xerox-blueprints-for-unity-udon/)** and click **Add to VRChat Creator Companion** (or paste `https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json` under **VCC → Settings → Packages → Add Repository**).
+2. Open your VRChat **Worlds** project in **Manage Project**.
+3. Click **+** next to **Xerox Complete Suite (All Packages)** (`0.4.0`) to install Xerox, Story Pack, and Xerox MCP together—or install individual packages.
 
 ### Install from a checkout or release tarballs
 
 For a new interaction, start with the first package. Add the others when you need their features.
 
-| Order | Package | File in [v0.3.0](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/tag/v0.3.0) | Purpose |
+| Order | Package | File in [v0.4.0](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/tag/v0.4.0) | Purpose |
 | --- | --- | --- | --- |
-| 1 | [Xerox](../Packages/com.portalflow.xerox/package.json) | [com.portalflow.xerox-0.3.0.tgz](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/com.portalflow.xerox-0.3.0.tgz) | Udon Graph search, recipes and samples |
-| 2 | [Story Pack](../Packages/com.portalflow.xerox.story/package.json) | [com.portalflow.xerox.story-0.2.0.tgz](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/com.portalflow.xerox.story-0.2.0.tgz) | Dialogue and choices |
-| 3 | [Xerox MCP](../Packages/com.portalflow.xerox.mcp/package.json) | [com.portalflow.xerox.mcp-0.3.0.tgz](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/com.portalflow.xerox.mcp-0.3.0.tgz) | AI tools. Requires both packages above and the separate [server script](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.3.0/XeroxMcpServer.py) |
+| 1 | [Xerox](../Packages/com.portalflow.xerox/package.json) | [com.portalflow.xerox-0.4.0.tgz](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.4.0/com.portalflow.xerox-0.4.0.tgz) | Udon Graph search, recipes, Blueprint Shader effect compiler, and samples |
+| 2 | [Story Pack](../Packages/com.portalflow.xerox.story/package.json) | [com.portalflow.xerox.story-0.3.0.tgz](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.4.0/com.portalflow.xerox.story-0.3.0.tgz) | Dialogue and choices |
+| 3 | [Xerox MCP](../Packages/com.portalflow.xerox.mcp/package.json) | [com.portalflow.xerox.mcp-0.4.0.tgz](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.4.0/com.portalflow.xerox.mcp-0.4.0.tgz) | AI tools. Requires both packages above and the separate [server script](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases/download/v0.4.0/XeroxMcpServer.py) |
 
 1. In Creator Companion, open your Worlds project in Unity.
 2. Choose **Window → Package Manager**.
@@ -80,9 +86,9 @@ For a new interaction, start with the first package. Add the others when you nee
 If you have Git installed, choose **+ → Add package from git URL** in Package Manager. Paste one URL at a time, in the order above. These URLs use the tagged release.
 
 ~~~text
-https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.3.0
-https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.story#v0.3.0
-https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.mcp#v0.3.0
+https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox#v0.4.0
+https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.story#v0.4.0
+https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.mcp#v0.4.0
 ~~~
 
 For maintainers, see [Build package archives](../README.md#build-package-archives).

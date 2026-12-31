@@ -6,17 +6,18 @@ Local Model Context Protocol (MCP) bridge for Unity's official Udon Graph editor
 
 - **Unity 2022.3** (verified on `2022.3.22f1`)
 - **VRChat Worlds SDK** `>=3.10.6 <4.0.0` (`com.vrchat.worlds`)
-- **`com.portalflow.xerox`** `0.3.0`
-- **`com.portalflow.xerox.story`** `0.2.0`
+- **`com.portalflow.xerox`** `0.4.0`
+- **`com.portalflow.xerox.story`** `0.3.0`
 - **Python 3.10+** (standard library only — no third-party pip packages required)
 
 ## Installation
 
 Install `com.portalflow.xerox` and `com.portalflow.xerox.story` first, then install `com.portalflow.xerox.mcp` using one of these methods:
 
+- **VRChat Creator Companion (1-click VPM — Recommended)**: add `https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json` via the [VPM listing](https://axleonex.github.io/xerox-blueprints-for-unity-udon/) and install **Xerox Complete Suite** or **Xerox MCP**.
 - **Unity Package Manager — Git URL**:
-  `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.mcp#v0.3.0`
-- **Unity Package Manager — Tarball**: download `com.portalflow.xerox.mcp-0.3.0.tgz` from [GitHub Releases](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases) and use **Package Manager -> + -> Add package from tarball...**.
+  `https://github.com/Axleonex/xerox-blueprints-for-unity-udon.git?path=/Packages/com.portalflow.xerox.mcp#v0.4.0`
+- **Unity Package Manager — Tarball**: download `com.portalflow.xerox.mcp-0.4.0.tgz` from [GitHub Releases](https://github.com/Axleonex/xerox-blueprints-for-unity-udon/releases) and use **Package Manager -> + -> Add package from tarball...**.
 - **Unity Package Manager — Local disk**: select `Packages/com.portalflow.xerox.mcp/package.json` via **Add package from disk...**.
 
 Also download `XeroxMcpServer.py` from the release assets (or use `Tools/XeroxMcpServer.py` from a clone of this repository).

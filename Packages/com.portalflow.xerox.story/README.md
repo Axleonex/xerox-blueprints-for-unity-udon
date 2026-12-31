@@ -1,6 +1,6 @@
 # Xerox Story Pack
 
-Author a branching story in Unity and connect it to normal Udon events. The pack installs alongside Xerox and the VRChat Worlds SDK. The reference environment is Unity 2022.3.22f1, Worlds 3.10.6, and Xerox 0.3.0.
+Author a branching story in Unity and connect it to normal Udon events. The pack installs alongside Xerox and the VRChat Worlds SDK. The reference environment is Unity 2022.3.22f1, Worlds 3.10.6, and Xerox 0.4.0.
 
 ## Create and play a story
 

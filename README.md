@@ -9,7 +9,7 @@ Xerox is a free Unity tool that brings Blueprint-inspired workflows to VRChat’
 | Your goal | Start here |
 | --- | --- |
 | Try the switches, NPCs and 48 museum exhibits | [Open the demo from main](docs/XEROX-MANUAL.md#open-the-demo). Download the full public repository and keep its folders together. |
-| Add Xerox to a Worlds project | [Install the packages](docs/XEROX-MANUAL.md#install-xerox). The tagged v0.3.0 release predates the museum and visual effect compiler. |
+| Add Xerox to a Worlds project | **[1-Click Add to VRChat Creator Companion](https://axleonex.github.io/xerox-blueprints-for-unity-udon/)** (`v0.4.0`) · [Manual / tarball / Git URL install](docs/XEROX-MANUAL.md#install-xerox) |
 | Build something | [First interaction](docs/lessons/First-interaction.md) · [Talking NPC](docs/lessons/Dialogue.md) · [Particle burst and shader](docs/lessons/Effects.md) · [Shared doors](docs/lessons/Shared-doors.md) |
 | Use an AI assistant | [Set up the optional MCP bridge](docs/XEROX-MANUAL.md#connect-an-ai-assistant-with-mcp) · [Browse agent skills](skills/README.md) |
 
@@ -83,7 +83,7 @@ The project manifest references the three Xerox packages in this checkout. The [
 
 ## Connect an AI assistant with MCP
 
-With **Xerox MCP 0.3.0**, you can ask an assistant, “Find Tero’s story, preview a new candle dialogue choice, and show the validation results.” The assistant can inspect the asset, preview the changes, and apply them when editing is enabled. MCP can also find native SDK nodes, wire stock Udon graphs, run the SDK compiler, and bake Story Pack prefabs.
+With **Xerox MCP 0.4.0**, you can ask an assistant, “Find Tero’s story, preview a new candle dialogue choice, and show the validation results.” The assistant can inspect the asset, preview the changes, and apply them when editing is enabled. MCP can also find native SDK nodes, wire stock Udon graphs, run the SDK compiler, and bake Story Pack prefabs.
 
 1. Open a VRChat Worlds project on any local drive with Xerox, Story Pack, and Xerox MCP installed.
 2. In Unity, choose **Tools → Xerox → MCP → Start Read Only** to inspect the project, or **Start With Editing** to allow changes.

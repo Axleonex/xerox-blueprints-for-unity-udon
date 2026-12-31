@@ -2,6 +2,20 @@
 
 All notable changes to Xerox are documented in this file.
 
+## [0.4.0] - 2026-12-31
+
+### Packages
+- `com.portalflow.xerox` **0.4.0** (MIT)
+- `com.portalflow.xerox.story` **0.3.0** (MIT)
+- `com.portalflow.xerox.mcp` **0.4.0** (MIT)
+- `com.portalflow.xerox.suite` **0.4.0** (MIT)
+
+### Added
+- **Xerox Effect Graph / Blueprint Shader compiler** (`XeroxEffectGraph`, `XeroxEffectCompiler`, `XeroxEffectWindow`) included in the `com.portalflow.xerox` release archive.
+- **1-click VRChat Creator Companion (VPM) listing** hosted on GitHub Pages (`https://axleonex.github.io/xerox-blueprints-for-unity-udon/index.json`) with the `com.portalflow.xerox.suite` metapackage.
+- **Core Skills and Domain Packs** catalog under `skills/` (10 standalone agent skills including MCP Udon Authoring, Blueprint Recipes, Udon Networking, Udon Diagnostics, Story Pack NPC & World Wiring, Xerox Blueprint Shaders, Xerox Particles, World UI, Audio & Animation, and Player Zones & Pickups).
+- **Light Museum & four illustrated lessons** (`docs/lessons/`) plus the full-panel zoom reader in the demo world.
+
 ## [0.3.0] - 2026-12-25
 
 ### Packages
