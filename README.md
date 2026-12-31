@@ -11,7 +11,7 @@ Xerox is a free Unity tool that brings Blueprint-inspired workflows to VRChat’
 | Try the switches, NPCs and 48 museum exhibits | [Open the demo from main](docs/XEROX-MANUAL.md#open-the-demo). Download the full public repository and keep its folders together. |
 | Add Xerox to a Worlds project | [Install the packages](docs/XEROX-MANUAL.md#install-xerox). The tagged v0.3.0 release predates the museum and visual effect compiler. |
 | Build something | [First interaction](docs/lessons/First-interaction.md) · [Talking NPC](docs/lessons/Dialogue.md) · [Particle burst and shader](docs/lessons/Effects.md) · [Shared doors](docs/lessons/Shared-doors.md) |
-| Use an AI assistant | [Set up the optional MCP bridge](docs/XEROX-MANUAL.md#connect-an-ai-assistant-with-mcp) |
+| Use an AI assistant | [Set up the optional MCP bridge](docs/XEROX-MANUAL.md#connect-an-ai-assistant-with-mcp) · [Browse agent skills](skills/README.md) |
 
 The demo uses **Unity 2022.3.22f1** and **VRChat Worlds SDK 3.10.6**. For a first exercise, press **Try Xerox** twice at the Compare booth. Its sign turns on, then off.
 
@@ -38,6 +38,8 @@ Press **ZOOM** beside either button to inspect the picture without changing play
 [Wire your first burst](docs/lessons/Effects.md#build-a-burst-from-scratch) or [change Hearth Bloom](docs/lessons/Effects.md#change-hearth-bloom).
 
 [Xerox Particles](skills/xerox-particles/SKILL.md) is a standalone agent skill and creator guide for building effects from stock Unity components and wiring them with native Udon in Xerox. Start with an impact burst, a falling stream, or a timed strike. Copy the complete skill folder into your agent harness's skills directory, or open the guide and follow it directly in Unity.
+
+See [Xerox Agent Skills](skills/README.md) for the full catalog grouped into **Core Skills** ([MCP Udon Authoring](skills/xerox-mcp-udon-authoring/SKILL.md), [Blueprint Recipes](skills/xerox-blueprint-recipes/SKILL.md), [Udon Networking](skills/xerox-udon-networking/SKILL.md), [Udon Diagnostics](skills/xerox-udon-diagnostics/SKILL.md), [Story World Wiring](skills/xerox-story-world-wiring/SKILL.md)) and **Domain Packs** (including [Xerox Blueprint Shaders](skills/xerox-shaders/SKILL.md), [Xerox Particles](skills/xerox-particles/SKILL.md), World UI, Audio & Animation, and Player Zones & Pickups).
 
 ## Build a talking NPC
 
