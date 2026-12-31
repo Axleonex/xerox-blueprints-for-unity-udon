@@ -37,9 +37,9 @@ Press **ZOOM** beside either button to inspect the picture without changing play
 
 [Wire your first burst](docs/lessons/Effects.md#build-a-burst-from-scratch) or [change Hearth Bloom](docs/lessons/Effects.md#change-hearth-bloom).
 
-[Xerox Particles](skills/xerox-particles/SKILL.md) is a standalone agent skill and creator guide for building effects from stock Unity components and wiring them with native Udon in Xerox. Start with an impact burst, a falling stream, or a timed strike. Copy the complete skill folder into your agent harness's skills directory, or open the guide and follow it directly in Unity.
+[Xerox Particles](skills/xerox-particles/SKILL.md) is a standalone agent skill and creator guide for building particle effects from stock Unity components and wiring them with native Udon in Xerox (impact burst, falling stream, timed strike).
 
-See [Xerox Agent Skills](skills/README.md) for the full catalog grouped into **Core Skills** ([MCP Udon Authoring](skills/xerox-mcp-udon-authoring/SKILL.md), [Blueprint Recipes](skills/xerox-blueprint-recipes/SKILL.md), [Udon Networking](skills/xerox-udon-networking/SKILL.md), [Udon Diagnostics](skills/xerox-udon-diagnostics/SKILL.md), [Story World Wiring](skills/xerox-story-world-wiring/SKILL.md)) and **Domain Packs** (including [Xerox Blueprint Shaders](skills/xerox-shaders/SKILL.md), [Xerox Particles](skills/xerox-particles/SKILL.md), World UI, Audio & Animation, and Player Zones & Pickups).
+[Xerox Blueprint Shaders](skills/xerox-shaders/SKILL.md) is the companion standalone skill for procedural surface shaders in **Xerox Effect Graph** (`XeroxEffectGraph` / `XeroxEffectCompiler`), VR stereo shader compilation, and driving live `Material.SetFloat`/`SetColor` parameters from native Udon Graph. Copy either skill folder into your agent harness's skills directory, or follow the guides directly in Unity.
 
 ## Build a talking NPC
 
@@ -105,6 +105,15 @@ python -B Tools/XeroxMcpServer.py --project /path/to/YourVRChatWorld
 
 </details>
 
+### Agent skills
+
+Copy individual skill folders from [`skills/`](skills/README.md) into your agent harness’s skills directory. Start with the **Core Skills** and add **Domain Packs** as needed:
+
+- **Core Skills:** [MCP Udon Authoring](skills/xerox-mcp-udon-authoring/SKILL.md) · [Blueprint Recipes](skills/xerox-blueprint-recipes/SKILL.md) · [Udon Networking](skills/xerox-udon-networking/SKILL.md) · [Udon Diagnostics](skills/xerox-udon-diagnostics/SKILL.md) · [Story World Wiring](skills/xerox-story-world-wiring/SKILL.md)
+- **Domain Packs:** [Xerox Blueprint Shaders](skills/xerox-shaders/SKILL.md) · [Xerox Particles](skills/xerox-particles/SKILL.md) · [World UI & Menus](skills/xerox-world-ui-and-menus/SKILL.md) · [Audio & Animation](skills/xerox-audio-and-animation/SKILL.md) · [Player Zones & Pickups](skills/xerox-player-zones-and-pickups/SKILL.md)
+
+[Browse the full skills catalog](skills/README.md)
+
 ## Build package archives
 
 To build installable `.tgz` archives from source, run the [package builder](Tools/BuildPackages.py) from the checkout with `--output` pointing to an empty directory. Add `--include-mcp` to include the MCP package and standalone `XeroxMcpServer.py`, and add `--vpm` to also build the VRChat Creator Companion `.zip` packages, `com.portalflow.xerox.suite` metapackage, and VPM `index.json`. Use Unity’s tarball installer to load `.tgz` archives. [Install from a tarball](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-tarball.html)
@@ -119,4 +128,4 @@ python -B Tools/BuildPackages.py --output ./dist-packages --include-mcp --vpm
 
 The **[MIT License](LICENSE)** covers the Xerox code and documentation. See the [sample asset credits](Hosts/VRChatDemo/Assets/XeroxDistrict/Credits.txt) for CC0 art, SIL Open Font License fonts and third-party notices. The MIT-licensed packages include **Xerox** (`Packages/com.portalflow.xerox`), **Xerox Story Pack** (`Packages/com.portalflow.xerox.story`), **Xerox MCP** (`Packages/com.portalflow.xerox.mcp`), **Xerox Complete Suite** (`Packages/com.portalflow.xerox.suite`).
 
-[Xerox Manual](docs/XEROX-MANUAL.md) · [Changelog](CHANGELOG.md) · [Xerox MCP README](Packages/com.portalflow.xerox.mcp/README.md) · [Legacy story import fixture](Fixtures/LegacyStory)
+[Xerox Manual](docs/XEROX-MANUAL.md) · [Agent Skills](skills/README.md) · [Changelog](CHANGELOG.md) · [Xerox MCP README](Packages/com.portalflow.xerox.mcp/README.md) · [Legacy story import fixture](Fixtures/LegacyStory)

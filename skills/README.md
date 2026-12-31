@@ -14,7 +14,7 @@ Install these first for everyday Xerox, Udon Graph, Story Pack, and MCP workflow
 | [xerox-blueprint-recipes](xerox-blueprint-recipes/SKILL.md) | Composing Xerox’s native-expanding recipes (`DoOnce`, `DoN`, `FlipFlop`, `Gate`, `MultiGate`, `Switch`, `Cooldown`, loops, trail buffers) and translating Blueprint/Bolt patterns. |
 | [xerox-udon-networking](xerox-udon-networking/SKILL.md) | Ownership, `Manual` synced variables, owner-request patterns (`Synced Door`, `XeroxContractAsset`), `OnDeserialization`, and multi-client late-joiner verification. |
 | [xerox-udon-diagnostics](xerox-udon-diagnostics/SKILL.md) | Read-only (and safe fix) auditing of Udon Graphs, compile snapshots, scene `UdonBehaviour` bindings, `SendCustomEvent` mismatches, and contracts. |
-| [xerox-story-world-wiring](xerox-story-world-wiring/SKILL.md) | Authoring Story Pack dialogue trees (`xerox_edit_story`), baking prefabs (`xerox_bake_story`), and wiring `Signal` nodes to native Udon world reactions. |
+| [xerox-story-world-wiring](xerox-story-world-wiring/SKILL.md) | Building talking NPCs with Story Pack (`StartStory`, **Insert Story Node**, portraits/conditions, `xerox_edit_story`, `xerox_bake_story`) and wiring `Signal` / Completion events to native Udon world reactions. |
 
 ## Domain Packs
 
